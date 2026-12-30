@@ -9,7 +9,7 @@ export const maxDuration = 300;
 const no = (error: string, status = 400) => NextResponse.json({ error }, { status });
 
 export async function POST(req: Request) {
-  if (!ready()) return no("CurbCheck isn't connected to its models yet, so it can't check a car right now.", 503);
+  if (!ready()) return no("Live checks are switched off for now. You can still open the saved runs below.", 503);
   const b = await req.json().catch(() => null);
   const listing = typeof b?.listing === "string" ? b.listing.trim() : "";
   const vin = typeof b?.vin === "string" && b.vin.trim() ? b.vin.trim().slice(0, 40) : null;

@@ -2,9 +2,13 @@
 import { q } from "./db.ts";
 import { getRun, getSteps } from "./engine.ts";
 import { mint } from "./approval.ts";
+import { savedRun } from "./saved.ts";
 import { checkPath } from "./path-checks.ts";
 
-export async function viewRun(id: string, owner: boolean) {
+export async function viewRun(id: string, owner: boolean): Promise<View | null> {
+  const saved = savedRun(id);
+  if (saved) return saved;
+  if (!process.env.DATABASE_URL) return null;
   const run = await getRun(id);
   if (!run) return null;
   const steps = await getSteps(id);
@@ -19,6 +23,7 @@ export async function viewRun(id: string, owner: boolean) {
 }
 export type View = {
   id: string; kind: string; status: string; owner: boolean; token: string | null; scripted: boolean;
+  saved?: { on: string; made_up: boolean; complaints: number; usd: number };
   ledger: import("./ledger.ts").Ledger; steps: import("./engine.ts").Step[];
   outbox: { idempotency_key: string; action: string; payload: any; created_at: string }[]; checks: import("./path-checks.ts").Check[];
 };

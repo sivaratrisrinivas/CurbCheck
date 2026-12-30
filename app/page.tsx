@@ -1,5 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useState } from "react";
 import { DEMOS } from "@/lib/demos";
 
@@ -41,8 +42,8 @@ export default function Home() {
         </div>
         <p className="msg" role="alert">{error}</p>
       </form>
-      <div className="demos"><span>Or use a made-up one:</span>
-        {DEMOS[tab].map((d) => <button key={d.name} onClick={() => setText({ ...text, [tab]: d.listing })}>{d.name}</button>)}
+      <div className="demos"><span>Or open a saved run:</span>
+        {DEMOS[tab].map((d) => <Link key={d.id} href={`/r/${d.id}`}>{d.name}</Link>)}
       </div>
     </main>
   );

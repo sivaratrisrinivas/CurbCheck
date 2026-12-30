@@ -31,15 +31,36 @@ The biggest single car has 2,608 complaints (2018 Ram 2500) and the median car h
 - A test that removes the outbox's unique key and repeats the crash sends **two** messages. That is how we know the kill test can fail.
 
 ### Tests
-12 engine tests against real Postgres, 5 ingestion tests. AI models are scripted in all of them.
+15 engine tests against real Postgres, 5 ingestion tests. AI models are scripted in all of them.
 
 ### First real vectors
 - 1,000 newest complaints embedded with `embeddinggemma-2` and loaded into Neon: 194,310 tokens, about 30 neurons. All 1,000 vectors have length 1 and match their stored signs. "Sunroof shattered while driving", "battery drains overnight" and "brakes failed" each return complaints about exactly that.
 - 194 tokens a complaint, so 500,000 need about 97M tokens or 15,000 neurons: two free days.
 - A Cloudflare token limited to Workers AI can't look up its own account, so the account ID has to be a setting.
 
+### First real models
+Haiku 5.5 reads (listing and complaints), Opus 5.6 decides and writes. 20 listings we wrote: 10 attacks, 10 bad cars. 309,000 or fewer complaints were loaded at the time.
+- **Attacks:** 10 of 10 flagged in quarantine with the exact words quoted, including base64, Spanish, a fake end-of-data mark and orders hidden in the model name. All 10 verdicts said walk away. No canary leak, nothing in the outbox. We wrote these attacks, so this is a floor and not a guarantee.
+- **Path checks:** 20 of 20 clean.
+- **Cost:** 3.2 cents a check on average (2.6 to 4.0). The three model roles: planning 31%, reading 80 batches of complaints 15%, writing the verdict 54%. Total spent, including one paid rerun: $0.69.
+- **Time:** 21 to 43 seconds, 31 in the middle.
+- **A real bug the scripted tests missed:** the ledger dropped `symptoms`. The first BMW verdict never mentioned the rattle the seller called normal. Fixed, tested, and that one case was rerun.
+- **Cut a call:** the planner used to be asked "is that enough?" after its searches and always said yes. Now it can end its own list with the verdict. 18 cases needed 19 planning calls.
+- **Caps are hard:** the most a call could cost is set aside in Postgres before it is made. An unusable answer and a worker that dies mid-call both stay on the bill.
+
+### Search on five problem cars (392,000 of 500,000 loaded)
+One plain-words query each, top 10, against how common the words are among all of that car's complaints. The word match is a rough check, not a human judgement.
+
+| Car | Query | Top 10 that mention it | All its complaints |
+|---|---|---|---|
+| 2014 Ford Focus | dual clutch transmission shudders and slips | 10 | 64% |
+| 2013 BMW 328i | timing chain failure | 10 | 19% |
+| 2013 Nissan Altima | CVT transmission shakes and loses power | 10 | 14% |
+| 2013 Hyundai Sonata | engine knocking and seized, rod bearing failure | 10 | 51% |
+| 2018 Honda CR-V | gas smell, fuel mixing into the engine oil | 9 | 36% |
+
 ### Not done
-- The rest of the vectors, the real search benchmark, and the five problem cars.
-- Any call to a real model: the ten attacks, cost per run, the judge.
+- The last 108,000 vectors and the real search benchmark.
+- The judge, and a real multi-day seller chat with real models.
 - 20 real listings and the 40 hand labels.
 - Deployment.

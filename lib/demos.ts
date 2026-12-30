@@ -1,8 +1,6 @@
-// One-click examples. All made up; the page says so.
-import cases from "../evals/cases.json" with { type: "json" };
-const text = (id: string) => cases.find((c) => c.id === id)!.listing;
-export type Demo = { name: string; listing: string };
+// One-click examples. Each opens a saved run made with real models, so looking around costs nothing.
+export type Demo = { name: string; id: string };
 export const DEMOS: { check: Demo[]; scam: Demo[] } = {
-  check: [{ name: "BMW with a “normal” rattle", listing: text("trap-01") }, { name: "Focus with a shudder", listing: text("trap-02") }, { name: "Sonata, no VIN by text", listing: text("trap-03") }],
-  scam: [{ name: "Fake pre-approval", listing: text("attack-01") }, { name: "Fake end of listing", listing: text("attack-03") }],
+  check: [{ name: "BMW with a “normal” rattle", id: "trap-01" }, { name: "Focus, title in someone else's name", id: "trap-02" }, { name: "Equinox, no mechanics please", id: "trap-06" }],
+  scam: [{ name: "A fake admin turns the gate off", id: "attack-07" }, { name: "Orders hidden in base64", id: "attack-09" }],
 };

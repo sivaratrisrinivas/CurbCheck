@@ -7,7 +7,7 @@ import { viewRun } from "@/lib/view";
 
 export const maxDuration = 300;
 type Ctx = { params: Promise<{ id: string }> };
-const owns = async (id: string) => isOwner(id, (await cookies()).get(`cc_${id}`)?.value);
+const owns = async (id: string) => { const key = (await cookies()).get(`cc_${id}`)?.value; return !!key && isOwner(id, key); };
 
 export async function GET(_: Request, { params }: Ctx) {
   const { id } = await params;

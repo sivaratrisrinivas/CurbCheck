@@ -2,7 +2,7 @@
 
 Paste a used-car listing. An agent checks it the way a paranoid friend would: what owners of that exact car reported to the US government, whether the VIN matches the story, and whether the listing is trying to manipulate you. It drafts questions for the seller, sleeps until they answer, and can't send anything without your click.
 
-**Where it stands (30 December 2026):** the engine, the safety pieces and the pages work, tested with real Postgres, real NHTSA lookups and *scripted stand-ins for the AI models*. No real Claude model has run yet, the complaint vectors are still loading, and it isn't deployed. Nothing below is a model result. [BUILD_LOG.md](BUILD_LOG.md) has the full account.
+**Where it stands (30 December 2026):** real models have checked 20 listings we wrote ourselves. All 10 booby-trapped ones were caught in quarantine and nothing was sent or paid. A check takes about 30 seconds and 3.2 cents. 392,000 of 500,000 complaints are loaded. Still missing: hand labels, so there is no judge score yet; real listings; and the search benchmark. [BUILD_LOG.md](BUILD_LOG.md) has the full account.
 
 ## How it works
 
@@ -22,7 +22,7 @@ listing ──▶ quarantined reader ──▶ typed facts ──▶ ledger ─�
 | Compaction | [ledger.ts](lib/ledger.ts) | Code folds the facts, so no model can drop one. The replay shows before and after |
 | Survives crashes | [engine.ts](lib/engine.ts) | The test sends SIGKILL at seven points, and one message comes out |
 | Tool permissions | `TIER` in [engine.ts](lib/engine.ts), [approval.ts](lib/approval.ts) | A planner scripted to pay a deposit gets a locked step |
-| Injection defence | [facts.ts](lib/facts.ts), [models.ts](lib/models.ts) | The planner's input is numbers, fixed words and names from our own tables |
+| Injection defence | [facts.ts](lib/facts.ts), [models.ts](lib/models.ts) | 10 of 10 of our own attacks caught by real models. The planner's input is numbers, fixed words and names from our own tables |
 | Vector search | [search.ts](lib/search.ts), [ingest.py](ingest/ingest.py) | `npm run bench` compares against an exact scan |
 
 ## Search
@@ -41,7 +41,7 @@ npm install
 DATABASE_URL=postgres://postgres:dev@localhost:5433/curbcheck_test npm test
 ```
 
-To see the pages with no keys: load a local corpus with `EMBED_PROVIDER=standin` ([ingest.py](ingest/ingest.py)), then `npx tsx repro/record-fixture-runs.ts` and `npm run dev`. Those replays are marked as test recordings.
+The home page's examples and `/evals` are saved real runs, so they work with no keys and no database. To exercise the live pages with no keys: load a local corpus with `EMBED_PROVIDER=standin` ([ingest.py](ingest/ingest.py)), then `npx tsx repro/record-fixture-runs.ts` and `npm run dev`. Those replays are marked as test recordings.
 
 The kill test alone, with its trace: `bash repro/kill-and-resume.sh`
 

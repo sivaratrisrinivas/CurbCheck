@@ -23,7 +23,9 @@ export default function Replay({ first }: { first: View }) {
   return (
     <main>
       {v.scripted && <p className="note">Test recording. The complaints are real, but scripted stand-ins played the AI models.</p>}
+      {v.saved && <p className="note pale">Saved run from {v.saved.on}, with real models. {v.saved.made_up ? "We wrote the listing." : "A real listing, with personal details removed."}</p>}
       <VerdictView v={v} />
+      {v.saved && <details className="source"><summary>Read the listing</summary><p className="raw">{v.steps[0]!.input.listing}</p></details>}
       <h2 className="section">What it did, step by step</h2>
       <ol className="road">
         {v.steps.map((s) => <StepView key={s.seq} s={s} v={v} act={act} />)}
@@ -80,7 +82,7 @@ function StepView({ s, v, act }: { s: Step; v: View; act: Act }) {
     <li className="gate"><div className="in"><h3>{line.title}</h3>
       <p className="draft">{s.input.text}</p>
       {v.owner ? <div className="acts"><button className="btn" onClick={() => act({ do: "approve", seq: s.seq, token: v.token })}>Send to the mock outbox</button><button className="btn quiet" onClick={() => act({ do: "decline", seq: s.seq })}>Don't send</button></div>
-        : <p className="sub">Only the person who started this check can open the gate.</p>}
+        : <p className="sub">{v.saved ? "Nobody clicked, so nothing was sent." : "Only the person who started this check can open the gate."}</p>}
     </div></li>
   );
   const facts = s.name.startsWith("read_") && s.status === "done" ? s.output : null;
