@@ -1,5 +1,5 @@
 # Runs the agent on the eval cases with real models. Spends money, so it only starts when evals/RUN changes.
-# RUN holds the case groups, for example "attack trap". Results land on the evals-output branch for review.
+# RUN holds the case groups, for example "attack trap". Results land on a new branch, evals-output-N, for review.
 name: evals
 on: { push: { branches: [main], paths: [evals/RUN] } }
 permissions: { contents: write }
@@ -29,4 +29,4 @@ jobs:
           echo "::notice title=evals::$(tr '\n' '|' < out.txt | cut -c1-3500)"
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B evals-output; git add evals/outputs.json; git commit -m "Eval outputs"; git push -f origin evals-output
+          git checkout -b evals-output-${{ github.run_number }}; git add evals/outputs.json; git commit -m "Eval outputs"; git push origin evals-output-${{ github.run_number }}
