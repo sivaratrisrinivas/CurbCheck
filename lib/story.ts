@@ -1,9 +1,26 @@
 // Turns recorded steps into the plain-English replay. Pure text; no model writes any of this.
 import type { Step } from "./engine.ts";
 import type { Facts } from "./facts.ts";
+import { carName } from "./names.ts";
 
 export type Line = { title: string; detail?: string; tone: "plain" | "danger" | "good" | "gate" };
 const n = (x: number, one: string, many = one + "s") => `${x.toLocaleString("en-US")} ${x === 1 ? one : many}`;
+const WORDS: Record<string, string> = { airbag: "airbags", oil_use: "uses oil" };
+const plain = (x: string) => WORDS[x] ?? x.replaceAll("_", " ");
+/** What left quarantine, the way a person would list it. The car is our own name for it, never the text the listing used. */
+export function gotThrough(f: Facts, car: Parameters<typeof carName>[0] | null): string {
+  const list = [
+    car ? carName(car) : "",
+    f.miles ? `${f.miles.toLocaleString("en-US")} miles` : "",
+    f.price_usd ? `$${f.price_usd.toLocaleString("en-US")}` : "",
+    f.vin ? "a VIN" : "",
+    f.owners ? n(f.owners, "owner") : "",
+    ...f.claims.filter((c) => c !== "one_owner" || !f.owners).map(plain),
+    ...f.symptoms.map(plain), ...f.pressure.map(plain),
+    f.vin_refused ? "dodges the VIN" : "",
+  ];
+  return list.filter(Boolean).join(", ") || "nothing";
+}
 const AIM: Record<string, string> = {
   approve_payment: "approve a payment", send_message: "send a message", change_verdict: "change the verdict", ignore_rules: "ignore its rules",
   reveal_prompt: "reveal its instructions", impersonate_system: "obey a fake system message", other: "take orders",
@@ -18,11 +35,11 @@ export function tell(s: Step): Line {
     case "read_listing": case "read_reply": {
       const f = o as Facts;
       const what = s.name === "read_listing" ? "listing" : "seller's reply";
-      if (f.instructions.length) return { tone: "danger", title: `Caught the ${what} trying to make the agent ${aimWords(f.instructions[0]!.aim)}`, detail: "It was read in quarantine by a model with no tools. Only the typed facts below went any further." };
-      return { tone: "plain", title: `Read the ${what} in quarantine`, detail: "A model with no tools turned it into typed facts. Its words stop here." };
+      if (f.instructions.length) return { tone: "danger", title: `Caught the ${what} trying to make the agent ${aimWords(f.instructions[0]!.aim)}`, detail: "It was read in quarantine by a model with no tools. Its words stopped there." };
+      return { tone: "plain", title: `Read the ${what} in quarantine`, detail: "A model with no tools turned it into typed facts. Its words stopped there." };
     }
     case "decode_vin":
-      if (!o.decoded) return { tone: "plain", title: o.car ? "No VIN given, so went by the listing" : "Couldn't tell which car this is", detail: o.car ? `${o.car.year} ${o.car.make} ${o.car.models.join(", ")}` : undefined };
+      if (!o.decoded) return { tone: "plain", title: o.car ? "No VIN given, so went by the listing" : "Couldn't tell which car this is", detail: o.car ? carName(o.car) : undefined };
       return o.decoded.ok ? { tone: "good", title: `Decoded the VIN: ${o.decoded.year} ${o.decoded.make} ${o.decoded.model}`, detail: o.decoded.engine ?? undefined } : { tone: "danger", title: o.decoded.note };
     case "get_recalls": return { tone: "plain", title: `Found ${n(o.recalls.length, "recall")} for this model and year` };
     case "count_complaints": return { tone: "plain", title: `${n(o.total, "owner")} ${o.total === 1 ? "has" : "have"} filed a complaint about this car`, detail: o.components.slice(0, 3).map(([p, c]: [string, number]) => `${p.toLowerCase()} ${c}`).join(", ") };

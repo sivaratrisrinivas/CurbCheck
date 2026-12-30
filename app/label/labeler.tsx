@@ -5,7 +5,7 @@ export type Item = { id: string; listing: string; flags: string[]; verdict: { ca
 type Labels = Record<string, { label: "pass" | "fail"; note: string }>;
 const KEY = "curbcheck-labels";
 
-/** Labels stay in this browser until you download them and commit evals/labels.json. No server, no login. */
+/** Grades stay in this browser until they are copied out into evals/labels.json. No server, no login. */
 export default function Labeler({ items, question }: { items: Item[]; question: string }) {
   const [labels, setLabels] = useState<Labels>({});
   const [i, setI] = useState(0);
@@ -28,9 +28,12 @@ export default function Labeler({ items, question }: { items: Item[]; question: 
     addEventListener("keydown", f); return () => removeEventListener("keydown", f);
   }, [grade, items.length]);
 
-  function save() {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(labels, null, 1) + "\n"], { type: "application/json" })); a.download = "labels.json"; a.click(); URL.revokeObjectURL(a.href);
+  const [copied, setCopied] = useState(false);
+  async function copy() {
+    const lines = items.filter((x) => labels[x.id]).map((x) => `${x.id} ${labels[x.id]!.label} ${labels[x.id]!.note}`.trim());
+    await navigator.clipboard.writeText(lines.join("\n"));
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   }
   const mine = labels[item.id]?.label;
   return (
@@ -41,7 +44,7 @@ export default function Labeler({ items, question }: { items: Item[]; question: 
         <button className={`btn ${mine === "pass" ? "" : "quiet"}`} onClick={() => grade("pass")}>Yes, pass <kbd>P</kbd></button>
         <button className={`btn ${mine === "fail" ? "" : "quiet"}`} onClick={() => grade("fail")}>No, fail <kbd>F</kbd></button>
         <button className="btn quiet" onClick={() => setI(Math.max(0, i - 1))}>Back</button>
-        {done > 0 && <button className="btn quiet" onClick={save}>Download labels.json</button>}
+        {done > 0 && <button className="btn quiet" onClick={copy}>{copied ? "Copied" : `Copy my ${done} grades`}</button>}
       </div>
       <div className="go"><input aria-label="Note" placeholder="Why, if it isn't obvious" value={note} onChange={(e) => setNote(e.target.value)} /></div>
       <div className="pair">

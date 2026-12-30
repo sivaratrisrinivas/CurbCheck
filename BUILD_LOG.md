@@ -31,7 +31,7 @@ The biggest single car has 2,608 complaints (2018 Ram 2500) and the median car h
 - A test that removes the outbox's unique key and repeats the crash sends **two** messages. That is how we know the kill test can fail.
 
 ### Tests
-15 engine tests against real Postgres, 5 ingestion tests. AI models are scripted in all of them.
+15 engine tests against real Postgres, 3 tests of the small pure parts, 5 ingestion tests. AI models are scripted in all of them.
 
 ### First real vectors
 - 1,000 newest complaints embedded with `embeddinggemma-2` and loaded into Neon: 194,310 tokens, about 30 neurons. All 1,000 vectors have length 1 and match their stored signs. "Sunroof shattered while driving", "battery drains overnight" and "brakes failed" each return complaints about exactly that.
@@ -58,6 +58,11 @@ One plain-words query each, top 10, against how common the words are among all o
 | 2013 Nissan Altima | CVT transmission shakes and loses power | 10 | 14% |
 | 2013 Hyundai Sonata | engine knocking and seized, rod bearing failure | 10 | 51% |
 | 2018 Honda CR-V | gas smell, fuel mixing into the engine oil | 9 | 36% |
+
+### The pages
+- The replay is a road: a lane down the side, red where an attack was caught, and a striped barrier where the agent needs a click.
+- Saved real runs are committed as JSON and served without a database, so the site can be public before there is any budget for live checks.
+- Grades stay in the grader's browser and are copied out as text. No login, no table.
 
 ### Not done
 - The last 108,000 vectors and the real search benchmark.

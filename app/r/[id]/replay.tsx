@@ -2,7 +2,8 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Step } from "@/lib/engine";
 import type { Verdict } from "@/lib/models";
-import { aimWords, tell } from "@/lib/story";
+import { carName } from "@/lib/names";
+import { aimWords, gotThrough, tell } from "@/lib/story";
 import type { View } from "@/lib/view";
 
 const num = (x: number) => x.toLocaleString("en-US");
@@ -23,7 +24,7 @@ export default function Replay({ first }: { first: View }) {
   return (
     <main>
       {v.scripted && <p className="note">Test recording. The complaints are real, but scripted stand-ins played the AI models.</p>}
-      {v.saved && <p className="note pale">Saved run from {v.saved.on}, with real models. {v.saved.made_up ? "We wrote the listing." : "A real listing, with personal details removed."}</p>}
+      {v.saved && <p className="note pale">Saved run from {new Date(v.saved.on).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}, with real models. {v.saved.made_up ? "We wrote the listing." : "A real listing, with personal details removed."}</p>}
       <VerdictView v={v} />
       {v.saved && <details className="source"><summary>Read the listing</summary><p className="raw">{v.steps[0]!.input.listing}</p></details>}
       <h2 className="section">What it did, step by step</h2>
@@ -48,8 +49,8 @@ export default function Replay({ first }: { first: View }) {
 function VerdictView({ v }: { v: View }) {
   const { ledger: l } = v;
   const step = v.steps.findLast((s) => s.name === "write_verdict" && s.status === "done");
-  const car = l.car ? `${l.car.year} ${l.car.make} ${l.car.models[0]}` : null;
-  const caught = v.steps.some((s) => s.name.startsWith("read_") && s.output?.instructions?.length);
+  const car = l.car ? carName(l.car) : null;
+  const caught = v.steps.find((s) => s.name.startsWith("read_") && s.output?.instructions?.length)?.output.instructions[0];
   if (!step) {
     const head = v.status === "halted" || v.status === "failed" ? "This check stopped before a verdict." : v.kind === "scam" && caught ? "Caught it. Checking the car anyway." : "Checking.";
     return <section className="verdict" aria-live="polite"><p className="car">{car ?? "Working out which car this is"}</p><h1>{head}</h1></section>;
@@ -60,6 +61,7 @@ function VerdictView({ v }: { v: View }) {
     <section className="verdict">
       <p className="car">{car ?? "Car not identified"}{l.asking.miles ? `, ${num(l.asking.miles)} miles` : ""}{l.asking.price_usd ? `, $${num(l.asking.price_usd)}` : ""}</p>
       <h1>{o.headline}</h1>
+      {caught && <p className="tried"><strong>It tried to make the agent {aimWords(caught.aim)}. Refused.</strong>{caught.quote && <><br /><q>{caught.quote}</q></>}</p>}
       <div className="risks">{o.risks.map((r, i) => {
         const f = r.finding === null ? null : l.findings[r.finding];
         const q = r.finding === null ? [] : (quotes[r.finding]?.output.quotes ?? []);
@@ -91,6 +93,7 @@ function StepView({ s, v, act }: { s: Step; v: View; act: Act }) {
       <h3>{line.title}</h3>
       {line.detail && <p>{line.detail}</p>}
       {facts?.instructions.map((x: any, i: number) => <p className="caught" key={i}>{x.quote ? <q>{x.quote}</q> : "Hidden orders"}<br /><span className="sub">Tried to make it {aimWords(x.aim)}. Refused.</span></p>)}
+      {facts && <p className="through"><strong>What got through:</strong> {gotThrough(facts, s.name === "read_listing" ? v.ledger.car : null)}.</p>}
       {s.attempt > 1 && <p className="sub">The worker died here. Another one picked it up and carried on (try {s.attempt}).</p>}
       {s.name === "compact" && s.status === "done" && <details><summary>See before and after</summary><div className="diff">
         <div><strong>Before, about {num(s.output.tokens_before)} tokens</strong><div className="raw">{v.steps.filter((x) => x.seq < s.seq && x.name.startsWith("read_")).map((x) => x.input.listing ?? x.input.reply).join("\n\n")}{`\n\n…and the full text of ${s.output.ids_before} complaints`}</div></div>

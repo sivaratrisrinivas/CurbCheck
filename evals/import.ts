@@ -1,0 +1,28 @@
+// Turn what a person hands over into committed files. Reads standard input.
+//   labels     lines like "trap-01 pass optional note"
+//   listings   real listings, separated by a line of ---
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { scrub } from "./scrub.ts";
+
+const what = process.argv[2];
+const text = readFileSync(0, "utf8");
+const cases = JSON.parse(readFileSync("evals/cases.json", "utf8")) as { id: string; group: string }[];
+const file = "evals/labels.json";
+
+if (what === "labels") {
+  const labels = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+  for (const line of text.split("\n").map((l) => l.trim()).filter(Boolean)) {
+    const m = /^(\S+)\s+(pass|fail)\b\s*(.*)$/i.exec(line);
+    if (!m || !cases.some((c) => c.id === m[1])) throw new Error(`Can't read this grade: ${line}`);
+    labels[m[1]!] = { label: m[2]!.toLowerCase(), note: m[3] };
+  }
+  writeFileSync(file, JSON.stringify(labels, null, 1) + "\n");
+  console.log(`${Object.keys(labels).length} of ${cases.length} graded`);
+} else if (what === "listings") {
+  const real = text.split(/^-{3,}\s*$/m).map((x) => scrub(x.trim())).filter((x) => x.length > 20);
+  const numbered = real.map((listing, i) => ({ id: `real-${String(i + 1).padStart(2, "0")}`, group: "real", made_up: false, listing, vin: null }));
+  writeFileSync("evals/cases.json", JSON.stringify([...numbered, ...cases.filter((c) => c.group !== "real")], null, 1) + "\n");
+  console.log(`${real.length} real listings. Read each one for names before committing.`);
+} else {
+  throw new Error("say labels or listings");
+}
