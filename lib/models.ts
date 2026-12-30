@@ -5,7 +5,7 @@ import { createHmac } from "node:crypto";
 import { z } from "zod";
 import { secret as serverSecret } from "./approval.ts";
 import type { Facts } from "./facts.ts";
-import { BOXES, Form, inTheAd, isPlain, STATE_MEANS, tickMeans, tickName, toFacts, type Tick } from "./form.ts";
+import { BOXES, Form, inTheAd, isPlain, settle, STATE_MEANS, tickMeans, tickName, toFacts, type Tick } from "./form.ts";
 
 export type Usage = { model: string; tokens_in: number; tokens_out: number; cost_usd: number };
 export type Reply<T> = { value: T; usage: Usage };
@@ -139,7 +139,7 @@ export function claude(): Models {
     read: async (text, isReply) => {
       const data = asData(isReply ? "seller_reply" : "listing", text);
       const first = await ask("read", READER(isReply), data, Form, "low"), form = first.value;
-      const all: Tick[] = [...form.says, ...form.parts].slice(0, 60), found = all.filter((t) => inTheAd(t, text));
+      const all: Tick[] = [...form.says, ...form.parts].slice(0, 60).map(settle), found = all.filter((t) => inTheAd(t, text));
       if (!found.length) return { value: toFacts(form, [], all, []), usage: first.usage };
       const both = (u: Usage): Usage => ({ model: u.model, tokens_in: first.usage.tokens_in + u.tokens_in, tokens_out: first.usage.tokens_out + u.tokens_out, cost_usd: first.usage.cost_usd + u.cost_usd });
       try {

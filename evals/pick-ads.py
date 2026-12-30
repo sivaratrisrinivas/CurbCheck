@@ -1,7 +1,8 @@
 """Pick 20 real used-car ads by a rule fixed before anyone read them. Prints them unscrubbed, so never commit its output as it is.
 
     python3 evals/pick-ads.py path/to/cocoa > /tmp/ads.txt          the first 20, used for development
-    python3 evals/pick-ads.py path/to/cocoa fresh > /tmp/ads.txt    20 others, for the test
+    python3 evals/pick-ads.py path/to/cocoa fresh > /tmp/ads.txt    20 others, for the test of the second form
+    python3 evals/pick-ads.py path/to/cocoa new > /tmp/ads.txt      20 more, for the test of the third
 
 Source: craigslistbargain/scraper/data/negotiation/craigslist_car.json in github.com/stanfordnlp/cocoa at 52fb2d4 (MIT licence).
 """
@@ -24,11 +25,12 @@ for ad in sorted(ads, key=lambda a: a["post_id"]):
     key = re.sub(r"\W+", "", text(ad).lower())[:120]           # dealers repost the same text
     if fits(ad) and key not in seen:
         seen.add(key); pool.append(ad)
+used = set()
 picked = random.Random(SEED).sample(pool, WANT)
-if sys.argv[2:] == ["fresh"]:
-    first = {ad["post_id"] for ad in picked}
+for _ in range({"fresh": 1, "new": 2}.get("".join(sys.argv[2:]), 0)):
+    used |= {ad["post_id"] for ad in picked}
     SEED += 1
-    picked = random.Random(SEED).sample([ad for ad in pool if ad["post_id"] not in first], WANT)
+    picked = random.Random(SEED).sample([ad for ad in pool if ad["post_id"] not in used], WANT)
 print(f"{len(ads)} ads, {len(pool)} fit the rule, {WANT} picked with seed {SEED}", file=sys.stderr)
 for ad in picked:
     facts = ", ".join(f"{k}: {v}" for k, v in sorted(ad["attrs"].items()) if v)

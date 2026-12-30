@@ -73,6 +73,9 @@ export function inTheAd(t: Tick, source: string): boolean {
   return !(["damaged", "needs_repair", "worn"].includes(t.state) && /\b(no|zero|without)\b|\bfixed\b/.test(q));
 }
 
+/** A light that is on and a bulb that is out are opposites, and the reader mixes them up. The words settle it. */
+export const settle = (t: Tick): Tick => ("part" in t && t.part === "dashboard_warning_bulb" && !/bulb/.test(flat(t.quote)) ? { quote: t.quote, box: "warning_light" } : t);
+
 /** Turn the ticks that held up into typed facts. Real words the checker wasn't sure about become something for the buyer to read, never a fact. */
 export function toFacts(f: Form, kept: Tick[], dropped: Tick[], unsure = dropped): Facts {
   const has = new Set(kept.flatMap((t) => ("box" in t ? [t.box] : [])));

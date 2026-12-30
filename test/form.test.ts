@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { brandedByWords, checkFacts, Facts, PARTS, STATES } from "../lib/facts.ts";
 import { chooseOpening, wholeSentence } from "../lib/opening.ts";
-import { BOXES, Form, inTheAd, toFacts, type Tick } from "../lib/form.ts";
+import { BOXES, Form, inTheAd, settle, toFacts, type Tick } from "../lib/form.ts";
 import { emptyLedger, foldFacts } from "../lib/ledger.ts";
 import { facts } from "./helpers.ts";
 
@@ -103,6 +103,8 @@ test("a tick needs the ad's own words, and words that don't say the opposite", (
   assert.ok(!ok({ quote: "Pink slip in hand", box: "clean_history_report" }), "wrong subject");
   assert.ok(ok({ quote: "status: salvage", box: "title_salvage" }));
   assert.ok(ok({ quote: "Bumper is cracked", part: "bumper_or_fender", state: "damaged" }));
+  assert.deepEqual(settle({ quote: "check engine is on", part: "dashboard_warning_bulb", state: "needs_repair" }), { quote: "check engine is on", box: "warning_light" });
+  assert.ok("part" in settle({ quote: "bulb is out", part: "dashboard_warning_bulb", state: "needs_repair" }));
   assert.ok(!ok({ quote: "", part: "bumper_or_fender", state: "damaged" }), "no words at all");
 });
 
