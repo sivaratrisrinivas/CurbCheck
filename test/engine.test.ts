@@ -193,6 +193,22 @@ test("an answer we can't use is still counted, and so is a worker that died mid-
   await q("delete from runs where id = $1", [id]);
 });
 
+test("every fact the reader reports reaches the planner's ledger", async () => {
+  // The first real run dropped `symptoms` on the floor, so a rattling BMW got a verdict that never mentioned the rattle.
+  const id = await start(fixtureDeps({}, { read: async () => ({ usage: { model: "fixture", tokens_in: 1, tokens_out: 1, cost_usd: 0 }, value: facts({ vin: null, vin_refused: true, symptoms: ["engine_noise"], pressure: ["brushes_off_a_fault"], claims: ["title_not_in_sellers_name"], owners: 2 }) }) }));
+  const l = (await getRun(id))!.ledger;
+  assert.deepEqual(l.symptoms, ["engine_noise"]);
+  assert.deepEqual(l.claims, ["title_not_in_sellers_name", "owners:2"]);
+  assert.deepEqual(l.red_flags, ["Brushes off a fault as normal", "Dodges the VIN question", "The title isn't in the seller's name"]);
+  assert.deepEqual(l.asking, { price_usd: 8900, miles: 92000 });
+});
+
+test("the planner can end its own list with the verdict, and pays for one decision less", async () => {
+  const id = await start(fixtureDeps({}, { decide: async () => ({ usage: { model: "fixture", tokens_in: 1, tokens_out: 1, cost_usd: 0 }, value: { why: "", actions: [{ tool: "search_complaints", query: "timing chain" }, { tool: "write_verdict", query: null }] } }) }));
+  assert.equal((await names(id)).filter((n) => n === "decide").length, 1);
+  assert.equal((await getSteps(id)).at(-1)!.status, "locked");
+});
+
 test("a step that keeps failing gives up after three tries", async () => {
   const id = await createRun(LISTING, null);
   const broken = fixtureDeps({ decodeVin: async () => { throw new Error("down"); } });

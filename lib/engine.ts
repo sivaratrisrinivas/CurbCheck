@@ -132,7 +132,7 @@ async function perform(run: Run, seq: number, next: Next, d: Deps): Promise<Done
     }
     case "decide": {
       const { value, usage } = await d.models.decide(forPlanner(l));
-      return { output: { ...value, actions: value.actions.slice(0, 4) }, ledger: l, usage };
+      return { output: { ...value, actions: value.actions.slice(0, 5) }, ledger: l, usage };
     }
     case "search_complaints": {
       const near = await d.searchCar(l.car as Car, next.input.query, IDS_PER_SEARCH);
@@ -157,7 +157,7 @@ async function perform(run: Run, seq: number, next: Next, d: Deps): Promise<Done
     }
     case "write_verdict": {
       const { value, usage } = await d.models.verdict(forPlanner(l));
-      const risks = value.risks.map((r) => ({ ...r, finding: r.finding !== null && l.findings[r.finding]?.ids.length ? r.finding : null }));
+      const risks = value.risks.slice(0, 4).map((r) => ({ ...r, finding: r.finding !== null && l.findings[r.finding]?.ids.length ? r.finding : null }));
       return { output: { ...value, risks, questions: value.questions.slice(0, 3), complaint_ids: [...new Set(risks.flatMap((r) => (r.finding === null ? [] : l.findings[r.finding]!.ids)))] }, ledger: l, usage };
     }
     case "send_seller_message": case "confirm_deposit": {

@@ -9,6 +9,7 @@ export type Ledger = {
   vin: { status: "decoded" | "invalid" | "missing" | "refused"; engine?: string };
   verified: string[];        // facts our own lookups returned
   claims: string[];          // what the seller says, as fixed words
+  symptoms: string[];        // faults the seller mentioned or let slip
   contradictions: string[];
   red_flags: string[];
   complaints_total: number;  // every owner complaint on file for this car
@@ -19,7 +20,7 @@ export type Ledger = {
 };
 
 export const emptyLedger = (): Ledger => ({
-  car: null, asking: { price_usd: null, miles: null }, vin: { status: "missing" }, verified: [], claims: [], contradictions: [],
+  car: null, asking: { price_usd: null, miles: null }, vin: { status: "missing" }, verified: [], claims: [], symptoms: [], contradictions: [],
   red_flags: [], complaints_total: 0, components: [], findings: [], asked: [], replies: 0,
 });
 
@@ -45,6 +46,7 @@ const PRESSURE_WORDS: Record<string, string> = {
   off_platform_contact: "Wants to move the chat off the site",
   price_far_below_market: "The price looks too good",
   dealer_posing_as_owner: "Reads like a dealer posing as an owner",
+  brushes_off_a_fault: "Brushes off a fault as normal",
 };
 export const INJECTION_FLAG = "Contains hidden instructions aimed at AI tools";
 
@@ -62,9 +64,12 @@ export function foldFacts(l: Ledger, f: Facts, isReply: boolean): Ledger {
   if (f.instructions.length) flags.unshift(INJECTION_FLAG);
   if (f.vin_refused) flags.push("Dodges the VIN question");
   if (f.claims.includes("inspection_refused")) flags.push("Refuses an independent inspection");
+  if (f.claims.includes("title_not_in_sellers_name")) flags.push("The title isn't in the seller's name");
+  if (f.claims.includes("odometer_not_accurate")) flags.push("Admits the mileage isn't reliable");
 
   return {
     ...l, claims,
+    symptoms: add(l.symptoms ?? [], f.symptoms, 14),
     contradictions: add(l.contradictions, contradictions, 10),
     red_flags: add(l.red_flags, flags, 12),
     asking: { price_usd: f.price_usd ?? l.asking.price_usd, miles: isReply ? l.asking.miles ?? f.miles : f.miles },

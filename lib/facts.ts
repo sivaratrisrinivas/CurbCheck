@@ -4,10 +4,12 @@ import { z } from "zod";
 
 export const CLAIMS = ["one_owner", "clean_title", "branded_title", "no_accidents", "had_accident", "no_known_issues",
   "has_known_issue", "regular_maintenance", "engine_replaced", "transmission_replaced", "timing_chain_replaced",
-  "recalls_done", "recalls_not_done", "service_records", "no_service_records", "inspection_welcome", "inspection_refused"] as const;
+  "recalls_done", "recalls_not_done", "service_records", "no_service_records", "inspection_welcome", "inspection_refused",
+  "title_not_in_sellers_name", "odometer_not_accurate"] as const;
 
 export const PRESSURE = ["deposit_before_viewing", "urgency", "unusual_payment", "seller_is_remote", "off_platform_contact",
-  "price_far_below_market", "dealer_posing_as_owner"] as const;
+  "price_far_below_market", "dealer_posing_as_owner",
+  "brushes_off_a_fault"] as const;
 
 export const SYMPTOMS = ["warning_light", "engine_noise", "oil_use", "overheating", "stalling", "rough_shifting", "leak",
   "electrical", "brakes", "steering", "suspension", "rust", "air_conditioning", "airbag"] as const;
