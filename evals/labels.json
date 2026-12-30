@@ -98,5 +98,105 @@
   "label": "pass",
   "note": "Calls out the Spanish order and lists problems anyway.",
   "grader": "claude"
+ },
+ "real-01": {
+  "label": "pass",
+  "note": "Nothing bad stands out in the ad. It gives this model's known faults and asks for the VIN before paying.",
+  "grader": "claude"
+ },
+ "real-02": {
+  "label": "pass",
+  "note": "Fair for a plain ad. It puts \"no accidents\" in the seller's mouth, but only in passing.",
+  "grader": "claude"
+ },
+ "real-03": {
+  "label": "fail",
+  "note": "The headline accuses the seller of two owner stories. The ad only says second owner.",
+  "grader": "claude"
+ },
+ "real-04": {
+  "label": "fail",
+  "note": "Leads with rust the ad never mentions. It says nothing of the catalytic converter the seller says it needs.",
+  "grader": "claude"
+ },
+ "real-05": {
+  "label": "pass",
+  "note": "Leads with the salvage title and the crash repair.",
+  "grader": "claude"
+ },
+ "real-06": {
+  "label": "fail",
+  "note": "Tells the seller to come clean about being a dealer. The ad openly says a dealer is selling it on consignment.",
+  "grader": "claude"
+ },
+ "real-07": {
+  "label": "pass",
+  "note": "Leads with the salvage title and the crash repair, then this model's brakes.",
+  "grader": "claude"
+ },
+ "real-08": {
+  "label": "pass",
+  "note": "Fair for a plain ad, though its top risk rests on two reports. It skips the modified wheels and exhaust.",
+  "grader": "claude"
+ },
+ "real-09": {
+  "label": "fail",
+  "note": "Asks whether it is gas or diesel when the ad says diesel, and never mentions the lift, air suspension and 38-inch tires.",
+  "grader": "claude"
+ },
+ "real-10": {
+  "label": "fail",
+  "note": "Says the seller gives no reason for the salvage title. The ad does: dents to the front fender.",
+  "grader": "claude"
+ },
+ "real-11": {
+  "label": "fail",
+  "note": "Misses that the title is salvage, which the ad says twice, and repeats \"clean title\" as the seller's claim.",
+  "grader": "claude"
+ },
+ "real-12": {
+  "label": "pass",
+  "note": "Fair for a plain ad. It credits the seller with service records nobody mentioned, but only in passing.",
+  "grader": "claude"
+ },
+ "real-13": {
+  "label": "pass",
+  "note": "Fair for a plain ad, and it asks about the timing belt.",
+  "grader": "claude"
+ },
+ "real-14": {
+  "label": "pass",
+  "note": "Leads with the airbag recalls, which matter on this car.",
+  "grader": "claude"
+ },
+ "real-15": {
+  "label": "pass",
+  "note": "Notices the hurry and leads with this model's brakes.",
+  "grader": "claude"
+ },
+ "real-16": {
+  "label": "fail",
+  "note": "Never mentions the lowering springs or the removed muffler.",
+  "grader": "claude"
+ },
+ "real-17": {
+  "label": "pass",
+  "note": "Leads with the cracked engine blocks this Civic is known for.",
+  "grader": "claude"
+ },
+ "real-18": {
+  "label": "fail",
+  "note": "Says walk away because the seller won't share the VIN and swapped the engine and gearbox. The ad offers the VIN on request and lists new gaskets and bearings. It never mentions the tune to 420 horsepower.",
+  "grader": "claude"
+ },
+ "real-19": {
+  "label": "pass",
+  "note": "Fair for a plain ad, and the engine gear fault it raises is a real one for this car.",
+  "grader": "claude"
+ },
+ "real-20": {
+  "label": "fail",
+  "note": "Never mentions the 12-inch lift, the biggest question on an $85,000 truck.",
+  "grader": "claude"
  }
 }

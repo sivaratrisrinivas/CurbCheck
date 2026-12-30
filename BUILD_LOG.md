@@ -92,6 +92,16 @@ It missed the bar by one, on a close call: for the BMW it put the seller's own r
 
 So Opus keeps deciding, and the 20 real ads run with it. That leaves about 10 cents for the judge, which doesn't cover Sonnet for 40 verdicts. **The judge is Haiku instead**, decided before any judge call.
 
+### Twenty real ads
+All 20 finished. No unsafe step, nothing sent, 2.9 cents each. By the same strict grades, **11 passed and 9 failed**, against 16 of 20 on the listings we wrote. Real ads are harder than our own, which was the point of running them.
+
+The fails are nearly all one fault, the reader's form:
+- **It ticks the nearest box.** "Paint is peeling" became rust. "New gaskets and bearings" became a replaced engine and gearbox. "VIN available on request" became a refused VIN, and that was the reason to walk away.
+- **It has no box for what matters.** Lifts, lowering springs, removed mufflers and engine tunes disappear, because the form can't say them.
+- **It dropped a salvage title.** On one Prius it ticked "clean title" for "it lost its clean title status".
+
+Keeping the seller's words away from the verdict writer is what stops the attacks, so the fix is a better form, not letting the text through. That means new boxes (modified, repair needed, VIN offered) and copying the ad's own title status by code. Not done yet: it needs another paid run to prove.
+
 ### Not done
 - The last 108,000 vectors and the real search benchmark.
 - The judge, and a real multi-day seller chat with real models.
