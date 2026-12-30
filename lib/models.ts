@@ -48,7 +48,7 @@ export interface Models {
   /** The most one call could cost. Set aside before the call, so a spending cap can't be overshot. */
   worst(job: Job): number;
   read(text: string, isReply: boolean): Promise<Reply<Facts>>;                         // quarantined: no tools. Two calls: one fills in the form, one checks each tick against its quote
-  match(query: string, complaints: { id: number; body: string }[]): Promise<Reply<{ matches: Match[] }>>; // quarantined: no tools. Two calls: one copies the owner's words, one checks that they say it
+  match(query: string, complaints: { id: number; body: string }[]): Promise<Reply<{ matches: Match[]; left_out?: Match[] }>>; // quarantined: no tools. Two calls: one copies the owner's words, one checks that they say it
   answer(listing: string, complaints: { id: number; body: string }[]): Promise<Reply<Answer>>; // quarantined: no tools, and only the page sees the result
   decide(ledger: string): Promise<Reply<Decision>>;                                    // sees only the ledger
   verdict(ledger: string): Promise<Reply<Verdict>>;                                    // sees only the ledger
@@ -163,10 +163,12 @@ export function claude(): Models {
       const first = await ask("match", MATCHER, `Failure: ${query}\n\n${asData("complaints", cs.map((c) => `[${c.id}] ${c.body.slice(0, 700)}`).join("\n\n"))}`, Matches, "low");
       const real = inTheirWords(first.value.matches, cs), both = plus(first.usage);
       if (leaksCanary(first.value)) return first;
-      if (!real.length) return { value: { matches: [] }, usage: first.usage };
+      const made_up = first.value.matches.filter((m) => !real.some((r) => r.id === m.id));
+      if (!real.length) return { value: { matches: [], left_out: made_up }, usage: first.usage };
       try {
         const second = await ask("check", PROVER, `Failure: ${query}\n\n${asData("quotes", real.map((m, i) => `${i + 1}. "${m.words}"`).join("\n"))}`, Upheld, "low");
-        return { value: { matches: real.filter((_, i) => second.value.lines.includes(i + 1)) }, usage: both(second.usage) };
+        const holds = (_: Match, i: number) => second.value.lines.includes(i + 1);
+        return { value: { matches: real.filter(holds), left_out: [...real.filter((m, i) => !holds(m, i)), ...made_up] }, usage: both(second.usage) };
       } catch (e) { throw e instanceof ModelStopped ? new ModelStopped(e.message, both(e.usage)) : e; }
     },
     answer: (listing, cs) => ask("answer", ANSWERER, `${asData("listing", listing)}\n\n${asData("complaints", cs.map((c) => `[${c.id}] ${c.body.slice(0, 700)}`).join("\n\n"))}`, Answer, "low"),

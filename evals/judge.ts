@@ -19,7 +19,7 @@ const labels = JSON.parse(read("labels")) as Record<string, { label: Label; note
 const file = "evals/judged.json";
 const judged: Judged[] = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : [];
 const [{ usd }] = await q("select coalesce(sum(cost_usd), 0)::float8 as usd from steps") as [{ usd: number }];
-const reads = sideSpend("reads");
+const reads = sideSpend("reads", "matches");
 const spent = () => usd + reads + judged.reduce((a, j) => a + j.cost_usd, 0);
 const prompt = `${model} ${stamp()}`;
 

@@ -16,6 +16,7 @@
     "bench": "node --import tsx repro/bench.ts",
     "evals:run": "node --import tsx evals/run.ts",
     "evals:read": "node --import tsx evals/read.ts",
+    "evals:match": "node --import tsx evals/match.ts",
     "evals:judge": "node --import tsx evals/judge.ts",
     "evals:import": "node --import tsx evals/import.ts",
     "evals:compare": "node --import tsx evals/compare.ts",

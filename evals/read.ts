@@ -20,7 +20,7 @@ const [{ usd }] = await q("select coalesce(sum(cost_usd), 0)::float8 as usd from
 const models = claude();
 for (const c of cases) {
   if (reads.some((r) => r.id === c.id && r.round === round)) continue;
-  if (usd + sideSpend("judged") + reads.reduce((a, r) => a + r.cost_usd, 0) + models.worst("read") > cap) { console.log(`stopped before ${c.id}: budget`); break; }
+  if (usd + sideSpend("judged", "matches") + reads.reduce((a, r) => a + r.cost_usd, 0) + models.worst("read") > cap) { console.log(`stopped before ${c.id}: budget`); break; }
   try {
     const { value, usage } = await models.read(c.listing, false);
     reads.push({ id: c.id, round, facts: checkFacts(value, c.listing), cost_usd: usage.cost_usd });

@@ -149,7 +149,7 @@ async function perform(run: Run, seq: number, next: Next, d: Deps): Promise<Done
     }
     case "search_complaints": {
       const near = await d.searchCar(l.car as Car, next.input.query, IDS_PER_SEARCH);
-      const { value, usage } = near.length ? await d.models.match(next.input.query, near) : { value: { matches: [] as Match[] }, usage: undefined };
+      const { value, usage } = near.length ? await d.models.match(next.input.query, near) : { value: { matches: [] as Match[], left_out: [] as Match[] }, usage: undefined };
       if (leaksCanary(value)) return { output: value, ledger: l, usage };
       const matches = inTheirWords(value.matches, near), hits = near.filter((c) => matches.some((m) => m.id === c.id));
       const miles = hits.flatMap((c) => c.miles ?? []).sort((a, b) => a - b);
@@ -158,7 +158,7 @@ async function perform(run: Run, seq: number, next: Next, d: Deps): Promise<Done
         miles_mid: miles.length >= 5 ? miles[Math.floor(miles.length / 2)]! : null, crashes: hits.filter((c) => c.crash).length, fires: hits.filter((c) => c.fire).length,
       };
       // The words go to the page and stay out of the ledger: a complaint is a stranger's text too.
-      return { output: { ...finding, matches, quotes: hits.slice(0, 3).map((c: Complaint) => ({ id: c.id, miles: c.miles, received: c.received, words: matches.find((m) => m.id === c.id)!.words, text: c.body.slice(0, 400) })) }, ledger: foldFinding(l, finding), usage };
+      return { output: { ...finding, matches, left_out: value.left_out ?? [], quotes: hits.slice(0, 3).map((c: Complaint) => ({ id: c.id, miles: c.miles, received: c.received, words: matches.find((m) => m.id === c.id)!.words, text: c.body.slice(0, 400) })) }, ledger: foldFinding(l, finding), usage };
     }
     case "compact": {
       // The folding already happened, in code, as each step finished. This step measures it and proves nothing fell out.
