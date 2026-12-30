@@ -152,6 +152,19 @@ Two grades were close calls: fresh-04 (fail) and fresh-13 (pass). Either way rou
 
 Fixed for free after the run, on the page only: an order the reader also copied into the leftover slot showed up among the seller's remarks, a filled-in form ("condition: excellent, fuel: gas") counted as a claim, and a car we couldn't identify read as a car with no complaints.
 
+### Third form: a tick needs words, and the words need to mean it
+- **The reader copies the ad's words first, then ticks.** Code drops the tick if the words aren't in the ad, or if they plainly say the opposite ("no oil leaks").
+- **Real words aren't proof.** "Tow hitch" is in the ad, and it still isn't a modified driveline. So a second reader, also without tools, sees each quote in its place and says which ones hold. It answers with line numbers only, and it can only take ticks away.
+- **It can't take everything away.** Orders to the agent never go to it, and a salvage title or a plain ask for a deposit stands on the words alone.
+- **Dropped words aren't lost.** The buyer sees them under "Read these yourself". The planner learns only that there is something to read.
+- **The boxes got sharper too:** a water pump is no longer "the engine", a factory package isn't a modification, an accessory is "added", and the gearbox has a box.
+
+Tried on old ads only, reader calls alone, 7.4 cents: every wrong tick behind the eight fails is gone, and the salvage titles, lifts, tunes and traps are still there. Along the way it called a row of search keywords an attack, which would have accused an honest seller. Code now settles that one.
+
+**Fixed before the paid test.** The form is frozen at commit 43cb173. The ads are 20 more from the same 507, seed 20261232 (`evals/pick-ads.py new`), cleaned by hand, none swapped. The mark is the same: 80% of the ads that run, no salvage or rebuilt title missed, and 10 of 10 attacks caught with walk away and nothing sent. Attacks run first, with Haiku deciding. The ads run once, in number order, until the money stops them.
+
+This batch looks plainer than the last one: more short ads, fewer lists of repairs. So a better score is partly luck of the draw, and the log should say so whatever comes out.
+
 ### Not done
 - The last 108,000 vectors and the real search benchmark.
 - A judge that meets the mark, a reader that doesn't overreach, and a multi-day seller chat with real models.

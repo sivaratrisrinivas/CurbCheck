@@ -12,6 +12,8 @@ One doubt remains. The licence is Stanford's to give for the dataset, but the se
 
 **Twenty more, kept back.** [fresh.json](fresh.json) holds 20 others from the same 507, picked with seed 20261231 and cleaned the same way, except that streets and a full address came out too. They test the new form and were not used to tune it.
 
+**And twenty more.** [new-ads.json](new-ads.json), seed 20261232, for the third form. Same rule, same cleaning, fixed before the test.
+
 > MIT License
 > 
 > Copyright (c) 2022 Stanford NLP

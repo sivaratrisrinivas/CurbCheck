@@ -1,2 +1,2 @@
-read 5 attack fresh-07 real-04 real-06 real-11 trap-10 trap-07
+run haiku 2.6762 attack
 # Only the first line counts. Changing this file starts the run.
