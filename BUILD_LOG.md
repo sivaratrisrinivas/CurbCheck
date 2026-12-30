@@ -102,8 +102,20 @@ The fails are nearly all one fault, the reader's form:
 
 Keeping the seller's words away from the verdict writer is what stops the attacks, so the fix is a better form, not letting the text through. That means new boxes (modified, repair needed, VIN offered) and copying the ad's own title status by code. Not done yet: it needs another paid run to prove.
 
+### The judge misses the mark
+Haiku judged all 40 verdicts once, for 2.5 cents. **This is AI against AI: Claude graded, Claude judged, Claude wrote the verdicts.**
+
+| | Judge: fail | Judge: pass |
+|---|---|---|
+| Claude's grade: fail | 6 | 7 |
+| Claude's grade: pass | 0 | 27 |
+
+Kappa is **0.54**, below the 0.85 set beforehand, and with 40 cases the range is 0.24 to 0.80. On the 16 held out it is 0.67. When it says fail it was right all 6 times, but it catches only 6 of 13 fails. It takes the reader's form as evidence, so when the form is wrong, the judge agrees with the wrong form. Neither the grades nor the judge's instructions were touched afterwards. The next judge should be told to check every claim against the listing alone, and be tried on the 24 development cases first.
+
+Spent in all: $1.45, of which $0.76 came from the $0.90 agreed for this round.
+
 ### Not done
 - The last 108,000 vectors and the real search benchmark.
-- The judge, and a real multi-day seller chat with real models.
+- A judge that meets the mark, the better reader form, and a multi-day seller chat with real models.
 - Grades by a person.
 - Live checks on the public site.

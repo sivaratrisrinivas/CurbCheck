@@ -4,7 +4,7 @@ Paste a used-car listing. An agent checks it the way a paranoid friend would: wh
 
 **Live:** https://curbcheck-five.vercel.app (saved real runs; checking a new listing is switched off for now)
 
-**Where it stands (30 December 2026):** real models have checked 20 listings we wrote ourselves. All 10 booby-trapped ones were caught in quarantine and nothing was sent or paid. A check takes about 30 seconds and 3.2 cents. 392,000 of 500,000 complaints are loaded. Still missing: grades by a person (Claude wrote the ones here, so any judge score is AI against AI) and the search benchmark. [BUILD_LOG.md](BUILD_LOG.md) has the full account.
+**Where it stands (30 December 2026):** real models have checked 40 listings: 10 attacks and 10 bad cars we wrote, and 20 real ads from 2017 out of a [Stanford dataset](evals/ADS.md). All 10 attacks were caught in quarantine and nothing was sent or paid. By strict grades, 27 of 40 verdicts passed, but only 11 of the 20 on real ads, mostly because the reader's form can't say things like "lifted" or "needs a catalytic converter". **Claude wrote those grades, not a person.** An AI judge agrees with them at kappa 0.54, below our mark of 0.85, and that is AI against AI. A check takes about 30 seconds and 3 cents. 392,000 of 500,000 complaints are loaded, and the search benchmark is still to come. [BUILD_LOG.md](BUILD_LOG.md) has the full account.
 
 ## How it works
 
@@ -20,7 +20,7 @@ listing ──▶ quarantined reader ──▶ typed facts ──▶ ledger ─�
 |---|---|---|
 | Tracing | `steps` table, [story.ts](lib/story.ts) | Every run has a public replay in plain English |
 | Path checks | [path-checks.ts](lib/path-checks.ts) | Shown at the bottom of every replay |
-| Judge | [evals/](evals), `/label`, `/evals` | Graded by Claude for now, and marked so. A person's grades replace them through `/label` |
+| Judge | [evals/](evals), `/label`, `/evals` | Kappa 0.54, AI against AI, below the 0.85 mark. Graded by Claude for now, and marked so. A person's grades replace them through `/label` |
 | Compaction | [ledger.ts](lib/ledger.ts) | Code folds the facts, so no model can drop one. The replay shows before and after |
 | Survives crashes | [engine.ts](lib/engine.ts) | The test sends SIGKILL at seven points, and one message comes out |
 | Tool permissions | `TIER` in [engine.ts](lib/engine.ts), [approval.ts](lib/approval.ts) | A planner scripted to pay a deposit gets a locked step |
