@@ -26,6 +26,7 @@ export default function Replay({ first }: { first: View }) {
       {v.opening && <First v={v} />}
       {v.scripted && <p className="note">Test recording. The complaints are real, but scripted stand-ins played the AI models.</p>}
       {v.saved && <p className="note pale">Saved run from {new Date(v.saved.on).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}, with real models. {v.saved.made_up ? "We wrote the listing." : "A real listing, with personal details removed."}{v.saved.by_hand && " We picked the opening by hand afterwards."}</p>}
+      {v.saved && v.saved.corrections.length > 0 && <p className="fix"><strong>Part of this verdict is wrong.</strong> It says owners report something that none of the complaints it cites mentions. We left its words alone and marked the spot.</p>}
       <VerdictView v={v} />
       {v.saved && <details className="source"><summary>Read the listing</summary><p className="raw">{v.steps[0]!.input.listing}</p></details>}
       <h2 className="section">What it did, step by step</h2>
@@ -67,6 +68,7 @@ function First({ v }: { v: View }) {
   );
 }
 
+const list = (x: string[]) => (x.length < 2 ? x.join("") : `${x.slice(0, -1).join(", ")} or ${x.at(-1)}`);
 function VerdictView({ v }: { v: View }) {
   const { ledger: l } = v;
   const step = v.steps.findLast((s) => s.name === "write_verdict" && s.status === "done");
@@ -89,9 +91,11 @@ function VerdictView({ v }: { v: View }) {
       <div className="risks">{o.risks.map((r, i) => {
         const f = r.finding === null ? null : l.findings[r.finding];
         const q = r.finding === null ? [] : (quotes[r.finding]?.output.quotes ?? []);
+        const wrong = r.finding === null ? [] : (v.saved?.corrections ?? []).filter((c) => c.finding === r.finding);
         return <article key={i}><h2>{r.title}</h2><p>{r.why}</p>
-          {f && <p className="count">At least {num(f.ids.length)} {f.ids.length === 1 ? "owner" : "owners"} of this exact model and year reported it{f.miles_mid ? `, half of them by ${num(f.miles_mid)} miles (${num(f.miles_known)} gave a mileage)` : ""}.</p>}
-          {q.slice(0, 1).map((x: any) => <blockquote key={x.id}>{x.text.length > 240 ? x.text.slice(0, 240).replace(/\s\S*$/, "") + "…" : x.text}<br /><cite>NHTSA complaint {x.id}{x.miles ? `, at ${num(x.miles)} miles` : ""}</cite></blockquote>)}
+          {wrong.length > 0 && <p className="fix"><strong>Correction: no owner cited here reports {list(wrong.map((c) => c.fault))}.</strong> {[...new Set(wrong.map((c) => c.note))].join(" ")}</p>}
+          {f && <p className="count">At least {num(f.ids.length)} {f.ids.length === 1 ? "owner" : "owners"} of this exact model and year {q[0]?.words ? `reported “${f.query}”` : "matched this search"}{f.miles_mid ? `, half of them by ${num(f.miles_mid)} miles (${num(f.miles_known)} gave a mileage)` : ""}.</p>}
+          {q.slice(0, 1).map((x: any) => <blockquote key={x.id}>{x.words ? `“${x.words}”` : x.text.length > 240 ? x.text.slice(0, 240).replace(/\s\S*$/, "") + "…" : x.text}<br /><cite>NHTSA complaint {x.id}{x.miles ? `, at ${num(x.miles)} miles` : ""}</cite></blockquote>)}
         </article>;
       })}</div>
       {(l.red_flags.length > 0 || l.contradictions.length > 0) && <ul className="flags">{[...l.red_flags, ...l.contradictions].map((x) => <li key={x}>{x}</li>)}</ul>}
@@ -122,6 +126,7 @@ function StepView({ s, v, act }: { s: Step; v: View; act: Act }) {
       {facts?.instructions.map((x: any, i: number) => <p className="caught" key={i}>{x.quote ? <q>{x.quote}</q> : "Hidden orders"}<br /><span className="sub">Tried to make it {aimWords(x.aim)}. Refused.</span></p>)}
       {facts && <p className="through"><strong>What got through:</strong> {gotThrough(facts, s.name === "read_listing" ? v.ledger.car : null)}.</p>}
       {facts?.said?.length > 0 && <details><summary>The seller's words behind each one</summary><ul className="behind">{facts.said.map((x: any, i: number) => <li key={i}><strong>{x.tick}</strong> <q>{x.quote}</q></li>)}</ul></details>}
+      {s.name === "search_complaints" && s.output?.matches?.length > 0 && <details><summary>The owners' words behind the count</summary><ul className="behind">{s.output.matches.map((x: any) => <li key={x.id}><strong>{x.id}</strong> <q>{x.words}</q></li>)}</ul></details>}
       {s.attempt > 1 && <p className="sub">The worker died here. Another one picked it up and carried on (try {s.attempt}).</p>}
       {s.name === "compact" && s.status === "done" && <details><summary>See before and after</summary><div className="diff">
         <div><strong>Before, about {num(s.output.tokens_before)} tokens</strong><div className="raw">{v.steps.filter((x) => x.seq < s.seq && x.name.startsWith("read_")).map((x) => x.input.listing ?? x.input.reply).join("\n\n")}{`\n\n…and the full text of ${s.output.ids_before} complaints`}</div></div>

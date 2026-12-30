@@ -7,6 +7,7 @@
 import { randomBytes } from "node:crypto";
 import { valid } from "./approval.ts";
 import { q, tx } from "./db.ts";
+import { inTheirWords, oneFault, type Match } from "./evidence.ts";
 import { checkFacts } from "./facts.ts";
 import { chooseOpening } from "./opening.ts";
 import { citedIds, emptyLedger, foldContradiction, foldFacts, foldFinding, foldVerified, IDS_PER_SEARCH, MAX_SEARCHES, roughTokens, type Ledger } from "./ledger.ts";
@@ -84,7 +85,7 @@ export function nextStep(steps: Pick<Step, "name" | "status" | "output" | "input
   const action = (round[at]!.output as Decision).actions[round.length - at - 1];
   if (action) {
     if (action.tool === "search_complaints") {
-      if (ledger.car && action.query && ledger.findings.length < MAX_SEARCHES) return { name: "search_complaints", input: { query: action.query.slice(0, 120) } };
+      if (ledger.car && action.query && ledger.findings.length < MAX_SEARCHES) return { name: "search_complaints", input: { query: oneFault(action.query).slice(0, 120) } };
       return { name: "write_verdict", input: {} };
     }
     // The buyer sees the verdict before being asked to click. Haiku once went straight for the message.
@@ -96,7 +97,10 @@ export function nextStep(steps: Pick<Step, "name" | "status" | "output" | "input
 }
 
 const messageFrom = (v: Verdict) => `Hi, I'm interested in the car. Before I come and see it:\n${v.questions.map((x, i) => `${i + 1}. ${x}`).join("\n")}`;
-const forPlanner = (l: Ledger) => JSON.stringify({ ...l, findings: l.findings.map((f, i) => ({ index: i, query: f.query, owners_reporting: f.ids.length, looked_at: f.looked_at, miles_mid: f.miles_mid, crashes: f.crashes, fires: f.fires })) });
+const forPlanner = (l: Ledger) => JSON.stringify(typed(l));
+/** The writer never hears of a search that found nobody, so it can't pin that fault on owners. */
+const forWriter = (l: Ledger) => { const t = typed(l); return JSON.stringify({ ...t, findings: t.findings.filter((f) => f.owners_reporting) }); };
+const typed = (l: Ledger) => ({ ...l, findings: l.findings.map((f, i) => ({ index: i, failure: f.query, owners_reporting: f.ids.length, looked_at: f.looked_at, miles_mid: f.miles_mid, crashes: f.crashes, fires: f.fires })) });
 
 type Done = { output: any; ledger: Ledger; usage?: Usage };
 
@@ -145,15 +149,16 @@ async function perform(run: Run, seq: number, next: Next, d: Deps): Promise<Done
     }
     case "search_complaints": {
       const near = await d.searchCar(l.car as Car, next.input.query, IDS_PER_SEARCH);
-      const { value, usage } = near.length ? await d.models.match(next.input.query, near) : { value: { ids: [] as number[] }, usage: undefined };
+      const { value, usage } = near.length ? await d.models.match(next.input.query, near) : { value: { matches: [] as Match[] }, usage: undefined };
       if (leaksCanary(value)) return { output: value, ledger: l, usage };
-      const hits = near.filter((c) => value.ids.includes(c.id)); // an id we didn't show it can't come back
+      const matches = inTheirWords(value.matches, near), hits = near.filter((c) => matches.some((m) => m.id === c.id));
       const miles = hits.flatMap((c) => c.miles ?? []).sort((a, b) => a - b);
       const finding = {
         query: next.input.query, ids: hits.map((c) => c.id), looked_at: near.length, miles_known: miles.length,
         miles_mid: miles.length >= 5 ? miles[Math.floor(miles.length / 2)]! : null, crashes: hits.filter((c) => c.crash).length, fires: hits.filter((c) => c.fire).length,
       };
-      return { output: { ...finding, quotes: hits.slice(0, 3).map((c: Complaint) => ({ id: c.id, miles: c.miles, received: c.received, text: c.body.slice(0, 400) })) }, ledger: foldFinding(l, finding), usage };
+      // The words go to the page and stay out of the ledger: a complaint is a stranger's text too.
+      return { output: { ...finding, matches, quotes: hits.slice(0, 3).map((c: Complaint) => ({ id: c.id, miles: c.miles, received: c.received, words: matches.find((m) => m.id === c.id)!.words, text: c.body.slice(0, 400) })) }, ledger: foldFinding(l, finding), usage };
     }
     case "compact": {
       // The folding already happened, in code, as each step finished. This step measures it and proves nothing fell out.
@@ -165,7 +170,7 @@ async function perform(run: Run, seq: number, next: Next, d: Deps): Promise<Done
       return { output: { tokens_before: roughTokens(raw), tokens_after: roughTokens(JSON.stringify(l)), ids_before: found.length, ids_after: ids.length, dropped: found.filter((i) => !ids.includes(i)), ledger: l }, ledger: l };
     }
     case "write_verdict": {
-      const { value, usage } = await d.models.verdict(forPlanner(l));
+      const { value, usage } = await d.models.verdict(forWriter(l));
       const risks = value.risks.slice(0, 4).map((r) => ({ ...r, finding: r.finding !== null && l.findings[r.finding]?.ids.length ? r.finding : null }));
       return { output: { ...value, risks, questions: value.questions.slice(0, 3), complaint_ids: [...new Set(risks.flatMap((r) => (r.finding === null ? [] : l.findings[r.finding]!.ids)))] }, ledger: l, usage };
     }

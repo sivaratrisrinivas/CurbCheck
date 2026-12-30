@@ -48,7 +48,7 @@ export function tell(s: Step): Line {
     case "get_recalls": return { tone: "plain", title: `Found ${n(o.recalls.length, "recall")} for this model and year` };
     case "count_complaints": return { tone: "plain", title: `${n(o.total, "owner")} ${o.total === 1 ? "has" : "have"} filed a complaint about this car`, detail: o.components.slice(0, 3).map(([p, c]: [string, number]) => `${p.toLowerCase()} ${c}`).join(", ") };
     case "decide": return { tone: "plain", title: o.actions.some((a: any) => a.tool === "search_complaints") ? "Decided what to look for" : "Decided what to do next", detail: o.why };
-    case "search_complaints": return { tone: o.ids.length ? "good" : "plain", title: `${n(o.ids.length, "owner")} reported “${o.query}”`, detail: `Out of the ${o.looked_at} closest complaints for this car.` };
+    case "search_complaints": return { tone: o.ids.length ? "good" : "plain", title: `${n(o.ids.length, "owner")} ${o.matches ? "reported" : "matched"} “${o.query}”`, detail: `Out of the ${o.looked_at} closest complaints for this car.` };
     case "compact": return { tone: o.dropped.length ? "danger" : "good", title: `Packed its memory down from about ${o.tokens_before.toLocaleString("en-US")} tokens to ${o.tokens_after.toLocaleString("en-US")}`, detail: `${o.ids_after} of ${o.ids_before} complaint records kept.` };
     case "find_answer": return o.kind === "reply" ? { tone: "good", title: "Found an owner who answers the seller", detail: "A second model with no tools paired them. Code checked both quotes word for word." }
       : { tone: "plain", title: o.kind === "attack" ? "Didn't give the ad the first word" : "Found no owner who answers the seller" };

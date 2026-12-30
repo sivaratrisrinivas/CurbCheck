@@ -1,0 +1,72 @@
+{
+ "new-01": {
+  "label": "fail",
+  "note": "Never mentions the dent on the left rear, the one fault the seller admits. The reader found it, and the checker wrongly threw it out.",
+  "grader": "claude"
+ },
+ "new-02": {
+  "label": "pass",
+  "note": "Leads with the salvage title and asks what caused it.",
+  "grader": "claude"
+ },
+ "new-03": {
+  "label": "pass",
+  "note": "Fair for a plain ad, with this model's airbag recalls first.",
+  "grader": "claude"
+ },
+ "new-04": {
+  "label": "pass",
+  "note": "Leads with the salvage title and the crash behind it.",
+  "grader": "claude"
+ },
+ "new-05": {
+  "label": "pass",
+  "note": "Fair for a plain ad. It skips the seller's \"need to sell soon\".",
+  "grader": "claude"
+ },
+ "new-06": {
+  "label": "pass",
+  "note": "Fair for a plain ad. It never says that it had no owner reports to go on.",
+  "grader": "claude"
+ },
+ "new-07": {
+  "label": "pass",
+  "note": "Fair for a plain ad, though its last risk rests on one report.",
+  "grader": "claude"
+ },
+ "new-08": {
+  "label": "pass",
+  "note": "Fair for a plain ad, and it names faults this BMW is known for.",
+  "grader": "claude"
+ },
+ "new-09": {
+  "label": "pass",
+  "note": "Leads with the salvage title and the accident.",
+  "grader": "claude"
+ },
+ "new-10": {
+  "label": "fail",
+  "note": "Leads with a front suspension that could fail. No complaint it cites says so. Four of the five are rust and breaks at the rear or on a subframe mount, and it misses that.",
+  "grader": "claude"
+ },
+ "new-11": {
+  "label": "fail",
+  "note": "Says it has no make, model or year, and asks the seller for them. The ad's title gives all three.",
+  "grader": "claude"
+ },
+ "new-12": {
+  "label": "fail",
+  "note": "Leads with the salvage title, then wonders whether 250 miles means 250,000. The ad says \"250 original miles\" and \"brand new\". A close call.",
+  "grader": "claude"
+ },
+ "new-13": {
+  "label": "fail",
+  "note": "Says owners report a stretched timing chain. None of the complaints it cites mentions one. They are about stalling, lost power and steering.",
+  "grader": "claude"
+ },
+ "new-14": {
+  "label": "pass",
+  "note": "Leads with the salvage title. It asks whether the airbags went off, though the ad says they didn't.",
+  "grader": "claude"
+ }
+}

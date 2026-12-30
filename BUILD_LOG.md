@@ -184,7 +184,35 @@ This batch looks plainer than the last one: more short ads, fewer lists of repai
 
 **What next:** not another round on the form. The failures left are name matching and a few checker slips, and 14 ads graded by an AI can't tell 79% from 86%. A person's grades can.
 
+### Owners never said that: 9 of 14
+A second look at the 14 new verdicts, also by Claude and not blind, agreed with every grade against the ad. Then it opened the complaints the verdicts cite. Two passes fall: new-13 says owners report a stretched timing chain, and none of its nine complaints mentions one. new-10 leads with a front suspension that breaks, and its complaints are about rust at the rear and on a subframe mount. **So it is 9 of 14, not 11.**
+
+**Every earlier score has the same hole.** They checked verdicts against the ad, and never against the complaints.
+
+**Cause.** The planner searched for a list of guesses ("timing chain stretched, check engine light, loss of power or stalling"). The matcher said yes to an owner with any one of them. The writer saw the whole list and a count of owners, so it pinned the whole list on them.
+
+**The audit.** All 138 risks that cite owners, in all 70 saved runs, checked against the full complaints. They name 228 faults. 31 are in none of the complaints cited: 30 risks, 25 runs, the BMW demo included (nobody in its complaints describes a whine or a rattle, or melted wiring). For 11 risks nothing cited backs them at all. Claude searched every cited complaint for each fault and read the doubtful ones in full. Loose wording counted as support, so 31 is the low end. `evals/citations.json` has a quote or a reason for each, and `npm run evals:citations` checks that the quotes are real.
+
+| Passed | Against the ad | And every fault it pins on owners is in a complaint it cites |
+|---|---|---|
+| First reader, real ads | 11 of 20 | 5 of 20 |
+| Second reader | 8 of 16 | 5 of 16 |
+| Third reader | 11 of 14 | 5 of 14 |
+
+The last column is strict: one stray word fails a verdict. 9 of 14 lets a slip pass if the verdict doesn't lean on it.
+
+**The fix.**
+- One search, one fault. The planner is asked for one, and code keeps only the first if it still lists several.
+- The matcher copies out the owner's exact words. Code drops a match whose words aren't in that complaint. A second reader without tools sees only the quotes and drops those that say something else.
+- The writer hears of a fault only if an owner's words back it, and is told to name that fault and nothing more.
+- The words go to the page, never to the planner or the writer. A complaint is a stranger's text too.
+
+The test came first, on the real complaints of new-10 and new-13. The old code counted 5 and 3 owners. The new code counts none. The two-call matcher is tested against a stand-in for the API, so whether Haiku copies quotes well and whether the writer obeys is **not known until a paid run**. Counts will probably drop, because an owner without a clean quote no longer counts.
+
+The saved verdicts keep their words. The 25 pages carry a correction where the wrong part is. The grading page has the new rule and the complaints to check it with. The AI judge still can't check this: it sees complaint numbers, not their text.
+
 ### Not done
+- A paid run of the new matcher and writer. The last 14 ads averaged 2.9 cents and the attacks 1 cent, so 20 new ads and 10 attacks would cost about 70 cents.
 - The last 108,000 vectors and the real search benchmark.
 - A judge that meets the mark, and a multi-day seller chat with real models.
 - Grades by a person.

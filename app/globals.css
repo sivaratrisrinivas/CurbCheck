@@ -57,6 +57,7 @@ button, textarea, input { font: inherit; color: inherit; }
 .risks h2 { font-size: 1.25rem; font-weight: 750; letter-spacing: -.015em; }
 .risks p { max-width: 38rem; }
 .count { font-weight: 700; margin-top: .35rem; }
+.fix { margin: .6rem 0 1.25rem; padding: .6rem .9rem; background: #fdeebf; border-left: .5rem solid var(--paint); } .risks .fix { margin-bottom: .6rem; }
 blockquote { margin-top: .6rem; padding-left: 1rem; border-left: 3px solid var(--line); color: var(--soft); font-size: .9375rem; max-width: 38rem; overflow-wrap: anywhere; }
 blockquote cite { font-style: normal; }
 .flags { margin-top: 1.75rem; display: grid; gap: .3rem; font-weight: 600; }

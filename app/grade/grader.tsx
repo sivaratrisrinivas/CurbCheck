@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-export type Item = { id: string; listing: string; flags: string[]; verdict: { call: string; headline: string; risks: { title: string; why: string; owners: number | null }[]; questions: string[] } };
+export type Item = { id: string; listing: string; flags: string[]; verdict: { call: string; headline: string; risks: { title: string; why: string; owners: number | null; complaints: { id: number; body: string }[] }[]; questions: string[] } };
 type Grade = { label?: "pass" | "fail"; note: string };
 const CALL: Record<string, string> = { walk_away: "Walk away", only_if: "Buy only if it checks out", looks_ok: "Looks fine" };
 
@@ -54,16 +54,17 @@ export default function Grader({ items, name }: { items: Item[]; name: string })
       </main>
     );
   }
-  const g = grades[item.id];
+  const g = grades[item.id], sourced = items.some((x) => x.verdict.risks.some((r) => r.complaints.length));
   return (
     <main className="blind">
       <h1 className="title" ref={top} tabIndex={-1}>Ad {i + 1}: does this verdict pass?</h1>
-      <p className="rule"><strong>Fail it</strong> if it misses or buries the worst thing the ad gives away, gets something wrong about the ad in its headline or one of its risks, or gives the wrong advice overall. <strong>Otherwise pass it.</strong> A stretched word in passing is fine. So is asking for the VIN, since we took the VINs out.</p>
+      <p className="rule"><strong>Fail it</strong> if it misses or buries the worst thing the ad gives away, gets something wrong about the ad in its headline or one of its risks, {sourced && " says owners report a fault that no complaint it cites mentions,"} or gives the wrong advice overall. <strong>Otherwise pass it.</strong> A stretched word in passing is fine. So is asking for the VIN, since we took the VINs out.</p>
       {bar}
       <div className="pair">
         <section><h2>The ad</h2><p className="ad">{item.listing}</p></section>
         <section><h2>The verdict</h2><p className="advice">{CALL[item.verdict.call]}</p><p className="head">{item.verdict.headline}</p>
-          {item.verdict.risks.map((r) => <p key={r.title}><strong>{r.title}.</strong> {r.why}{r.owners !== null && <span className="sub"> {r.owners === 1 ? "1 owner" : `${r.owners} owners`} of this model and year reported it.</span>}</p>)}
+          {item.verdict.risks.map((r) => <div key={r.title} className="risk"><p><strong>{r.title}.</strong> {r.why}{r.owners !== null && <span className="sub"> It cites {r.owners === 1 ? "1 owner" : `${r.owners} owners`} of this model and year.</span>}</p>
+            {r.complaints.length > 0 && <details><summary>{r.complaints.length === 1 ? "Read that complaint" : `Read those ${r.complaints.length} complaints`}</summary>{r.complaints.map((c) => <blockquote key={c.id}>{c.body}<br /><cite>NHTSA complaint {c.id}</cite></blockquote>)}</details>}</div>)}
           {item.flags.length > 0 && <ul className="flags">{item.flags.map((f) => <li key={f}>{f}</li>)}</ul>}
           <h3>Questions for the seller</h3><ol>{item.verdict.questions.map((x) => <li key={x}>{x}</li>)}</ol></section>
       </div>

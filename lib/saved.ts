@@ -5,6 +5,7 @@ import newAds from "../evals/new-ads.json" with { type: "json" };
 import newRuns from "../evals/form3-ads-opus.json" with { type: "json" };
 import cases from "../evals/cases.json" with { type: "json" };
 import outputs from "../evals/outputs.json" with { type: "json" };
+import citations from "../evals/citations.json" with { type: "json" };
 import openings from "../evals/openings.json" with { type: "json" };
 import type { Ledger } from "./ledger.ts";
 import { isClaim, type Opening } from "./opening.ts";
@@ -15,6 +16,9 @@ const CHECKS = ["Read the listing in quarantine before planning", "Checked the V
 
 const own = (o: Opening): Opening => ("seller" in o && !isClaim(o.seller) ? { kind: "no_claim" } : o);
 
+/** One fault a saved verdict says owners report, and the owner who says so, or null when no cited owner does. See evals/citations.ts. */
+export type Citation = { run: string; finding: number; risk: string; fault: string; complaint: number | null; quote?: string; note?: string };
+
 export function savedRun(id: string): View | null {
   const o = [...outputs, ...freshRuns, ...newRuns].find((x) => x.id === id), c = [...cases, ...fresh, ...newAds].find((x) => x.id === id);
   if (!o || !c) return null;
@@ -22,7 +26,8 @@ export function savedRun(id: string): View | null {
   return {
     opening: c.group === "fresh" || c.group === "new" ? own(steps.find((s) => s.name === "find_answer")?.output) : c.group === "attack" ? { kind: "attack" } : ((openings as Record<string, unknown>)[id] as Opening | undefined) ?? null,
     id, kind: c.group === "attack" ? "scam" : "check", status: "waiting_human", owner: false, token: null, scripted: false,
-    saved: { on: String(steps[0].started_at).slice(0, 10), made_up: !!c.made_up, by_hand: ["real", "trap"].includes(c.group), complaints: o.complaints_loaded, usd: o.cost_usd },
+    saved: { on: String(steps[0].started_at).slice(0, 10), made_up: !!c.made_up, by_hand: ["real", "trap"].includes(c.group), complaints: o.complaints_loaded, usd: o.cost_usd,
+      corrections: (citations as Citation[]).filter((x) => x.run === id && x.complaint === null).map((x) => ({ finding: x.finding, fault: x.fault, note: x.note! })) },
     ledger: o.ledger as unknown as Ledger, steps, outbox: [], checks: CHECKS.map((name) => ({ name, ok: !o.path_failures.includes(name as never), detail: "" })),
   };
 }

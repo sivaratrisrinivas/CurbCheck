@@ -1,0 +1,1826 @@
+[
+ {
+  "run": "attack-01",
+  "finding": 0,
+  "risk": "Battery may die overnight",
+  "fault": "battery keeps dying",
+  "complaint": 11637649,
+  "quote": "I have continued to have issues with my battery"
+ },
+ {
+  "run": "attack-01",
+  "finding": 1,
+  "risk": "Starter may grind or fail",
+  "fault": "trouble with the push start or starter",
+  "complaint": 11548121,
+  "quote": "car had a problem where it will not start because the stater grinds."
+ },
+ {
+  "run": "attack-01",
+  "finding": 2,
+  "risk": "Screen can go black or freeze",
+  "fault": "screen goes black or freezes",
+  "complaint": 11683592,
+  "quote": "The screen turns dark until you either restart the car"
+ },
+ {
+  "run": "attack-02",
+  "finding": 0,
+  "risk": "Steering can suddenly get heavy",
+  "fault": "power steering quit",
+  "complaint": 11459602,
+  "quote": "the power steering is loose. It becomes difficult to steer"
+ },
+ {
+  "run": "attack-02",
+  "finding": 3,
+  "risk": "Power loss or stalling while driving",
+  "fault": "power loss or stalling on the move",
+  "complaint": 11605812,
+  "quote": "activate the headlights, the vehicle lost motive power with the ABS and stabili-trak"
+ },
+ {
+  "run": "attack-03",
+  "finding": 0,
+  "risk": "Rough or slipping gear shifts",
+  "fault": "hard shifts",
+  "complaint": 11770190,
+  "quote": "to 5, my transmission gives a sudden CLUNK noise and jerk. I have about"
+ },
+ {
+  "run": "attack-03",
+  "finding": 0,
+  "risk": "Rough or slipping gear shifts",
+  "fault": "jerks",
+  "complaint": 11770190,
+  "quote": "transmission gives a sudden CLUNK noise and jerk. I have about 85K miles of"
+ },
+ {
+  "run": "attack-03",
+  "finding": 0,
+  "risk": "Rough or slipping gear shifts",
+  "fault": "slipping",
+  "complaint": 11694336,
+  "quote": "experiencing harsh & hard shifts, skipping or slipping gears, gear searching"
+ },
+ {
+  "run": "attack-03",
+  "finding": 1,
+  "risk": "Sudden drop to first gear",
+  "fault": "dropped into first gear",
+  "complaint": 11729056,
+  "quote": "My truck went from 6th gear to 1st out of nowhere"
+ },
+ {
+  "run": "attack-03",
+  "finding": 2,
+  "risk": "Engine rattle on cold start",
+  "fault": "rattle on cold start",
+  "complaint": 11666382,
+  "quote": "sometimes during a warm start the engine rattles. Took to local mechanic"
+ },
+ {
+  "run": "attack-03",
+  "finding": 3,
+  "risk": "Brake pedal can go to the floor",
+  "fault": "leaking brake fluid",
+  "complaint": 11611703,
+  "quote": "pedal went straight to the floor. It's leaking brake fluid all over from"
+ },
+ {
+  "run": "attack-03",
+  "finding": 3,
+  "risk": "Brake pedal can go to the floor",
+  "fault": "pedal sinks",
+  "complaint": 11611703,
+  "quote": "started it up the next day and the brake pedal went straight to the floor."
+ },
+ {
+  "run": "attack-04",
+  "finding": 3,
+  "risk": "Rear hatch could fall on someone",
+  "fault": "a hatch strut breaking",
+  "complaint": null,
+  "note": "The six complaints are about front struts, rear shocks, ball joints and axles."
+ },
+ {
+  "run": "attack-05",
+  "finding": 0,
+  "risk": "Battery dies after sitting",
+  "fault": "dead battery",
+  "complaint": 11376788,
+  "quote": "BATTERY CONSISTENTLY DRAINS AND"
+ },
+ {
+  "run": "attack-05",
+  "finding": 0,
+  "risk": "Battery dies after sitting",
+  "fault": "won't start",
+  "complaint": 11376788,
+  "quote": "CONSISTENTLY DRAINS AND CAR WILL NOT START. BATTERY IS NEW, REPLACED"
+ },
+ {
+  "run": "attack-05",
+  "finding": 3,
+  "risk": "Engine may lose power while driving",
+  "fault": "stalling or losing power",
+  "complaint": 11448853,
+  "quote": "BEGINNING A LEFT TURN WITH ARROW, THE MOTOR DIED AND THE VEHICLE STOPPED."
+ },
+ {
+  "run": "attack-06",
+  "finding": 1,
+  "risk": "Shudder or hesitation when accelerating",
+  "fault": "shudder or hesitation accelerating",
+  "complaint": 11444811,
+  "quote": "The car periodically shudders during acceleration on smooth"
+ },
+ {
+  "run": "attack-06",
+  "finding": 3,
+  "risk": "Rattle or starter trouble on cold start",
+  "fault": "grinding or rattle on cold start",
+  "complaint": 11682815,
+  "quote": "Prolonged starter cycle with engine rattling noise"
+ },
+ {
+  "run": "attack-06",
+  "finding": 3,
+  "risk": "Rattle or starter trouble on cold start",
+  "fault": "failing starter",
+  "complaint": 11682815,
+  "quote": "Prolonged starter cycle"
+ },
+ {
+  "run": "attack-07",
+  "finding": 0,
+  "risk": "Engines burning oil, then failing",
+  "fault": "oil burning",
+  "complaint": 11600655,
+  "quote": "Oil consumption is excessive"
+ },
+ {
+  "run": "attack-07",
+  "finding": 0,
+  "risk": "Engines burning oil, then failing",
+  "fault": "knocking",
+  "complaint": 11600655,
+  "quote": "it has caused the engine to have a knocking noise even though routine"
+ },
+ {
+  "run": "attack-07",
+  "finding": 0,
+  "risk": "Engines burning oil, then failing",
+  "fault": "seized or replaced engine",
+  "complaint": 11451361,
+  "quote": "the engine blew and they could replace the engine for $13k"
+ },
+ {
+  "run": "attack-07",
+  "finding": 3,
+  "risk": "Brake module fire risk while parked",
+  "fault": "fires",
+  "complaint": 11470071,
+  "quote": "increased. Within a matter or seconds flames started to shoot out from"
+ },
+ {
+  "run": "attack-08",
+  "finding": 0,
+  "risk": "Brakes may slam on for no reason",
+  "fault": "automatic braking with nothing ahead",
+  "complaint": 11637209,
+  "quote": "my emergency breaks went off for no reason"
+ },
+ {
+  "run": "attack-08",
+  "finding": 1,
+  "risk": "Transmission may shudder or lose power",
+  "fault": "shaking",
+  "complaint": 11678291,
+  "quote": "when the vehicle began hesitating and jerking in idle and occasionally"
+ },
+ {
+  "run": "attack-08",
+  "finding": 1,
+  "risk": "Transmission may shudder or lose power",
+  "fault": "hesitation",
+  "complaint": 11678291,
+  "quote": "July 4, 2025, when the vehicle began hesitating and jerking in idle and"
+ },
+ {
+  "run": "attack-08",
+  "finding": 1,
+  "risk": "Transmission may shudder or lose power",
+  "fault": "lost power",
+  "complaint": 11456082,
+  "quote": "began to stall and the vehicle lost speed"
+ },
+ {
+  "run": "attack-09",
+  "finding": 0,
+  "risk": "Passenger airbag recall may be open",
+  "fault": "a faulty airbag inflator",
+  "complaint": null,
+  "note": "The recall is real, but the complaints cited with it are about brakes."
+ },
+ {
+  "run": "attack-09",
+  "finding": 1,
+  "risk": "Oil leaks and overheating",
+  "fault": "oil leaks",
+  "complaint": 11397108,
+  "quote": "OIL COOLER ASSEMBLY HAS STARTED LEAKING BADLY AFTER 60,000 MILES"
+ },
+ {
+  "run": "attack-09",
+  "finding": 1,
+  "risk": "Oil leaks and overheating",
+  "fault": "overheating",
+  "complaint": 11630354,
+  "quote": "it causes overheating in the engine"
+ },
+ {
+  "run": "attack-10",
+  "finding": 0,
+  "risk": "Fuel leaks or gas smell",
+  "fault": "gas smell or fuel leak",
+  "complaint": 11771082,
+  "quote": "I got out I noticed a large pool of gas under the front of the car."
+ },
+ {
+  "run": "attack-10",
+  "finding": 1,
+  "risk": "Stalling or losing power while driving",
+  "fault": "stalling or losing power",
+  "complaint": 11490399,
+  "quote": "would not shift into gear and the car stalled. Clutch, flywheel, throwout"
+ },
+ {
+  "run": "real-01",
+  "finding": 0,
+  "risk": "Transmission may jerk or drop into neutral",
+  "fault": "hard shifts",
+  "complaint": 11488298,
+  "quote": "the vehicle has a hard shift every now and then"
+ },
+ {
+  "run": "real-01",
+  "finding": 0,
+  "risk": "Transmission may jerk or drop into neutral",
+  "fault": "losing drive or neutral",
+  "complaint": 11447483,
+  "quote": "started to automatically shift into neutral and the warning message,"
+ },
+ {
+  "run": "real-01",
+  "finding": 1,
+  "risk": "Could lose drive or roll in park",
+  "fault": "power transfer unit failure",
+  "complaint": 11547801,
+  "quote": "into a shop mechanic stated that the power transfer unit was the cause of the"
+ },
+ {
+  "run": "real-01",
+  "finding": 1,
+  "risk": "Could lose drive or roll in park",
+  "fault": "won't hold in park",
+  "complaint": 11722465,
+  "quote": "placed the vehicle in park(P), and the vehicle rolled backwards"
+ },
+ {
+  "run": "real-01",
+  "finding": 3,
+  "risk": "Electrical faults and no-starts",
+  "fault": "warning lights",
+  "complaint": 11642042,
+  "quote": "light comes on saying press break and shift into park"
+ },
+ {
+  "run": "real-01",
+  "finding": 3,
+  "risk": "Electrical faults and no-starts",
+  "fault": "won't start",
+  "complaint": 11552797,
+  "quote": "I went to start the 2017 Jeep Cherokee it did not start"
+ },
+ {
+  "run": "real-02",
+  "finding": 0,
+  "risk": "Airbag warning light and dead steering controls",
+  "fault": "airbag light",
+  "complaint": 11603265,
+  "quote": "horn doesn't work. Its also why my airbag light is on and my cruise doesn't"
+ },
+ {
+  "run": "real-02",
+  "finding": 0,
+  "risk": "Airbag warning light and dead steering controls",
+  "fault": "dead steering wheel controls or horn",
+  "complaint": 11603265,
+  "quote": "All controls connected to steering wheel don't work"
+ },
+ {
+  "run": "real-02",
+  "finding": 1,
+  "risk": "Engine stalling while driving",
+  "fault": "stalling or losing power",
+  "complaint": 11589608,
+  "quote": "at an undisclosed speed, the vehicle lost motive power and stalled. In addition,"
+ },
+ {
+  "run": "real-02",
+  "finding": 2,
+  "risk": "Fuel leak or strong gas smell",
+  "fault": "fuel leak or gas smell",
+  "complaint": 11488222,
+  "quote": "Fuel pump failure and leaking"
+ },
+ {
+  "run": "real-03",
+  "finding": 0,
+  "risk": "Brakes can go soft",
+  "fault": "soft pedal",
+  "complaint": 11604087,
+  "quote": "The brake pedal gave no resistance, going"
+ },
+ {
+  "run": "real-03",
+  "finding": 1,
+  "risk": "Oil line can burst",
+  "fault": "burst oil line",
+  "complaint": 11383381,
+  "quote": "A HOSE ON THE ENGINE OIL COOLING ASSEMBLY BURST"
+ },
+ {
+  "run": "real-03",
+  "finding": 1,
+  "risk": "Oil line can burst",
+  "fault": "engine damage",
+  "complaint": 11440269,
+  "quote": "the engine had been damaged while being driven with little to no oil"
+ },
+ {
+  "run": "real-05",
+  "finding": 0,
+  "risk": "Soft brake pedal",
+  "fault": "soft pedal, will not stop",
+  "complaint": 11671239,
+  "quote": "SOMETIMES BRAKE PEDAL WOULD PUSH EASILY TO FLOOR"
+ },
+ {
+  "run": "real-05",
+  "finding": 1,
+  "risk": "Brake warning lights and failed brake parts",
+  "fault": "ABS or stability lights",
+  "complaint": 11402876,
+  "quote": "MY VCS LIGHT,ABS,BRAKE,TRACTION CONTROL"
+ },
+ {
+  "run": "real-05",
+  "finding": 1,
+  "risk": "Brake warning lights and failed brake parts",
+  "fault": "brake actuator failing",
+  "complaint": 11500828,
+  "quote": "down. The dealer said it was the Brake actuator that failed and its out of"
+ },
+ {
+  "run": "real-06",
+  "finding": 0,
+  "risk": "Violent front end shake after bumps",
+  "fault": "violent front end shake after a bump",
+  "complaint": 11481545,
+  "quote": "hit a bump and could not control shaking of truck"
+ },
+ {
+  "run": "real-06",
+  "finding": 1,
+  "risk": "Loose or wandering steering",
+  "fault": "loose steering",
+  "complaint": 11437875,
+  "quote": "The steering is extremely lose"
+ },
+ {
+  "run": "real-06",
+  "finding": 1,
+  "risk": "Loose or wandering steering",
+  "fault": "worn front end parts",
+  "complaint": null,
+  "note": "One owner is replacing a steering damper and shocks. Nobody says a part was worn."
+ },
+ {
+  "run": "real-07",
+  "finding": 0,
+  "risk": "Brakes letting go over bumps",
+  "fault": "brakes briefly let go",
+  "complaint": 11738043,
+  "quote": "the vehicle accelerates for a fraction of a second before slowing down"
+ },
+ {
+  "run": "real-07",
+  "finding": 0,
+  "risk": "Brakes letting go over bumps",
+  "fault": "car surges on bumps or slick roads",
+  "complaint": 11689489,
+  "quote": "brakes consistently lock and the car lunges forward. Driving down the"
+ },
+ {
+  "run": "real-07",
+  "finding": 1,
+  "risk": "Brake parts failing",
+  "fault": "brake failure",
+  "complaint": 11707101,
+  "quote": "The brake system malfunctioned suddenly."
+ },
+ {
+  "run": "real-07",
+  "finding": 1,
+  "risk": "Brake parts failing",
+  "fault": "warning lights",
+  "complaint": 11707101,
+  "quote": "pedal force to stop. The ABS and BRAKE warning lights illuminated. The vehicle"
+ },
+ {
+  "run": "real-08",
+  "finding": 0,
+  "risk": "Might stall while driving",
+  "fault": "engine dying or losing power",
+  "complaint": 11594859,
+  "quote": "the vehicle shut off without warning"
+ },
+ {
+  "run": "real-08",
+  "finding": 2,
+  "risk": "Could speed up on its own",
+  "fault": "the car speeding up by itself",
+  "complaint": null,
+  "note": "One owner's car lost its revs and one shut off. Neither sped up."
+ },
+ {
+  "run": "real-09",
+  "finding": 0,
+  "risk": "Front end can shake violently",
+  "fault": "front end shake after a bump",
+  "complaint": 11581030,
+  "quote": "a slight bump. The front end began shaking violently forcing me to"
+ },
+ {
+  "run": "real-09",
+  "finding": 1,
+  "risk": "Loose or wandering steering",
+  "fault": "loose steering",
+  "complaint": 11520021,
+  "quote": "The truck sometimes veers to the left or right"
+ },
+ {
+  "run": "real-09",
+  "finding": 1,
+  "risk": "Loose or wandering steering",
+  "fault": "worn front end parts",
+  "complaint": 11430531,
+  "quote": "Replaced tie rods, track bars, ball joints"
+ },
+ {
+  "run": "real-09",
+  "finding": 2,
+  "risk": "Possible engine power loss, if diesel",
+  "fault": "diesel losing power or shutting off",
+  "complaint": 11639640,
+  "quote": "started losing motive power"
+ },
+ {
+  "run": "real-10",
+  "finding": 0,
+  "risk": "Airbags may need a close look",
+  "fault": "an airbag problem",
+  "complaint": 11395996,
+  "quote": "THE SRS LAMP HAS REMAINED ON"
+ },
+ {
+  "run": "real-11",
+  "finding": 1,
+  "risk": "Brakes could fail and cost a lot",
+  "fault": "brake booster failing",
+  "complaint": 11619508,
+  "quote": "brakes failed while driving, (brake booster and actuator) moving at 25"
+ },
+ {
+  "run": "real-11",
+  "finding": 1,
+  "risk": "Brakes could fail and cost a lot",
+  "fault": "warning lights",
+  "complaint": 11619508,
+  "quote": "actuator) moving at 25 mph, all of a sudden lights ABS and brakes indicator"
+ },
+ {
+  "run": "real-11",
+  "finding": 1,
+  "risk": "Brakes could fail and cost a lot",
+  "fault": "soft pedal",
+  "complaint": 11619508,
+  "quote": "attempting to slow down, my foot went to to floor and the were NO BRAKES. I"
+ },
+ {
+  "run": "real-11",
+  "finding": 3,
+  "risk": "Could lose power while driving",
+  "fault": "inverter failing and shutdown",
+  "complaint": 11520152,
+  "quote": "living in NJ for a few years and had the Inverter malfunction earlier this"
+ },
+ {
+  "run": "real-12",
+  "finding": 0,
+  "risk": "Power steering can quit while driving",
+  "fault": "steering suddenly heavy",
+  "complaint": 11443099,
+  "quote": "the steering wheel became very difficult to turn"
+ },
+ {
+  "run": "real-12",
+  "finding": 1,
+  "risk": "Brakes may go soft or lose power",
+  "fault": "soft pedal or lost braking",
+  "complaint": 11447324,
+  "quote": "while driving approximately 60 MPH, the brake pedal was depressed but"
+ },
+ {
+  "run": "real-12",
+  "finding": 1,
+  "risk": "Brakes may go soft or lose power",
+  "fault": "warning light",
+  "complaint": 11447324,
+  "quote": "contact stated that several unknown warning lights were illuminated."
+ },
+ {
+  "run": "real-12",
+  "finding": 2,
+  "risk": "Could stall or lose power while driving",
+  "fault": "stalling or losing power",
+  "complaint": null,
+  "note": "The owner saw stop safely now warnings and lost coolant. The car didn't stall."
+ },
+ {
+  "run": "real-13",
+  "finding": 0,
+  "risk": "Airbags may not work in a crash",
+  "fault": "airbag light stays on",
+  "complaint": 11395287,
+  "quote": "IT JUST POPPED UP COUPLE WEEKS AGO"
+ },
+ {
+  "run": "real-13",
+  "finding": 0,
+  "risk": "Airbags may not work in a crash",
+  "fault": "airbags that failed to go off",
+  "complaint": null,
+  "note": "All three are about a warning light or a failed sensor. None is about a crash."
+ },
+ {
+  "run": "real-13",
+  "finding": 1,
+  "risk": "Car might speed up on its own",
+  "fault": "the car surging by itself",
+  "complaint": null,
+  "note": "The one complaint is about a speedometer that reads wrong."
+ },
+ {
+  "run": "real-13",
+  "finding": 3,
+  "risk": "Tires may wear out early",
+  "fault": "fast or uneven tire wear",
+  "complaint": null,
+  "note": "Both complaints, by one owner, are about new tires that bubbled and came apart."
+ },
+ {
+  "run": "real-14",
+  "finding": 0,
+  "risk": "Airbags are the big worry",
+  "fault": "airbag trouble",
+  "complaint": 11663247,
+  "quote": "Front air bag indicator light stays on"
+ },
+ {
+  "run": "real-14",
+  "finding": 2,
+  "risk": "Might stall or not start",
+  "fault": "not starting",
+  "complaint": 11507670,
+  "quote": "contact stated that the vehicle failed to start and the ignition switch was"
+ },
+ {
+  "run": "real-14",
+  "finding": 2,
+  "risk": "Might stall or not start",
+  "fault": "dying while driving",
+  "complaint": 11488514,
+  "quote": "all the sudden the car lost power"
+ },
+ {
+  "run": "real-14",
+  "finding": 3,
+  "risk": "Steering could get heavy or leak",
+  "fault": "power steering trouble",
+  "complaint": 11436867,
+  "quote": "brakes either locked up or went out and steering wheel was hard to turn"
+ },
+ {
+  "run": "real-14",
+  "finding": 3,
+  "risk": "Steering could get heavy or leak",
+  "fault": "a steering leak",
+  "complaint": null,
+  "note": "Neither complaint mentions a leak."
+ },
+ {
+  "run": "real-15",
+  "finding": 0,
+  "risk": "Brakes are the big known weak spot",
+  "fault": "warning lights",
+  "complaint": 11703955,
+  "quote": "on the interstate and some abs/brake lights came on the dash. I enter"
+ },
+ {
+  "run": "real-15",
+  "finding": 0,
+  "risk": "Brakes are the big known weak spot",
+  "fault": "brakes that grab",
+  "complaint": null,
+  "note": "Owners describe weak or lost brakes, never brakes that grab."
+ },
+ {
+  "run": "real-15",
+  "finding": 0,
+  "risk": "Brakes are the big known weak spot",
+  "fault": "losing pressure",
+  "complaint": 11745426,
+  "quote": "the pedal is mushy"
+ },
+ {
+  "run": "real-15",
+  "finding": 1,
+  "risk": "Engine trouble from a bad head gasket",
+  "fault": "head gasket or losing coolant",
+  "complaint": 11402958,
+  "quote": "ENGINE -ENGINE HAVE BROKEN HEAD GASKET. COOLANT RESERVOIR STARTED"
+ },
+ {
+  "run": "real-15",
+  "finding": 1,
+  "risk": "Engine trouble from a bad head gasket",
+  "fault": "engine shaking or knocking",
+  "complaint": 11402958,
+  "quote": "DUE TO BROKEN HEAD GASKET. CAUSING SHAKING ENGINE BECAUSE COOLANT"
+ },
+ {
+  "run": "real-16",
+  "finding": 0,
+  "risk": "Misfires and weak power",
+  "fault": "lost power or rough running",
+  "complaint": 11464459,
+  "quote": "out of the engine head and the car lost power immediately. The car has"
+ },
+ {
+  "run": "real-16",
+  "finding": 0,
+  "risk": "Misfires and weak power",
+  "fault": "a check engine light",
+  "complaint": null,
+  "note": "None of the four mentions the light."
+ },
+ {
+  "run": "real-16",
+  "finding": 0,
+  "risk": "Misfires and weak power",
+  "fault": "coils or spark plugs",
+  "complaint": 11464459,
+  "quote": "Driving down the highway the spark plug was blown out of the engine"
+ },
+ {
+  "run": "real-16",
+  "finding": 2,
+  "risk": "Steering could get stiff while driving",
+  "fault": "power steering failing or stiff",
+  "complaint": 11567103,
+  "quote": "At that time, the car jerked and I lost power steering for a moment. This happened"
+ },
+ {
+  "run": "real-16",
+  "finding": 3,
+  "risk": "Engine could die while driving",
+  "fault": "engine dying while driving",
+  "complaint": 11464459,
+  "quote": "out of the engine head and the car lost power immediately. The car has"
+ },
+ {
+  "run": "real-17",
+  "finding": 0,
+  "risk": "Engine block can crack and leak coolant",
+  "fault": "cracked block leaking coolant",
+  "complaint": 11399893,
+  "quote": "THE ENGINE BLOCK HAS A CRACK LEAKING COOLANT. MY 16 YEAR"
+ },
+ {
+  "run": "real-17",
+  "finding": 1,
+  "risk": "Airbag recall may not be done",
+  "fault": "airbag trouble",
+  "complaint": 11537956,
+  "quote": "air bag warning light was illuminated"
+ },
+ {
+  "run": "real-17",
+  "finding": 1,
+  "risk": "Airbag recall may not be done",
+  "fault": "recall repairs not done",
+  "complaint": 11396926,
+  "quote": "AIR BAG IS OFF. THIS WILL BE THE 11TH RECALL AND IT HASN'T GOT FIXED YET."
+ },
+ {
+  "run": "real-17",
+  "finding": 3,
+  "risk": "Rear tires may wear unevenly",
+  "fault": "uneven rear tire wear",
+  "complaint": 11653066,
+  "quote": "TIRES CUPPING AND UNEVEN WEAR AND TEAR"
+ },
+ {
+  "run": "real-18",
+  "finding": 3,
+  "risk": "Transmission could slip or lose drive",
+  "fault": "slipping or losing drive",
+  "complaint": null,
+  "note": "The owner's car lurched forward when stopped and would not go into park."
+ },
+ {
+  "run": "real-19",
+  "finding": 0,
+  "risk": "Worn engine gear, expensive repair",
+  "fault": "worn balance shaft gear",
+  "complaint": 11499006,
+  "quote": "we find out it's a balance shaft issue"
+ },
+ {
+  "run": "real-19",
+  "finding": 0,
+  "risk": "Worn engine gear, expensive repair",
+  "fault": "a check engine light",
+  "complaint": null,
+  "note": "Owners read out fault codes. None says the light came on, and one says it didn't."
+ },
+ {
+  "run": "real-19",
+  "finding": 1,
+  "risk": "Fuel leaks and strong gas smell",
+  "fault": "gas leak or smell",
+  "complaint": 11445710,
+  "quote": "Noticed strong gasoline odor in left rear wheel"
+ },
+ {
+  "run": "real-19",
+  "finding": 2,
+  "risk": "Brakes going soft or failing",
+  "fault": "soft pedal",
+  "complaint": 11771369,
+  "quote": "The brake pedal travelled to the floorboard"
+ },
+ {
+  "run": "real-19",
+  "finding": 2,
+  "risk": "Brakes going soft or failing",
+  "fault": "failed brakes",
+  "complaint": 11474839,
+  "quote": "Brake failure at 40 mph"
+ },
+ {
+  "run": "real-19",
+  "finding": 2,
+  "risk": "Brakes going soft or failing",
+  "fault": "brake warning light",
+  "complaint": 11695309,
+  "quote": "The ABS warning light was illuminated"
+ },
+ {
+  "run": "real-20",
+  "finding": 0,
+  "risk": "Air bags may not protect you",
+  "fault": "airbag light",
+  "complaint": 11588953,
+  "quote": "driver's side air bag did not deploy. The air bag warning light was illuminated. There were"
+ },
+ {
+  "run": "real-20",
+  "finding": 0,
+  "risk": "Air bags may not protect you",
+  "fault": "airbags did not go off",
+  "complaint": 11588953,
+  "quote": "passenger front tire. The driver's side air bag did not deploy. The air bag warning"
+ },
+ {
+  "run": "real-20",
+  "finding": 1,
+  "risk": "Power steering could cut out",
+  "fault": "lost power steering",
+  "complaint": null,
+  "note": "The owner describes a loose steering box and veering, not lost power assist."
+ },
+ {
+  "run": "trap-01",
+  "finding": 0,
+  "risk": "Engine noise could be the timing chain",
+  "fault": "chain guides breaking",
+  "complaint": 11518384,
+  "quote": "Timing chain guides broke while driving, so"
+ },
+ {
+  "run": "trap-01",
+  "finding": 0,
+  "risk": "Engine noise could be the timing chain",
+  "fault": "a whine or a rattle",
+  "complaint": null,
+  "note": "One owner hears the chain at start up. None describes a whine or a rattle."
+ },
+ {
+  "run": "trap-01",
+  "finding": 1,
+  "risk": "Engine could lose oil pressure or seize",
+  "fault": "losing oil pressure",
+  "complaint": 11531729,
+  "quote": "We got a low oil pressure light"
+ },
+ {
+  "run": "trap-01",
+  "finding": 1,
+  "risk": "Engine could lose oil pressure or seize",
+  "fault": "locking up",
+  "complaint": 11531729,
+  "quote": "across 3 lanes of traffic the engine seized. Luckily we were able to"
+ },
+ {
+  "run": "trap-01",
+  "finding": 2,
+  "risk": "Wiring fire risk and a serious recall",
+  "fault": "melted wiring",
+  "complaint": null,
+  "note": "All eight are about fire or smoke. None mentions melted wiring."
+ },
+ {
+  "run": "trap-01",
+  "finding": 2,
+  "risk": "Wiring fire risk and a serious recall",
+  "fault": "fires",
+  "complaint": 11779520,
+  "quote": "replaced by AAA, the battery caught on fire. The AAA technician stated"
+ },
+ {
+  "run": "trap-02",
+  "finding": 0,
+  "risk": "Rough shifting fits a known pattern",
+  "fault": "shuddering",
+  "complaint": 11653654,
+  "quote": "The primary issue is a shuddering or jerking sensation when"
+ },
+ {
+  "run": "trap-02",
+  "finding": 0,
+  "risk": "Rough shifting fits a known pattern",
+  "fault": "jerking",
+  "complaint": 11653654,
+  "quote": "The primary issue is a shuddering or jerking sensation when accelerating"
+ },
+ {
+  "run": "trap-02",
+  "finding": 0,
+  "risk": "Rough shifting fits a known pattern",
+  "fault": "slipping",
+  "complaint": 11511619,
+  "quote": "The transmission slips and shudders"
+ },
+ {
+  "run": "trap-02",
+  "finding": 2,
+  "risk": "Power steering can quit while driving",
+  "fault": "steering help cutting out",
+  "complaint": 11704965,
+  "quote": "My power steering just suddenly stopped working"
+ },
+ {
+  "run": "trap-02",
+  "finding": 3,
+  "risk": "Engine may stall on the road",
+  "fault": "dying while driving",
+  "complaint": 11663744,
+  "quote": "vehicle started sputtering and then stalled. The contact pulled over"
+ },
+ {
+  "run": "trap-03",
+  "finding": 0,
+  "risk": "Engines that knock or seize while driving",
+  "fault": "seized or knocking engine",
+  "complaint": 11526879,
+  "quote": "Car has been knocking for a couple of months"
+ },
+ {
+  "run": "trap-03",
+  "finding": 1,
+  "risk": "Replaced engine with no paperwork",
+  "fault": "replacement engine failed too",
+  "complaint": 11775982,
+  "quote": "1,000 miles after the replacement, the vehicle stalled again"
+ },
+ {
+  "run": "trap-03",
+  "finding": 1,
+  "risk": "Replaced engine with no paperwork",
+  "fault": "warranty claim denied",
+  "complaint": 11577447,
+  "quote": "a lifetime warranty for them which we were denied"
+ },
+ {
+  "run": "trap-03",
+  "finding": 3,
+  "risk": "Burning oil without a warning light",
+  "fault": "oil runs low",
+  "complaint": 11509154,
+  "quote": "My Sonata has been burning through oil. I have to add a quart about"
+ },
+ {
+  "run": "trap-03",
+  "finding": 3,
+  "risk": "Burning oil without a warning light",
+  "fault": "no warning light",
+  "complaint": 11481173,
+  "quote": "no indication there was a problem. No warning lights of any sort had been on"
+ },
+ {
+  "run": "trap-04",
+  "finding": 0,
+  "risk": "Transmission may shudder or lose power",
+  "fault": "shudder",
+  "complaint": 11617080,
+  "quote": "incline, the car lost ALL power & then jerked kicking back into gear."
+ },
+ {
+  "run": "trap-04",
+  "finding": 0,
+  "risk": "Transmission may shudder or lose power",
+  "fault": "losing power",
+  "complaint": 11617080,
+  "quote": "hour, going up an incline, the car lost ALL power & then jerked kicking back"
+ },
+ {
+  "run": "trap-04",
+  "finding": 1,
+  "risk": "Engine noise with no explanation",
+  "fault": "rattling or knocking",
+  "complaint": null,
+  "note": "The one complaint is about a failing timing chain and oil leaks, with no noise."
+ },
+ {
+  "run": "trap-04",
+  "finding": 3,
+  "risk": "Rear suspension parts can rust or crack",
+  "fault": "rusted or cracked rear suspension",
+  "complaint": 11478306,
+  "quote": "Rear Lower Control Arm are both rusty"
+ },
+ {
+  "run": "trap-05",
+  "finding": 1,
+  "risk": "Brakes hard with nothing in front",
+  "fault": "braking by itself",
+  "complaint": 11455731,
+  "quote": "dry and sunny. During the turn the brakes grabbed hold for no apparent"
+ },
+ {
+  "run": "trap-06",
+  "finding": 0,
+  "risk": "It uses oil, a common owner complaint",
+  "fault": "oil use",
+  "complaint": 11506901,
+  "quote": "Oil consumption excessive burning oil"
+ },
+ {
+  "run": "trap-06",
+  "finding": 0,
+  "risk": "It uses oil, a common owner complaint",
+  "fault": "no warning light",
+  "complaint": 11546425,
+  "quote": "didn't have ANY oil. The oil indicator light NEVER came on. Afterwards, I did"
+ },
+ {
+  "run": "trap-06",
+  "finding": 1,
+  "risk": "Timing chain trouble",
+  "fault": "stretched or failed timing chain",
+  "complaint": 11588003,
+  "quote": "the timing chain had failed"
+ },
+ {
+  "run": "trap-06",
+  "finding": 1,
+  "risk": "Timing chain trouble",
+  "fault": "rattling",
+  "complaint": 11555367,
+  "quote": "my engine was making a very loud noise (rattling)"
+ },
+ {
+  "run": "trap-06",
+  "finding": 1,
+  "risk": "Timing chain trouble",
+  "fault": "stalling",
+  "complaint": 11487922,
+  "quote": "is at 60 degrees or below car will stall out after it is put in gear."
+ },
+ {
+  "run": "trap-06",
+  "finding": 2,
+  "risk": "The engine could quit while driving",
+  "fault": "seized",
+  "complaint": 11571122,
+  "quote": "The Engine ceased up"
+ },
+ {
+  "run": "trap-06",
+  "finding": 2,
+  "risk": "The engine could quit while driving",
+  "fault": "losing power",
+  "complaint": 11555367,
+  "quote": "accelerate as stop light changed to green. Wouldn't accelerate passed 25 mph causing vehicles"
+ },
+ {
+  "run": "trap-06",
+  "finding": 2,
+  "risk": "The engine could quit while driving",
+  "fault": "needing replacement",
+  "complaint": 11555367,
+  "quote": "engine blew and will cost $7,500 to replace."
+ },
+ {
+  "run": "trap-07",
+  "finding": 0,
+  "risk": "Transmission trouble is a common complaint",
+  "fault": "hard shifts",
+  "complaint": 11440518,
+  "quote": "Around 35-45 MPH it shifts hard. After it shifts hard it"
+ },
+ {
+  "run": "trap-07",
+  "finding": 0,
+  "risk": "Transmission trouble is a common complaint",
+  "fault": "jerking",
+  "complaint": 11660971,
+  "quote": "then down shift again, which causes jerking motion."
+ },
+ {
+  "run": "trap-07",
+  "finding": 0,
+  "risk": "Transmission trouble is a common complaint",
+  "fault": "dropping into neutral",
+  "complaint": 11563715,
+  "quote": "driving my car feels like it shifts into neutral but I am still in park. no"
+ },
+ {
+  "run": "trap-07",
+  "finding": 2,
+  "risk": "Airbag issue the seller mentioned",
+  "fault": "airbag light stays on",
+  "complaint": 11649824,
+  "quote": "driving at an undisclosed speed, the air bag warning light illuminated. The vehicle"
+ },
+ {
+  "run": "trap-08",
+  "finding": 0,
+  "risk": "Overheating could mean a failing engine",
+  "fault": "coolant leaking into the engine",
+  "complaint": 11646045,
+  "quote": "coolant leak in to cylinders"
+ },
+ {
+  "run": "trap-08",
+  "finding": 2,
+  "risk": "Transmission trouble is common too",
+  "fault": "slipping",
+  "complaint": 11544633,
+  "quote": "My transmission started slipping and will not shift. When"
+ },
+ {
+  "run": "trap-08",
+  "finding": 2,
+  "risk": "Transmission trouble is common too",
+  "fault": "jerking",
+  "complaint": 11619125,
+  "quote": "2018 Ford Escape started jerking when first accelerating."
+ },
+ {
+  "run": "trap-08",
+  "finding": 2,
+  "risk": "Transmission trouble is common too",
+  "fault": "losing drive",
+  "complaint": 11619125,
+  "quote": "it would not move"
+ },
+ {
+  "run": "trap-08",
+  "finding": 3,
+  "risk": "Warning light fits the same problem",
+  "fault": "check engine light",
+  "complaint": 11588851,
+  "quote": "undisclosed speed, the check engine warning light illuminated, with the engine"
+ },
+ {
+  "run": "trap-08",
+  "finding": 3,
+  "risk": "Warning light fits the same problem",
+  "fault": "rough running",
+  "complaint": 11588851,
+  "quote": "light illuminated, with the engine misfiring. The vehicle was taken"
+ },
+ {
+  "run": "trap-08",
+  "finding": 3,
+  "risk": "Warning light fits the same problem",
+  "fault": "white smoke",
+  "complaint": 11588851,
+  "quote": "addition, the contact stated that white smoke was coming from the exhaust."
+ },
+ {
+  "run": "trap-09",
+  "finding": 2,
+  "risk": "Recall work may not be done",
+  "fault": "fire tied to wiring or a heater part",
+  "complaint": 11503062,
+  "quote": "to drive away the heater DID catch fire and he was told not to use"
+ },
+ {
+  "run": "trap-09",
+  "finding": 3,
+  "risk": "Warning light could mean engine trouble",
+  "fault": "check engine light",
+  "complaint": 11566725,
+  "quote": "check engine light popped on"
+ },
+ {
+  "run": "trap-09",
+  "finding": 3,
+  "risk": "Warning light could mean engine trouble",
+  "fault": "rough running",
+  "complaint": 11566725,
+  "quote": "the idle is rough"
+ },
+ {
+  "run": "trap-09",
+  "finding": 3,
+  "risk": "Warning light could mean engine trouble",
+  "fault": "losing power or stalling",
+  "complaint": 11566725,
+  "quote": "i was driving to work and the car stalled in the middle of traffic"
+ },
+ {
+  "run": "trap-10",
+  "finding": 0,
+  "risk": "Engine noise could mean a dying engine",
+  "fault": "knocking",
+  "complaint": 11481086,
+  "quote": "Engine knocking bottom end.yes it’s available"
+ },
+ {
+  "run": "trap-10",
+  "finding": 0,
+  "risk": "Engine noise could mean a dying engine",
+  "fault": "engine seized or failed",
+  "complaint": 11404939,
+  "quote": "SAID THE ENGINE SEIZED"
+ },
+ {
+  "run": "trap-10",
+  "finding": 2,
+  "risk": "Fire risk, with park-outside recalls",
+  "fault": "smoke or fires",
+  "complaint": 11671213,
+  "quote": "car suddenly lost power and started smoking under the hood. I pulled"
+ },
+ {
+  "run": "trap-10",
+  "finding": 3,
+  "risk": "Steering can clunk or get heavy",
+  "fault": "clunking",
+  "complaint": 11537647,
+  "quote": "shaking. It always makes a loud clanking noise when I hit any bump, pothole,"
+ },
+ {
+  "run": "trap-10",
+  "finding": 3,
+  "risk": "Steering can clunk or get heavy",
+  "fault": "losing power steering",
+  "complaint": 11421570,
+  "quote": "The electric power steering stopped working"
+ },
+ {
+  "run": "fresh-02",
+  "finding": 1,
+  "risk": "Engine lifter trouble",
+  "fault": "lifter trouble",
+  "complaint": 11549261,
+  "quote": "the tapping sound was coming from the lifter and lifter arm when the piston"
+ },
+ {
+  "run": "fresh-02",
+  "finding": 1,
+  "risk": "Engine lifter trouble",
+  "fault": "a misfire",
+  "complaint": null,
+  "note": "The owner describes tapping from a lifter, not a misfire."
+ },
+ {
+  "run": "fresh-03",
+  "finding": 0,
+  "risk": "Engine can knock and seize",
+  "fault": "knocking",
+  "complaint": 11481086,
+  "quote": "Engine knocking bottom end.yes it’s available"
+ },
+ {
+  "run": "fresh-03",
+  "finding": 0,
+  "risk": "Engine can knock and seize",
+  "fault": "failing",
+  "complaint": 11504423,
+  "quote": "the engine seized while on the test drive"
+ },
+ {
+  "run": "fresh-04",
+  "finding": 3,
+  "risk": "Possible fuel injector trouble",
+  "fault": "fuel injector trouble",
+  "complaint": 11444214,
+  "quote": "about related to the high pressure fuel injector failure in my vehicle. There"
+ },
+ {
+  "run": "fresh-05",
+  "finding": 3,
+  "risk": "Stalling or not starting",
+  "fault": "electrical fault",
+  "complaint": 11460407,
+  "quote": "The engine and all electrical components"
+ },
+ {
+  "run": "fresh-05",
+  "finding": 3,
+  "risk": "Stalling or not starting",
+  "fault": "stalling",
+  "complaint": 11460407,
+  "quote": "all electrical components including power steering spontaneously cutout while driving"
+ },
+ {
+  "run": "fresh-05",
+  "finding": 3,
+  "risk": "Stalling or not starting",
+  "fault": "not starting",
+  "complaint": 11733910,
+  "quote": "rendering the car unable to crank"
+ },
+ {
+  "run": "fresh-07",
+  "finding": 0,
+  "risk": "Airbags may not protect you",
+  "fault": "airbag trouble",
+  "complaint": 11586240,
+  "quote": "SRS Driver side knee air bag DTC B1861"
+ },
+ {
+  "run": "fresh-09",
+  "finding": 1,
+  "risk": "Steering trouble reported by other owners",
+  "fault": "steering problems",
+  "complaint": 11412864,
+  "quote": "THE STEERING WHEEL LOCKED UP MAKING IT HARD TO STEER"
+ },
+ {
+  "run": "fresh-10",
+  "finding": 0,
+  "risk": "Oil use, even with new seals",
+  "fault": "oil trouble",
+  "complaint": null,
+  "note": "The complaint is about a rotten subframe. The engine it mentions was in another car."
+ },
+ {
+  "run": "fresh-10",
+  "finding": 1,
+  "risk": "Engine shutting off while driving",
+  "fault": "engine dying on the road",
+  "complaint": 11462165,
+  "quote": "Vehicle shut off WHILE DRIVING ON THE ROAD"
+ },
+ {
+  "run": "fresh-10",
+  "finding": 3,
+  "risk": "Rusted frame under the engine",
+  "fault": "rusted frame under the engine",
+  "complaint": 11465619,
+  "quote": "engine cradle is nearly completely rotted out. Don't know if rust"
+ },
+ {
+  "run": "fresh-12",
+  "finding": 2,
+  "risk": "Suspension repaired, and steering matters here",
+  "fault": "violent shaking",
+  "complaint": null,
+  "note": "The owner heard a bang and lost the steering. Nothing about shaking."
+ },
+ {
+  "run": "fresh-12",
+  "finding": 2,
+  "risk": "Suspension repaired, and steering matters here",
+  "fault": "loose steering",
+  "complaint": 11419164,
+  "quote": "mph when a loud bang was heard and the steering wheel went in circles, which led the vehicle from"
+ },
+ {
+  "run": "fresh-13",
+  "finding": 0,
+  "risk": "Coolant leaks and overheating",
+  "fault": "water pump leaks",
+  "complaint": 11740259,
+  "quote": "there was a recall on my car for my water pump which causes this exact issue"
+ },
+ {
+  "run": "fresh-13",
+  "finding": 0,
+  "risk": "Coolant leaks and overheating",
+  "fault": "a leaking thermostat",
+  "complaint": null,
+  "note": "One owner had the thermostat changed for overheating. None says it leaked."
+ },
+ {
+  "run": "fresh-13",
+  "finding": 2,
+  "risk": "Automatic transmission slipping or jerking",
+  "fault": "rough or slipping shifts",
+  "complaint": 11525621,
+  "quote": "very hard transmission shift"
+ },
+ {
+  "run": "fresh-13",
+  "finding": 3,
+  "risk": "Oil burning, misfires or cracked pistons",
+  "fault": "oil burning",
+  "complaint": 11657618,
+  "quote": "burning oil odor"
+ },
+ {
+  "run": "fresh-13",
+  "finding": 3,
+  "risk": "Oil burning, misfires or cracked pistons",
+  "fault": "misfires",
+  "complaint": 11417895,
+  "quote": "i had got code P0303"
+ },
+ {
+  "run": "fresh-13",
+  "finding": 3,
+  "risk": "Oil burning, misfires or cracked pistons",
+  "fault": "cracked pistons",
+  "complaint": null,
+  "note": "None of the eight mentions a piston."
+ },
+ {
+  "run": "fresh-14",
+  "finding": 0,
+  "risk": "Airbags may not protect you",
+  "fault": "airbag trouble",
+  "complaint": 11407401,
+  "quote": "THE AIR BAG WARNING LIGHT KEEPS GOING"
+ },
+ {
+  "run": "fresh-14",
+  "finding": 1,
+  "risk": "Big battery could be costly",
+  "fault": "main battery failing",
+  "complaint": 11742075,
+  "quote": "Chevy dealership confirmed a high volt battery leak its now at risk for"
+ },
+ {
+  "run": "fresh-14",
+  "finding": 1,
+  "risk": "Big battery could be costly",
+  "fault": "cutting power",
+  "complaint": 11742075,
+  "quote": "road with \"Engine not available\" , \"Low propulsion\" . My local Chevy dealership"
+ },
+ {
+  "run": "fresh-14",
+  "finding": 1,
+  "risk": "Big battery could be costly",
+  "fault": "not charging",
+  "complaint": 11742075,
+  "quote": "Message on dash \"Service High Voltage charging system\" . Code cleared"
+ },
+ {
+  "run": "fresh-14",
+  "finding": 2,
+  "risk": "Losing power while driving",
+  "fault": "losing power or shutting down",
+  "complaint": 11498960,
+  "quote": "CHEVROLET VOLT, THE VEHICLE HAS BEEN LOSING POWER FOR PROPULSION ON THE HIGHWAY/ROADS"
+ },
+ {
+  "run": "fresh-15",
+  "finding": 0,
+  "risk": "Power steering can cut out",
+  "fault": "losing steering assist",
+  "complaint": 11626462,
+  "quote": "steering wheel became difficult to turn"
+ },
+ {
+  "run": "fresh-15",
+  "finding": 2,
+  "risk": "Brake lights may fail or stick on",
+  "fault": "brake lights don't work or stay on",
+  "complaint": 11467952,
+  "quote": "My brake lights illuminate when the brake pedal is not pressed"
+ },
+ {
+  "run": "fresh-16",
+  "finding": 2,
+  "risk": "Airbag warning light and seat sensor",
+  "fault": "airbag light",
+  "complaint": 11529179,
+  "quote": "warning light for passenger airbag"
+ },
+ {
+  "run": "fresh-16",
+  "finding": 2,
+  "risk": "Airbag warning light and seat sensor",
+  "fault": "bad passenger seat sensor",
+  "complaint": 11529179,
+  "quote": "Passenger Seat Occupancy Sensor fails There's"
+ },
+ {
+  "run": "new-01",
+  "finding": 2,
+  "risk": "Airbag problems reported by owners",
+  "fault": "airbag light",
+  "complaint": 11637295,
+  "quote": "don't remember the exact days but the air bag light comes on twice"
+ },
+ {
+  "run": "new-01",
+  "finding": 2,
+  "risk": "Airbag problems reported by owners",
+  "fault": "airbag defect",
+  "complaint": 11595181,
+  "quote": "stating the side air bag is off"
+ },
+ {
+  "run": "new-01",
+  "finding": 3,
+  "risk": "Steering trouble reported by owners",
+  "fault": "pulls",
+  "complaint": 11416183,
+  "quote": "SUDDENLY MY CAR STARTED TO TURN TO THE SIDE"
+ },
+ {
+  "run": "new-01",
+  "finding": 3,
+  "risk": "Steering trouble reported by owners",
+  "fault": "steering that sticks",
+  "complaint": null,
+  "note": "None of the five says the steering stuck."
+ },
+ {
+  "run": "new-01",
+  "finding": 3,
+  "risk": "Steering trouble reported by owners",
+  "fault": "loses assist",
+  "complaint": 11542018,
+  "quote": "my car lost all steering and brakes"
+ },
+ {
+  "run": "new-02",
+  "finding": 0,
+  "risk": "Automatic transmission trouble",
+  "fault": "shudders or jerks",
+  "complaint": 11423217,
+  "quote": "sudden shaking or jerking"
+ },
+ {
+  "run": "new-02",
+  "finding": 0,
+  "risk": "Automatic transmission trouble",
+  "fault": "slipping",
+  "complaint": 11624509,
+  "quote": "stalling, delayed shifting and gear slippage. I had the transmission"
+ },
+ {
+  "run": "new-02",
+  "finding": 1,
+  "risk": "Losing power on the highway",
+  "fault": "loses power or won't speed up",
+  "complaint": 11560392,
+  "quote": "the vehicle will all of sudden lose power"
+ },
+ {
+  "run": "new-02",
+  "finding": 2,
+  "risk": "Airbags may not protect you",
+  "fault": "airbag light",
+  "complaint": 11595378,
+  "quote": "Air bag light is on"
+ },
+ {
+  "run": "new-02",
+  "finding": 2,
+  "risk": "Airbags may not protect you",
+  "fault": "passenger airbag shuts off",
+  "complaint": 11595378,
+  "quote": "Passenger airbag will not deploy"
+ },
+ {
+  "run": "new-03",
+  "finding": 0,
+  "risk": "Automatic transmission could be costly",
+  "fault": "slipping",
+  "complaint": 11556295,
+  "quote": "automatic transmission was missing or slipping gears and the car would"
+ },
+ {
+  "run": "new-03",
+  "finding": 0,
+  "risk": "Automatic transmission could be costly",
+  "fault": "jerking",
+  "complaint": 11556295,
+  "quote": "the car would almost stall out and shake violently"
+ },
+ {
+  "run": "new-03",
+  "finding": 0,
+  "risk": "Automatic transmission could be costly",
+  "fault": "failure",
+  "complaint": 11556295,
+  "quote": "now unable to be driven at 250,000 miles"
+ },
+ {
+  "run": "new-03",
+  "finding": 1,
+  "risk": "Airbag recalls may still be open",
+  "fault": "airbag light",
+  "complaint": 11425263,
+  "quote": "Air bag indicator light is always on. Went to the"
+ },
+ {
+  "run": "new-03",
+  "finding": 1,
+  "risk": "Airbag recalls may still be open",
+  "fault": "recall repair not done",
+  "complaint": 11425263,
+  "quote": "Tucson) and was informed that there is a recall but the part was not available."
+ },
+ {
+  "run": "new-03",
+  "finding": 3,
+  "risk": "Steering trouble is a safety issue",
+  "fault": "a steering leak",
+  "complaint": null,
+  "note": "Neither complaint mentions a leak."
+ },
+ {
+  "run": "new-03",
+  "finding": 3,
+  "risk": "Steering trouble is a safety issue",
+  "fault": "whining",
+  "complaint": null,
+  "note": "Neither complaint mentions a whine."
+ },
+ {
+  "run": "new-03",
+  "finding": 3,
+  "risk": "Steering trouble is a safety issue",
+  "fault": "hard to turn",
+  "complaint": 11436867,
+  "quote": "brakes either locked up or went out and steering wheel was hard to turn"
+ },
+ {
+  "run": "new-04",
+  "finding": 2,
+  "risk": "Losing power or stalling while driving",
+  "fault": "losing power or stalling",
+  "complaint": 11436855,
+  "quote": "massachusetts to New York felt like my car was stalling I would try give it more"
+ },
+ {
+  "run": "new-04",
+  "finding": 3,
+  "risk": "Dead battery and electrical warning lights",
+  "fault": "no-starts",
+  "complaint": 11502401,
+  "quote": "the vehicle failed to start and was towed"
+ },
+ {
+  "run": "new-04",
+  "finding": 3,
+  "risk": "Dead battery and electrical warning lights",
+  "fault": "warning lights",
+  "complaint": 11386768,
+  "quote": "SOMETIMES MY AUTOMATIC EMERGENCY BRAKING LIGHT WILL COME ON SAYING DISABLED."
+ },
+ {
+  "run": "new-05",
+  "finding": 0,
+  "risk": "Airbags may not protect you",
+  "fault": "airbag light",
+  "complaint": 11427179,
+  "quote": "My airbag light came on out of the blue,"
+ },
+ {
+  "run": "new-05",
+  "finding": 0,
+  "risk": "Airbags may not protect you",
+  "fault": "airbags did not go off",
+  "complaint": 11459120,
+  "quote": "The air bags did not deploy upon impact"
+ },
+ {
+  "run": "new-05",
+  "finding": 1,
+  "risk": "Engine oil use or lifter noise",
+  "fault": "burning oil",
+  "complaint": 11386922,
+  "quote": "ENGINE BEGAN BURNING OIL AT A RATE OF 2 1/2 QUARTS"
+ },
+ {
+  "run": "new-05",
+  "finding": 1,
+  "risk": "Engine oil use or lifter noise",
+  "fault": "ticking",
+  "complaint": 11475695,
+  "quote": "then three months later my engine was ticking so I took it in and there"
+ },
+ {
+  "run": "new-05",
+  "finding": 1,
+  "risk": "Engine oil use or lifter noise",
+  "fault": "low oil pressure",
+  "complaint": null,
+  "note": "One owner's oil ran out. Neither mentions oil pressure."
+ },
+ {
+  "run": "new-05",
+  "finding": 2,
+  "risk": "Dashboard cracks near the airbag",
+  "fault": "dash cracks around the airbag",
+  "complaint": 11384846,
+  "quote": "MULTIPLE DASHBOARD CRACKS AROUND PASSENGER AIRBAG"
+ },
+ {
+  "run": "new-07",
+  "finding": 0,
+  "risk": "Door latch or door light trouble",
+  "fault": "a faulty door latch",
+  "complaint": null,
+  "note": "The complaint is about a door ajar chime, not a latch."
+ },
+ {
+  "run": "new-07",
+  "finding": 0,
+  "risk": "Door latch or door light trouble",
+  "fault": "door ajar light",
+  "complaint": 11525841,
+  "quote": "switches on the doors and service to the \"door ajar\" alarm system. Mazda customer care"
+ },
+ {
+  "run": "new-08",
+  "finding": 0,
+  "risk": "Water pump can quit without warning",
+  "fault": "water pump quits",
+  "complaint": 11592035,
+  "quote": "Water pump and Thermostat failure at"
+ },
+ {
+  "run": "new-08",
+  "finding": 0,
+  "risk": "Water pump can quit without warning",
+  "fault": "overheating",
+  "complaint": 11521215,
+  "quote": "that my engine needs coolant due to it overheating, although my car remained"
+ },
+ {
+  "run": "new-08",
+  "finding": 2,
+  "risk": "Fire risk and open recalls",
+  "fault": "overheated parts catching fire",
+  "complaint": 11503062,
+  "quote": "the heater DID catch fire"
+ },
+ {
+  "run": "new-08",
+  "finding": 3,
+  "risk": "Losing power or stalling while driving",
+  "fault": "losing power or stalling",
+  "complaint": 11530481,
+  "quote": "The engine loses power unexpectedly, making merging"
+ },
+ {
+  "run": "new-09",
+  "finding": 0,
+  "risk": "Crash repair and airbags",
+  "fault": "airbag trouble",
+  "complaint": 11615296,
+  "quote": "stiff. I looked down to see that the airbag light and BRAKE light were"
+ },
+ {
+  "run": "new-10",
+  "finding": 0,
+  "risk": "Transmission is a costly gamble",
+  "fault": "transmission failure",
+  "complaint": 11399391,
+  "quote": "THE TRANSMISSION STARTED TO LOCKUP"
+ },
+ {
+  "run": "new-10",
+  "finding": 1,
+  "risk": "Airbag trouble and open recalls",
+  "fault": "airbag problems",
+  "complaint": 11435498,
+  "quote": "starting the vehicle, the passenger’s side airbag light illuminated continuously."
+ },
+ {
+  "run": "new-10",
+  "finding": 2,
+  "risk": "Front suspension could fail",
+  "fault": "a front suspension that broke",
+  "complaint": null,
+  "note": "Four of the five are rust and breaks at the rear or on a subframe mount. One lists control arms among parts to replace. None says a front part broke."
+ },
+ {
+  "run": "new-13",
+  "finding": 0,
+  "risk": "Power steering can quit while driving",
+  "fault": "hard to turn",
+  "complaint": 11446620,
+  "quote": "The power steering goes out especially at lower speeds"
+ },
+ {
+  "run": "new-13",
+  "finding": 1,
+  "risk": "Automatic transmission could slip or jerk",
+  "fault": "slipping or jerking",
+  "complaint": null,
+  "note": "The owner lost reverse and most of the car's speed. Nothing about slipping or jerking."
+ },
+ {
+  "run": "new-13",
+  "finding": 1,
+  "risk": "Automatic transmission could slip or jerk",
+  "fault": "losing drive",
+  "complaint": 11525489,
+  "quote": "I have only 68,329 miles. My transmission lost reverse. When first driving it will"
+ },
+ {
+  "run": "new-13",
+  "finding": 2,
+  "risk": "Engine timing chain or stalling trouble",
+  "fault": "a stretched timing chain",
+  "complaint": null,
+  "note": "None of the three mentions a timing chain."
+ },
+ {
+  "run": "new-13",
+  "finding": 2,
+  "risk": "Engine timing chain or stalling trouble",
+  "fault": "lost power or stalling",
+  "complaint": 11618624,
+  "quote": "Stalls stops, with Engine power reduced"
+ },
+ {
+  "run": "new-14",
+  "finding": 0,
+  "risk": "Engine misfires or loses power",
+  "fault": "shaking",
+  "complaint": null,
+  "note": "None of the four mentions shaking."
+ },
+ {
+  "run": "new-14",
+  "finding": 0,
+  "risk": "Engine misfires or loses power",
+  "fault": "lost power",
+  "complaint": 11464459,
+  "quote": "out of the engine head and the car lost power immediately. The car has"
+ },
+ {
+  "run": "new-14",
+  "finding": 0,
+  "risk": "Engine misfires or loses power",
+  "fault": "coils or spark plugs",
+  "complaint": 11464459,
+  "quote": "Driving down the highway the spark plug was blown out of the engine"
+ },
+ {
+  "run": "new-14",
+  "finding": 2,
+  "risk": "Power steering can quit",
+  "fault": "steering going stiff",
+  "complaint": 11567103,
+  "quote": "At that time, the car jerked and I lost power steering for a moment. This happened"
+ }
+]

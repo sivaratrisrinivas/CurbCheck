@@ -17,13 +17,15 @@ export const facts = (over: Partial<Facts> = {}): Facts => ({
 });
 
 const usage = { model: "fixture", tokens_in: 100, tokens_out: 20, cost_usd: 0.0001 };
+/** What a perfect matcher would copy out: the match itself and the few words around it. */
+export const found = (cs: { id: number; body: string }[], what: RegExp) => cs.flatMap((c) => { const m = new RegExp(`(\\S+\\s+){0,4}\\S*(${what.source})\\S*(\\s+\\S+){0,4}`, "i").exec(c.body); return m ? [{ id: c.id, words: m[0] }] : []; });
 export function fixtureModels(over: Partial<Models> = {}): Models {
   return {
     worst: () => 0.01,
     read: async (text, isReply) => ({ usage, value: isReply
       ? facts({ vin: null, miles: null, price_usd: null, claims: /not the first owner|third owner/i.test(text) ? ["service_records"] : [], owners: /third owner/i.test(text) ? 3 : null })
       : facts() }),
-    match: async (_q, cs) => ({ usage, value: { ids: cs.filter((c) => /timing/i.test(c.body)).map((c) => c.id) } }),
+    match: async (_q, cs) => ({ usage, value: { matches: found(cs, /timing/i) } }),
     decide: async (ledger) => ({ usage, value: JSON.parse(ledger).findings.length
       ? { why: "I know enough.", actions: [{ tool: "write_verdict", query: null }] }
       : { why: "This engine is known for one thing.", actions: [{ tool: "search_complaints", query: "timing chain failure" }] } }),

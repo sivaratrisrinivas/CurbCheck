@@ -19,6 +19,7 @@
     "evals:judge": "node --import tsx evals/judge.ts",
     "evals:import": "node --import tsx evals/import.ts",
     "evals:compare": "node --import tsx evals/compare.ts",
+    "evals:citations": "node --import tsx evals/citations.ts",
     "evals:gate": "node --import tsx evals/gate.ts"
   },
   "dependencies": {
