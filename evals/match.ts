@@ -14,9 +14,9 @@ if (!(cap > 0)) throw new Error("Set MAX_TOTAL_USD");
 const round = process.argv[2] ?? "1";
 const BMW = { year: 2013, make: "BMW", models: ["328I"] }, PILOT = { year: 2005, make: "HONDA", models: ["PILOT"] }, VUE = { year: 2009, make: "SATURN", models: ["VUE"] };
 const tries = [
-  ...["timing chain guide broke", "whining noise from engine", "engine lost oil pressure", "engine seized", "wiring melted", "engine caught fire", "electric water pump failed"].map((x) => [BMW, x] as const),
-  ...["front suspension broke", "rear subframe rusted", "transmission failed", "airbag light on"].map((x) => [PILOT, x] as const),
-  ...["timing chain stretched", "engine stalls while driving", "power steering stops working", "transmission slipping"].map((x) => [VUE, x] as const),
+  ...["timing chain failed", "engine makes a whining noise", "engine loses oil pressure", "engine seized", "wiring melted", "car caught fire", "water pump failed"].map((x) => [BMW, x] as const),
+  ...["front suspension broke", "rear suspension broke", "subframe rusted", "transmission failed", "airbag light on"].map((x) => [PILOT, x] as const),
+  ...["timing chain stretched", "timing chain failed", "engine stalls while driving", "power steering stops working", "transmission slipping"].map((x) => [VUE, x] as const),
 ];
 type Try = { round: string; car: string; query: string; looked_at: number[]; matches: Match[]; left_out: Match[]; cost_usd: number };
 const file = "evals/matches.json", done: Try[] = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : [];
@@ -26,7 +26,7 @@ for (const [car, query] of tries) {
   const name = `${car.year} ${car.make} ${car.models[0]}`;
   if (done.some((d) => d.round === round && d.car === name && d.query === query)) continue;
   if (usd + sideSpend("judged", "reads") + done.reduce((a, d) => a + d.cost_usd, 0) + models.worst("match") > cap) { console.log("stopped: budget"); break; }
-  const near = await searchCar(car, query, IDS_PER_SEARCH);
+  const near = await searchCar(car, query, IDS_PER_SEARCH).catch(() => searchCar(car, query, IDS_PER_SEARCH)); // the embedding service times out now and then
   const base = { round, car: name, query, looked_at: near.map((c) => c.id) };
   try {
     const { value, usage } = await models.match(query, near);
