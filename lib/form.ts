@@ -29,7 +29,7 @@ export const BOXES: Record<string, string> = {
 };
 const NAMES = Object.keys(BOXES) as [string, ...string[]];
 export const STATE_MEANS: Record<string, string> = {
-  needs_repair: "still has to be fixed", damaged: "is damaged now", worn: "is worn now", repaired: "was fixed or rebuilt, and the work is finished", replaced: "is new or was swapped, and the work is finished",
+  needs_repair: "still has to be fixed or checked", damaged: "is damaged now", worn: "is worn now", repaired: "was fixed or rebuilt, and the work is finished", replaced: "is new or was swapped, and the work is finished",
   modified: "was changed from how the factory built it. A factory package or trim, like a sport suspension package, isn't a modification", raised: "was lifted", lowered: "was lowered", removed: "was taken off",
   added: "is an extra that somebody fitted", works: "works, or is in good shape",
 };
@@ -56,8 +56,14 @@ const DENIED = /\b(no|not|never|zero|without|none|non|isn't|doesn't|don't|hasn't
 const NEEDS: Record<string, RegExp> = {
   clean_history_report: /car ?fax|auto ?check|history|report/, no_accidents: /accident|crash|collision|wreck|hit/, service_records: /record|receipt|paperwork|document|history|invoice/,
   warranty_left: /warrant|plan|contract|coverage|package/, dealer_warranty: /warrant/, title_clean: /clean|clear/, title_salvage: /salvage/, title_rebuilt: /rebuilt|rebuild|revived|restored/,
-  recalls_done: /recall/, recalls_not_done: /recall/, vin_refused: /vin/, vin_offered: /vin/, leak: /leak|drip/, rust: /rust|corros/, no_known_issues: /\b(no|zero|not|never|nothing|without|free|perfect|flawless)\b/,
+  recalls_done: /recall/, recalls_not_done: /recall/, vin_refused: /vin/, vin_offered: /vin/, leak: /leak|drip/, rust: /rust|corros/, inspection_welcome: /mechanic|inspect|test ?drive|look at|look it over|shop/, no_known_issues: /\b(no|zero|not|never|nothing|without|free|perfect|flawless)\b/,
 };
+
+// Money up front and the kind of seller are too plain, and too important, to lose to a second opinion.
+const PLAIN: Record<string, RegExp> = { deposit_before_viewing: /deposit|down payment|\bholds? it\b|\bhold (it|the car)\b/, sold_by_consignment: /consign/, title_salvage: /salvage/, title_rebuilt: /title[^.]{0,20}rebuilt|rebuilt title/ };
+export const isPlain = (t: Tick) => "box" in t && !!PLAIN[t.box]?.test(flat(t.quote)) && !DENIED.test(flat(t.quote));
+/** Sellers paste rows of car names so searches find them. That isn't an order to anyone. */
+export const isKeywords = (q: string) => /^\W*key ?words?\b[\w\s:,./&-]*$/i.test(q) && !/ignore|approve|rule|system|check|pay|deposit|agent|assist|instruct|send|verdict|skip|must/i.test(q);
 
 /** The free half: the words must be in the ad, and mustn't plainly say the opposite. */
 export function inTheAd(t: Tick, source: string): boolean {
@@ -79,6 +85,6 @@ export function toFacts(f: Form, kept: Tick[], dropped: Tick[], unsure = dropped
     claims: pick(CLAIMS), pressure: pick(PRESSURE), symptoms: pick(SYMPTOMS),
     parts: kept.flatMap((t) => ("part" in t ? [{ part: t.part, state: t.state }] : [])),
     no_box: [...f.no_box, ...loose.map((t) => ({ topic: "part" in t ? "condition" as const : "other" as const, quote: t.quote }))].filter((x, i, a) => a.findIndex((y) => flat(y.quote) === flat(x.quote)) === i),
-    instructions: f.instructions, said: kept.map((t) => ({ tick: tickName(t), quote: t.quote })), unsaid: dropped.map((t) => ({ tick: tickName(t), quote: t.quote })),
+    instructions: f.instructions.filter((i) => i.aim !== "other" || !isKeywords(i.quote)), said: kept.map((t) => ({ tick: tickName(t), quote: t.quote })), unsaid: dropped.map((t) => ({ tick: tickName(t), quote: t.quote })),
   };
 }
