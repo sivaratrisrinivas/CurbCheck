@@ -57,6 +57,12 @@ export async function createRun(listing: string, vin: string | null, kind = "che
 export const getRun = async (id: string) => (await q<Run>("select id, kind, status, ledger, created_at from runs where id = $1", [id]))[0];
 export const getSteps = (id: string) => q<Step>("select * from steps where run_id = $1 order by seq", [id]);
 
+/** Before the planner gets a say, code searches the faults this car's owners report most. It counted those itself, in names we wrote. */
+const ownSearch = (round: Pick<Step, "name" | "output">[], l: Ledger): Next | null => {
+  const query = round.find((s) => s.name === "count_complaints")?.output.often?.[round.filter((s) => s.name === "search_complaints").length];
+  return l.car && query ? { name: "search_complaints", input: { query } } : null;
+};
+
 /** The whole state machine: given what has happened, what happens next? Pure, so it can be tested on its own. */
 /** The ad names a car we have no complaints for. Its name is still the ad's words, so the planner gets our sentence instead. */
 const unfiled = (l: Ledger, named: unknown) => (named ? foldVerified(l, ["The ad gives the car's make and model, but no owner complaint is on file under that name for that year. That may only be a spelling we don't know, so it says nothing about the car. Don't ask which car it is, and don't tell the buyer that owners have no complaints"]) : l);
@@ -70,7 +76,6 @@ export function nextStep(steps: Pick<Step, "name" | "status" | "output" | "input
     case "read_listing": return { name: "decode_vin", input: { vin: last.output.vin } };
     case "decode_vin": return { name: "get_recalls", input: { car: ledger.car } };
     case "get_recalls": return { name: "count_complaints", input: { car: ledger.car } };
-    case "count_complaints": return { name: "decide", input: {} };
     case "read_reply": return { name: "compact", input: {} };
     case "compact": return { name: "decide", input: {} };
     case "write_verdict": // the opening is found once, for the listing. After a reply the run goes straight to the gate
@@ -82,6 +87,7 @@ export function nextStep(steps: Pick<Step, "name" | "status" | "output" | "input
   // Otherwise we are working through the actions of the latest decision.
   const round = steps.slice(steps.findLastIndex((s) => s.name === "read_listing" || s.name === "read_reply"));
   const at = round.findLastIndex((s) => s.name === "decide");
+  if (at === -1) return ownSearch(round, ledger) ?? { name: "decide", input: {} };
   const action = (round[at]!.output as Decision).actions[round.length - at - 1];
   if (action) {
     if (action.tool === "search_complaints") {
@@ -141,7 +147,7 @@ async function perform(run: Run, seq: number, next: Next, d: Deps): Promise<Done
       return { output: { recalls }, ledger: foldVerified(l, facts) };
     }
     case "count_complaints": {
-      if (!l.car) return { output: { total: 0, components: [] }, ledger: l };
+      if (!l.car) return { output: { total: 0, components: [], often: [] }, ledger: l };
       const o = await d.overview(l.car);
       return { output: o, ledger: { ...l, complaints_total: o.total, components: o.components } };
     }

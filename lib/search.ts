@@ -1,6 +1,7 @@
 import { q } from "./db.ts";
 import { embedQuery } from "./embed.ts";
-import { IDS_PER_SEARCH } from "./ledger.ts";
+import { reportedMost } from "./faults.ts";
+import { FIRST_SEARCHES, IDS_PER_SEARCH } from "./ledger.ts";
 
 export type Car = { year: number; make: string; models: string[] };
 export type Complaint = { id: number; component: string; miles: number | null; received: string; crash: boolean; fire: boolean; body: string };
@@ -46,7 +47,8 @@ export async function overview(car: Car) {
   const top = await q<{ part: string; n: number }>(
     `select split_part(p, ':', 1) part, count(distinct id) n from complaints, unnest(string_to_array(component, ' | ')) p
      where ${FILTER} and p <> '' group by 1 order by 2 desc, 1 limit 8`, args);
-  return { total: t!.n, components: top.map((r) => [r.part, r.n] as [string, number]) };
+  const bodies = await q<{ body: string }>(`select body from complaints where ${FILTER}`, args);
+  return { total: t!.n, components: top.map((r) => [r.part, r.n] as [string, number]), often: reportedMost(bodies.map((b) => b.body), FIRST_SEARCHES) };
 }
 
 /**

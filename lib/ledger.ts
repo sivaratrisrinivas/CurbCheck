@@ -30,7 +30,9 @@ export const emptyLedger = (): Ledger => ({
 
 // Every list has a ceiling, so the ledger has one too. Findings are capped before a search runs
 // (see MAX_SEARCHES), never by throwing results away.
-export const MAX_SEARCHES = 6;
+export const MAX_SEARCHES = 10;
+/** Of those, the ones code picks itself, from what owners of this car report most. The rest are the planner's. */
+export const FIRST_SEARCHES = 4;
 export const IDS_PER_SEARCH = 40;
 const add = (list: string[], items: string[], max: number) => [...new Set([...list, ...items])].slice(0, max);
 

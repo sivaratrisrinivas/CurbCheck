@@ -255,8 +255,25 @@ The old version chose its searches the same way, so this isn't new. It is just t
 
 **What next, with no money:** let code choose some searches. The complaints on file already say what owners report most, so count that per car and always search the top ones, instead of hoping the planner guesses.
 
+### Code picks the first four searches
+The planner guessed what a car is known for, and guessed past the 2008 Prius dashboard. The complaints already say it, so now code counts.
+
+- **NHTSA's own categories are too coarse.** 75 owners of the 2011 BMW 328i mention VANOS, and 69 of those are simply filed under "ENGINE".
+- **Counting words straight from the complaints** finds "vanos bolts", but puts a stranger's words in front of the planner. It also finds "tow truck" and "parts distribution".
+- **What we kept:** 98 faults in [faults.ts](lib/faults.ts), each with a name we wrote and a pattern for how owners say it. We mined all 500,000 complaints for common phrases to write it. A complaint can raise a count and can never write a search.
+- **Ranking:** how many owners raise it, times the log of how unusual that is. Plain counts would push common grumbles like "engine stalls" up on every car. One owner is never a pattern.
+- **Order:** code searches the top four, then the planner gets its turn, for what the seller let slip. Ten searches at most, up from six. Four more matcher calls should add about half a cent to a check.
+
+| Common faults that get searched | Before | After |
+|---|---|---|
+| The five the last test missed | 0 of 5 | 5 of 5 |
+| 15 other cars | 30 of 54 | 41 of 54 |
+
+The first row is what the list was built around, so it proves little. For the second we froze the list, then read up to 26 complaints each for 15 cars from older tests, wrote down what two or more owners raise, committed that, and only then ran the counter. "Before" is what the planner asked for in the saved runs and is generous: those old searches listed several faults at once, and by today's rule of one fault per search they cover 24. "After" adds code's four to them. Code's four alone cover 34. Claude did the reading.
+
+**What it still can't do.** It can't name a fault that isn't on the list: a 2006 Mercedes whose sunroof flies off, a 2011 Accord that grinds on a cold start. It counts words, so "the brakes never failed" counts. It spends searches on neighbours ("brakes failed" and "ABS failed"). With two to five complaints on file there is little to count. None of this has run with real models, so we don't know what it does to a verdict.
+
 ### Not done
-- Searches chosen from what owners report most.
 - The last 108,000 vectors and the real search benchmark.
 - A judge that meets the mark, and a multi-day seller chat with real models.
 - Grades by a person.

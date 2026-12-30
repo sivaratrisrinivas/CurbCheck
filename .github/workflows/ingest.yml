@@ -10,6 +10,7 @@ concurrency: { group: ingest }
 jobs:
   ingest:
     runs-on: ubuntu-latest
+    outputs: { full: "${{ steps.load.outputs.full }}" }
     timeout-minutes: 340
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
@@ -27,6 +28,7 @@ jobs:
         uses: actions/setup-python@v6
         with: { python-version: "3.13" }
       - if: steps.ready.outputs.yes
+        id: load
         run: |
           set -o pipefail
           pip install -q -r ingest/requirements.txt
@@ -34,5 +36,30 @@ jobs:
           rows=$(cat ingest/RUN); [ "$rows" = all ] && rows=1000000000
           python ingest/ingest.py FLAT_CMPL.zip --until 20261228 --max-rows "$rows" 2>&1 | tee out.txt || { echo "::error title=ingest::$(tail -1 out.txt)"; exit 1; }
           echo "::notice title=ingest::$(tail -1 out.txt)"
+          ! grep -q "Nothing left" out.txt || echo "full=1" >> "$GITHUB_OUTPUT"
       - if: always() && steps.ready.outputs.yes
         run: python ingest/check.py
+  # Once every row is in: build the index, then compare it with an exact scan of all of them. No Claude key here, so nothing is spent.
+  measure:
+    needs: ingest
+    if: needs.ingest.outputs.full
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Index, benchmark, coverage
+        run: |
+          set -o pipefail
+          export DATABASE_URL="${DATABASE_URL/-pooler/}"   # settings like ef_search need one real connection
+          show() { echo "::notice title=$1::$(tr '\n' '|' < "$1.txt" | cut -c1-3800)"; }
+          { time psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "set maintenance_work_mem = '256MB'" -f db/indexes.sql; } 2>&1 | tee index.txt; show index
+          psql "$DATABASE_URL" -Atc "select pg_size_pretty(pg_database_size(current_database())), pg_size_pretty(pg_relation_size('complaints_bits')), version()" | tee size.txt; show size
+          npm run -s bench 2>&1 | tee bench.txt; show bench
+          npm run -s evals:coverage -- --near 2>&1 | grep -E "weak|==" | tee coverage.txt; show coverage

@@ -38,7 +38,7 @@ export const fixtureDeps = (over: Partial<Deps> = {}, models: Partial<Models> = 
   models: fixtureModels(models),
   decodeVin: async () => ({ ok: true, year: 2013, make: "BMW", model: "328i", engine: "2.0L 4-cylinder", note: null }),
   getRecalls: async () => [], resolveCar: async (y, mk, m) => (y && mk && m ? CAR : null),
-  overview: async () => ({ total: 175, components: [["ENGINE", 112]] }),
+  overview: async () => ({ total: 175, components: [["ENGINE", 112]], often: [] }),
   searchCar: async () => COMPLAINTS.slice(0, 40), ...over,
 });
 

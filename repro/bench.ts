@@ -28,6 +28,8 @@ const exactMs: number[] = [];
 for (const v of vecs) { const r = await timed(EXACT, [v, K]); truth.push(r.ids); exactMs.push(r.ms); }
 
 console.log(`${standin ? "STAND-IN VECTORS: plumbing test only, not a result\n" : ""}${n.toLocaleString("en-US")} complaints, ${vecs.length} queries, top ${K}, one connection\n`);
+const trip: number[] = []; for (let i = 0; i < 20; i++) trip.push((await timed("select 1 id", [])).ms);
+console.log(`An empty query takes ${pct(trip, .5)} ms there and back. That is inside every time below.\n`);
 console.log("method                                 p50 ms   p95 ms   recall@10");
 const row = (name: string, ms: number[], recall: string) => console.log(`${name.padEnd(38)} ${pct(ms, .5).padStart(6)}   ${pct(ms, .95).padStart(6)}   ${recall}`);
 row("exact scan, every car", exactMs, "1.000 (the reference)");

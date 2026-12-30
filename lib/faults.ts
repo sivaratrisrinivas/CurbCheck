@@ -124,3 +124,4 @@ export function reportedMost(bodies: string[], most: number): string[] {
   const score = (t: { n: number; usual: number }) => t.n * Math.log1p(t.n / bodies.length / t.usual);
   return tally(bodies).filter((t) => t.n >= 2 && t.n / bodies.length > t.usual).sort((a, b) => score(b) - score(a)).slice(0, most).map((t) => t.name);
 }
+export const saysIt = (name: string, body: string) => TEST.find((t) => t.name === name)!.re.test(read(body));
