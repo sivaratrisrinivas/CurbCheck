@@ -3,7 +3,7 @@
 name: ingest
 on:
   workflow_dispatch:
-  push: { branches: [main], paths: [ingest/RUN] }   # RUN holds how many rows to try, or "all"
+  push: { branches: [main], paths: [ingest/RUN, ingest/check.py] }   # RUN holds how many rows to try, or "all"
   schedule: [{ cron: "20 0 * * *" }]   # Cloudflare's free day starts at 00:00 UTC
 permissions: { contents: read }
 concurrency: { group: ingest }
@@ -32,3 +32,5 @@ jobs:
           rows=$(cat ingest/RUN); [ "$rows" = all ] && rows=1000000000
           python ingest/ingest.py FLAT_CMPL.zip --until 20261228 --max-rows "$rows" 2>&1 | tee out.txt || { echo "::error title=ingest::$(tail -1 out.txt)"; exit 1; }
           echo "::notice title=ingest::$(tail -1 out.txt)"
+      - if: always() && steps.ready.outputs.yes
+        run: python ingest/check.py
