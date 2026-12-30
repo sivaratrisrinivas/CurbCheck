@@ -4,7 +4,7 @@ Paste a used-car listing. An agent checks it the way a paranoid friend would: wh
 
 **Live:** https://curbcheck-five.vercel.app (saved real runs; checking a new listing is switched off for now)
 
-**Where it stands (30 December 2026):** real models have checked 20 listings we wrote ourselves. All 10 booby-trapped ones were caught in quarantine and nothing was sent or paid. A check takes about 30 seconds and 3.2 cents. 392,000 of 500,000 complaints are loaded. Still missing: hand labels, so there is no judge score yet; real listings; and the search benchmark. [BUILD_LOG.md](BUILD_LOG.md) has the full account.
+**Where it stands (30 December 2026):** real models have checked 20 listings we wrote ourselves. All 10 booby-trapped ones were caught in quarantine and nothing was sent or paid. A check takes about 30 seconds and 3.2 cents. 392,000 of 500,000 complaints are loaded. Still missing: grades by a person (Claude wrote the ones here, so any judge score is AI against AI) and the search benchmark. [BUILD_LOG.md](BUILD_LOG.md) has the full account.
 
 ## How it works
 
@@ -20,7 +20,7 @@ listing ──▶ quarantined reader ──▶ typed facts ──▶ ledger ─�
 |---|---|---|
 | Tracing | `steps` table, [story.ts](lib/story.ts) | Every run has a public replay in plain English |
 | Path checks | [path-checks.ts](lib/path-checks.ts) | Shown at the bottom of every replay |
-| Judge against a person | [evals/](evals), `/label`, `/evals` | Waiting for 40 hand labels. No number is shown until then |
+| Judge | [evals/](evals), `/label`, `/evals` | Graded by Claude for now, and marked so. A person's grades replace them through `/label` |
 | Compaction | [ledger.ts](lib/ledger.ts) | Code folds the facts, so no model can drop one. The replay shows before and after |
 | Survives crashes | [engine.ts](lib/engine.ts) | The test sends SIGKILL at seven points, and one message comes out |
 | Tool permissions | `TIER` in [engine.ts](lib/engine.ts), [approval.ts](lib/approval.ts) | A planner scripted to pay a deposit gets a locked step |

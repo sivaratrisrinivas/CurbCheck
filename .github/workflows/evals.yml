@@ -1,5 +1,5 @@
 # Runs the agent on the eval cases with real models. Spends money, so it only starts when evals/RUN changes.
-# RUN holds a dollar cap and the cases, for example "0.50 attack-01 trap-01". No push to any other file, no pull
+# RUN holds one command: "run haiku 0.95 attack trap" or "judge claude-sonnet-5-6". No push to any other file, no pull
 # request and no schedule can start it, and cases with a saved answer are skipped. Results land on a new branch, evals-output-N, for review.
 name: evals
 on: { push: { branches: [main], paths: [evals/RUN] } }
@@ -14,9 +14,7 @@ jobs:
       CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      READER_MODEL: claude-haiku-5-5
-      PLANNER_MODEL: claude-opus-5-6
-      MAX_TOTAL_USD: "2"   # across every run ever made against this database
+      MAX_TOTAL_USD: "1.59"   # across every run ever made against this database, judge included
     steps:
       - uses: actions/checkout@v5
       - run: test -n "$ANTHROPIC_API_KEY" || { echo "::error title=evals::Waiting for the ANTHROPIC_API_KEY secret"; exit 1; }
@@ -26,10 +24,10 @@ jobs:
       - run: psql "$DATABASE_URL" -qv ON_ERROR_STOP=1 -f db/schema.sql
       - run: |
           set -o pipefail
-          npm run -s evals:run -- $(cat evals/RUN) 2>&1 | tee out.txt || { echo "::error title=evals::$(tail -3 out.txt | tr '\n' ' ')"; exit 1; }
+          read -r what rest < evals/RUN; case "$what" in run|judge) ;; *) exit 1;; esac
+          npm run -s "evals:$what" -- $rest 2>&1 | tee out.txt || { echo "::error title=evals::$(tail -3 out.txt | tr '\n' ' ')"; exit 1; }
           echo "::notice title=evals::$(tr '\n' '|' < out.txt | cut -c1-3500)"
       - if: always()
         run: |
-          test -f evals/outputs.json || exit 0
-          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b evals-output-${{ github.run_number }}; git add evals/outputs.json; git commit -m "Eval outputs" || exit 0; git push origin evals-output-${{ github.run_number }}
+                    git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b evals-output-${{ github.run_number }}; git add evals/outputs*.json evals/judged.json evals/results.json 2>/dev/null || git add evals; git commit -m "Eval outputs" || exit 0; git push origin evals-output-${{ github.run_number }}

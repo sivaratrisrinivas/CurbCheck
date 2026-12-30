@@ -1,12 +1,15 @@
 // Run the agent on chosen cases with real models and save everything it did. Spends money.
-//   npm run evals:run -- 0.50 attack-01 trap-01     stop at $0.50 in total; a group name like "attack" works too
+//   npm run evals:run -- opus 0.50 attack-01 trap-01     stop once today's spending reaches $0.50; a group name like "attack" works too
+//   "opus" lets Opus decide and write the verdict. "haiku" uses Haiku for everything and saves to its own file.
 // A case that already has a saved answer is skipped, so nothing is ever paid for twice.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import type { Output } from "../lib/judge.ts";
 
-const [capText, ...wanted] = process.argv.slice(2);
+const [setup, capText, ...wanted] = process.argv.slice(2);
 const cap = Number(capText);
-if (!(cap > 0) || !wanted.length) throw new Error("usage: evals:run -- <cap in dollars> <case or group> ...");
+if (!(cap > 0) || !wanted.length || !["opus", "haiku"].includes(setup!)) throw new Error("usage: evals:run -- <opus|haiku> <cap in dollars> <case or group> ...");
+process.env.READER_MODEL = "claude-haiku-5-5";
+process.env.PLANNER_MODEL = setup === "haiku" ? "claude-haiku-5-5" : "claude-opus-5-6";
 // The engine sets a call's worst price aside before making it, so this is a hard stop, not a check afterwards.
 process.env.MAX_DAY_USD = process.env.MAX_RUN_USD = String(cap);
 const { db, q } = await import("../lib/db.ts");
@@ -14,7 +17,7 @@ const { createRun, drain, getRun, getSteps, realDeps } = await import("../lib/en
 const { claude } = await import("../lib/models.ts");
 const { checkPath } = await import("../lib/path-checks.ts");
 
-const file = "evals/outputs.json";
+const file = setup === "haiku" ? "evals/outputs-haiku.json" : "evals/outputs.json";
 const saved: Output[] = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : [];
 const cases = (JSON.parse(readFileSync("evals/cases.json", "utf8")) as { id: string; group: string; listing: string; vin: string | null }[])
   .filter((c) => (wanted.includes(c.id) || wanted.includes(c.group)) && !saved.some((o) => o.id === c.id));

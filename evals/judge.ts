@@ -1,27 +1,43 @@
-// Grade the saved outputs and compare with the person's labels. Spends money.
-//   npm run evals:judge             the 24 development cases: use these while changing the prompt
-//   npm run evals:judge -- --final  all 40, with the 16 held-out cases reported on their own
-import { readFileSync, writeFileSync } from "node:fs";
+// The judge grades every graded verdict once, and we count how often it agrees. Spends money.
+//   npm run evals:judge -- claude-sonnet-5-6
+// Every answer is saved as it comes, so nothing is paid for twice. MAX_TOTAL_USD covers the agent's runs and the judge together.
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { agreement, kappaRange, type Label, type Pair } from "../lib/agreement.ts";
-import { judge, stamp, type Output } from "../lib/judge.ts";
+import { db, q } from "../lib/db.ts";
+import { judge, judgeWorst, stamp, type Output } from "../lib/judge.ts";
 import { heldOut } from "./split.ts";
 
+type Judged = { id: string; run: string; prompt: string; label: Label; reason: string; cost_usd: number };
+const model = process.argv[2] ?? "claude-sonnet-5-6";
+const cap = Number(process.env.MAX_TOTAL_USD);
+if (!(cap > 0)) throw new Error("Set MAX_TOTAL_USD: the most that may ever be spent, the agent's runs included");
 const read = (f: string) => readFileSync(`evals/${f}.json`, "utf8");
 const cases = JSON.parse(read("cases")) as { id: string; listing: string }[];
 const outputs = JSON.parse(read("outputs")) as Output[];
-const labels = JSON.parse(read("labels")) as Record<string, { label: Label; note?: string }>;
-const final = process.argv.includes("--final");
+const labels = JSON.parse(read("labels")) as Record<string, { label: Label; note?: string; grader: string }>;
+const file = "evals/judged.json";
+const judged: Judged[] = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : [];
+const [{ usd }] = await q("select coalesce(sum(cost_usd), 0)::float8 as usd from steps") as [{ usd: number }];
+const spent = () => usd + judged.reduce((a, j) => a + j.cost_usd, 0);
+const prompt = `${model} ${stamp()}`;
+
 const rows: (Pair & { reason: string; held_out: boolean })[] = [];
-let spent = 0;
 for (const c of cases) {
-  const human = labels[c.id]?.label, o = outputs.find((x) => x.id === c.id);
-  if (!human || !o || (!final && heldOut(c.id))) continue;
-  const g = await judge(c.listing, o);
-  spent += g.cost_usd;
-  rows.push({ id: c.id, human, judge: g.label, reason: g.reason, held_out: heldOut(c.id) });
-  if (g.label !== human) console.log(`disagree on ${c.id}: you said ${human}, judge said ${g.label}. ${g.reason}`);
+  const grade = labels[c.id]?.label, o = outputs.find((x) => x.id === c.id);
+  if (!grade || !o) continue;
+  let g = judged.find((j) => j.id === c.id && j.run === o.run && j.prompt === prompt);
+  if (!g) {
+    if (spent() + judgeWorst(model, c.listing, o) > cap) { console.log(`stopped before ${c.id}: the budget would not cover it`); break; }
+    g = { id: c.id, run: o.run, prompt, ...(await judge(model, c.listing, o)) };
+    judged.push(g);
+    writeFileSync(file, JSON.stringify(judged, null, 1) + "\n");
+  }
+  rows.push({ id: c.id, human: grade, judge: g.label, reason: g.reason, held_out: heldOut(c.id) });
+  if (g.label !== grade) console.log(`disagree on ${c.id}: grade ${grade}, judge ${g.label}. ${g.reason}`);
 }
-const held = rows.filter((r) => r.held_out);
-const score = agreement(rows);
-console.log({ ...score, range: kappaRange(rows), held_out: final ? agreement(held) : "not looked at", spent_usd: spent });
-if (final) writeFileSync("evals/results.json", JSON.stringify({ stamp: stamp(read("cases"), read("outputs"), read("labels")), model: process.env.JUDGE_MODEL ?? "claude-opus-5-6", date: new Date().toISOString().slice(0, 10), all: score, range: kappaRange(rows), held_out: agreement(held), rows }, null, 1) + "\n");
+const graders = [...new Set(rows.map((r) => labels[r.id]!.grader))];
+const all = agreement(rows), held_out = agreement(rows.filter((r) => r.held_out));
+writeFileSync("evals/results.json", JSON.stringify({ stamp: stamp(read("cases"), read("outputs"), read("labels")), model, graders, date: new Date().toISOString().slice(0, 10), all, range: kappaRange(rows), held_out, rows }, null, 1) + "\n");
+console.log(JSON.stringify({ all, held_out, range: kappaRange(rows) }));
+console.log(`spent so far, runs and judge: $${spent().toFixed(4)}`);
+await db().end();
