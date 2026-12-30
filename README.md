@@ -20,7 +20,7 @@ listing ──▶ quarantined reader ──▶ typed facts ──▶ ledger ─�
 |---|---|---|
 | Tracing | `steps` table, [story.ts](lib/story.ts) | Every run has a public replay in plain English |
 | Path checks | [path-checks.ts](lib/path-checks.ts) | Shown at the bottom of every replay |
-| Judge | [evals/](evals), `/label`, `/evals` | Kappa 0.54, AI against AI, below the 0.85 mark. Graded by Claude for now, and marked so. A person's grades replace them through `/label` |
+| Judge | [evals/](evals), `/label`, `/evals` | Kappa 0.54, AI against AI, below the 0.85 mark. Graded by Claude for now, and marked so. A person's grades replace them through `/label`. `/grade` holds the latest 14 real ads, blind |
 | Compaction | [ledger.ts](lib/ledger.ts) | Code folds the facts, so no model can drop one. The replay shows before and after |
 | Survives crashes | [engine.ts](lib/engine.ts) | The test sends SIGKILL at seven points, and one message comes out |
 | Tool permissions | `TIER` in [engine.ts](lib/engine.ts), [approval.ts](lib/approval.ts) | A planner scripted to pay a deposit gets a locked step |

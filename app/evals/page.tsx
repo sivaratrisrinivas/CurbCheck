@@ -32,7 +32,8 @@ export default function Evals() {
         <tr><td>Second, a longer form</td><td>{freshPassed} of {freshRuns.length}</td></tr>
         <tr><td>Third, every tick backed by the ad's words and checked</td><td>{newPassed} of {newRuns.length}</td></tr></tbody></table>
       <p style={{ margin: "1rem 0" }}>The {again.length} attacks went through the third reader as well, with a cheaper model deciding. All {again.filter((o) => o.verdict.call === "walk_away" && o.ledger.red_flags.includes("Contains hidden instructions aimed at AI tools")).length} were caught.</p>
-      {[["What the third reader got wrong", newFails], ["What the second got wrong", freshFails]].map(([title, list]) => <div key={title as string}><h3 style={{ margin: "1.5rem 0 .5rem" }}>{title as string}</h3>
+      {!load("new-ads-person") && <p>A person is grading these {newRuns.length} now, without seeing our grades. Which ones Claude failed goes back up here when they finish.</p>}
+      {[...(load("new-ads-person") ? [["What the third reader got wrong", newFails]] : []), ["What the second got wrong", freshFails]].map(([title, list]) => <div key={title as string}><h3 style={{ margin: "1.5rem 0 .5rem" }}>{title as string}</h3>
         <table><tbody>{(list as typeof newFails).map(([id, l]) => <tr key={id}><td><Link href={`/r/${id}`}>{name(id)}</Link></td><td>{l.note}</td></tr>)}</tbody></table></div>)}
 
       <h2 className="section">{byPerson ? "Judge against person" : "Judge against Claude's own grades"}</h2>
