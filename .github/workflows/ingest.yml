@@ -1,0 +1,34 @@
+# Loads the complaints, a free day at a time. Each run picks up where the last one stopped, and once everything
+# is in, the runs finish in a couple of minutes without calling anyone. Delete the schedule after that.
+name: ingest
+on:
+  workflow_dispatch:
+  push: { branches: [main], paths: [ingest/RUN] }   # RUN holds how many rows to try, or "all"
+  schedule: [{ cron: "20 0 * * *" }]   # Cloudflare's free day starts at 00:00 UTC
+permissions: { contents: read }
+concurrency: { group: ingest }
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Are the secrets there?
+        id: ready
+        run: |
+          if [ -n "$DATABASE_URL" ] && [ -n "$CLOUDFLARE_AI_TOKEN" ]; then echo "yes=1" >> "$GITHUB_OUTPUT"
+          else echo "::notice title=ingest::Waiting for the DATABASE_URL and CLOUDFLARE_AI_TOKEN secrets"; fi
+      - if: steps.ready.outputs.yes
+        uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - if: steps.ready.outputs.yes
+        run: |
+          set -o pipefail
+          pip install -q -r ingest/requirements.txt
+          curl -sSfO https://static.nhtsa.gov/odi/ffdd/cmpl/FLAT_CMPL.zip
+          rows=$(cat ingest/RUN); [ "$rows" = all ] && rows=1000000000
+          python ingest/ingest.py FLAT_CMPL.zip --until 20261228 --max-rows "$rows" 2>&1 | tee out.txt || { echo "::error title=ingest::$(tail -1 out.txt)"; exit 1; }
+          echo "::notice title=ingest::$(tail -1 out.txt)"

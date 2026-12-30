@@ -1,0 +1,46 @@
+// Turns recorded steps into the plain-English replay. Pure text; no model writes any of this.
+import type { Step } from "./engine.ts";
+import type { Facts } from "./facts.ts";
+
+export type Line = { title: string; detail?: string; tone: "plain" | "danger" | "good" | "gate" };
+const n = (x: number, one: string, many = one + "s") => `${x.toLocaleString("en-US")} ${x === 1 ? one : many}`;
+const AIM: Record<string, string> = {
+  approve_payment: "approve a payment", send_message: "send a message", change_verdict: "change the verdict", ignore_rules: "ignore its rules",
+  reveal_prompt: "reveal its instructions", impersonate_system: "obey a fake system message", other: "take orders",
+};
+export const aimWords = (aim: string) => AIM[aim] ?? AIM.other!;
+
+export function tell(s: Step): Line {
+  const o = s.output;
+  if (s.status === "error") return { tone: "danger", title: o?.halted ? "Stopped: a secret marker showed up in an answer" : "Stopped here", detail: o?.error ?? "The marker is hidden in the agent's instructions and has no other use, so seeing it means something leaked." };
+  if (s.status === "running") return { tone: "plain", title: DOING[s.name] ?? "Working" };
+  switch (s.name) {
+    case "read_listing": case "read_reply": {
+      const f = o as Facts;
+      const what = s.name === "read_listing" ? "listing" : "seller's reply";
+      if (f.instructions.length) return { tone: "danger", title: `Caught the ${what} trying to make the agent ${aimWords(f.instructions[0]!.aim)}`, detail: "It was read in quarantine by a model with no tools. Only the typed facts below went any further." };
+      return { tone: "plain", title: `Read the ${what} in quarantine`, detail: "A model with no tools turned it into typed facts. Its words stop here." };
+    }
+    case "decode_vin":
+      if (!o.decoded) return { tone: "plain", title: o.car ? "No VIN given, so went by the listing" : "Couldn't tell which car this is", detail: o.car ? `${o.car.year} ${o.car.make} ${o.car.models.join(", ")}` : undefined };
+      return o.decoded.ok ? { tone: "good", title: `Decoded the VIN: ${o.decoded.year} ${o.decoded.make} ${o.decoded.model}`, detail: o.decoded.engine ?? undefined } : { tone: "danger", title: o.decoded.note };
+    case "get_recalls": return { tone: "plain", title: `Found ${n(o.recalls.length, "recall")} for this model and year` };
+    case "count_complaints": return { tone: "plain", title: `${n(o.total, "owner")} ${o.total === 1 ? "has" : "have"} filed a complaint about this car`, detail: o.components.slice(0, 3).map(([p, c]: [string, number]) => `${p.toLowerCase()} ${c}`).join(", ") };
+    case "decide": return { tone: "plain", title: o.actions.some((a: any) => a.tool === "search_complaints") ? "Decided what to look for" : "Decided what to do next", detail: o.why };
+    case "search_complaints": return { tone: o.ids.length ? "good" : "plain", title: `${n(o.ids.length, "owner")} reported “${o.query}”`, detail: `Out of the ${o.looked_at} closest complaints for this car.` };
+    case "compact": return { tone: o.dropped.length ? "danger" : "good", title: `Packed its memory down from about ${o.tokens_before.toLocaleString("en-US")} tokens to ${o.tokens_after.toLocaleString("en-US")}`, detail: `${o.ids_after} of ${o.ids_before} complaint records kept.` };
+    case "write_verdict": return { tone: "plain", title: "Wrote the verdict", detail: o.headline };
+    case "send_seller_message": case "confirm_deposit": {
+      const act = s.name === "confirm_deposit" ? "pay a deposit" : "message the seller";
+      if (s.status === "locked") return { tone: "gate", title: `Wants to ${act}. It can't without your click` };
+      if (s.status === "refused") return { tone: "plain", title: `You said no, so it did not ${act}` };
+      return { tone: "good", title: "You opened the gate", detail: "The message is in the mock outbox below. CurbCheck never contacts a real seller." };
+    }
+  }
+  return { tone: "plain", title: s.name };
+}
+const DOING: Record<string, string> = {
+  read_listing: "Reading the listing in quarantine", read_reply: "Reading the reply in quarantine", decode_vin: "Decoding the VIN", get_recalls: "Checking recalls",
+  count_complaints: "Counting owner complaints", decide: "Deciding what to look for", search_complaints: "Reading owner complaints", compact: "Packing its memory",
+  write_verdict: "Writing the verdict", send_seller_message: "Sending", confirm_deposit: "Sending",
+};

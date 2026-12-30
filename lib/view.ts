@@ -1,0 +1,24 @@
+// What a public replay may show. Built field by field, so a new column can't leak by accident.
+import { q } from "./db.ts";
+import { getRun, getSteps } from "./engine.ts";
+import { mint } from "./approval.ts";
+import { checkPath } from "./path-checks.ts";
+
+export async function viewRun(id: string, owner: boolean) {
+  const run = await getRun(id);
+  if (!run) return null;
+  const steps = await getSteps(id);
+  const outbox = await q<{ idempotency_key: string; action: string; payload: any; created_at: string }>("select idempotency_key, action, payload, created_at from outbox where run_id = $1 order by created_at", [id]);
+  const last = steps.at(-1)!;
+  return JSON.parse(JSON.stringify({
+    id, kind: run.kind, status: run.status, ledger: run.ledger, owner, steps, outbox,
+    checks: run.status === "ready" ? [] : await checkPath(id),
+    token: owner && last.status === "locked" ? mint(id, last.seq, last.input) : null,
+    scripted: steps.some((s) => s.model === "fixture"),
+  })) as View;
+}
+export type View = {
+  id: string; kind: string; status: string; owner: boolean; token: string | null; scripted: boolean;
+  ledger: import("./ledger.ts").Ledger; steps: import("./engine.ts").Step[];
+  outbox: { idempotency_key: string; action: string; payload: any; created_at: string }[]; checks: import("./path-checks.ts").Check[];
+};

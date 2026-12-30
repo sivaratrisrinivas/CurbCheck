@@ -1,0 +1,11 @@
+# One small Postgres. Capped at 1.2 GB so it lives happily on an 8 GB laptop.
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    command: postgres -c shared_buffers=192MB -c maintenance_work_mem=300MB -c max_connections=30
+    environment: { POSTGRES_PASSWORD: dev, POSTGRES_DB: curbcheck }
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["db:/var/lib/postgresql/data"]
+    mem_limit: 1200m
+    shm_size: 384m
+volumes: { db: {} }

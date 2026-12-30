@@ -1,0 +1,50 @@
+import { q } from "./db.ts";
+import { embedQuery } from "./embed.ts";
+import { IDS_PER_SEARCH } from "./ledger.ts";
+
+export type Car = { year: number; make: string; models: string[] };
+export type Complaint = { id: number; component: string; miles: number | null; received: string; crash: boolean; fire: boolean; body: string };
+const COLS = "id, component, miles, received::text, crash, fire, body";
+const FILTER = "make = $1 and model = any($2) and year = $3";
+
+/** Turn loose words ("f150", "328i xDrive") into the exact names NHTSA files under. Unknown names become null. */
+export async function resolveCar(year: number | null, make: string | null, model: string | null): Promise<Car | null> {
+  if (!year || !make || !model) return null;
+  const rows = await q<{ make: string; model: string; exact: boolean }>(
+    `with want as (select upper(regexp_replace($2, '[^A-Za-z0-9]', '', 'g')) k, upper(regexp_replace($1, '[^A-Za-z0-9]', '', 'g')) mk),
+     have as (select distinct c.make, c.model, regexp_replace(c.model, '[^A-Z0-9]', '', 'g') k from complaints c, want
+              where c.make in (select make from (select distinct make from complaints where year = $3) m
+                               where regexp_replace(make, '[^A-Z0-9]', '', 'g') = (select case mk when 'CHEVY' then 'CHEVROLET' when 'VW' then 'VOLKSWAGEN' else mk end from want))
+                and c.year = $3)
+     select have.make, have.model, have.k = want.k as exact from have, want
+     where length(have.k) > 1 and length(want.k) > 1 and (have.k = want.k or have.k like want.k || '%' or want.k like have.k || '%')`,
+    [make, model, year]);
+  if (!rows.length) return null;
+  const exact = rows.filter((r) => r.exact);
+  const use = exact.length ? exact : rows;
+  return { year, make: use[0]!.make, models: use.map((r) => r.model).sort() };
+}
+
+export async function overview(car: Car) {
+  const args = [car.make, car.models, car.year];
+  const [t] = await q<{ n: number }>(`select count(*) n from complaints where ${FILTER}`, args);
+  const top = await q<{ part: string; n: number }>(
+    `select split_part(p, ':', 1) part, count(distinct id) n from complaints, unnest(string_to_array(component, ' | ')) p
+     where ${FILTER} and p <> '' group by 1 order by 2 desc, 1 limit 8`, args);
+  return { total: t!.n, components: top.map((r) => [r.part, r.n] as [string, number]) };
+}
+
+/**
+ * One car never has more than a few thousand complaints, so the B-tree finds them and we compare every one
+ * exactly. That is both faster and more accurate than the vector index here; see "Search" in the README.
+ */
+export async function searchCar(car: Car, text: string, limit = IDS_PER_SEARCH): Promise<Complaint[]> {
+  return q<Complaint>(`select ${COLS} from complaints where ${FILTER} and vec is not null order by vec <=> $4::halfvec limit $5`,
+    [car.make, car.models, car.year, await embedQuery(text), limit]);
+}
+
+/** Across every car: binary HNSW picks 100 candidates by Hamming distance, then exact cosine picks the best. */
+export const TWO_STAGE = `
+  with near as materialized (select id, vec from complaints order by bits <~> binary_quantize($1::halfvec)::bit(256) limit $2)
+  select id from near order by vec <=> $1::halfvec limit $3`;
+export const EXACT = `select id from complaints order by vec <=> $1::halfvec limit $2`;
