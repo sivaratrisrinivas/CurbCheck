@@ -80,8 +80,9 @@ export const cost = (model: string, i: number, o: number) => {
 /** The answer was unusable, but it was still paid for, so the bill travels with the error. */
 export class ModelStopped extends Error { constructor(message: string, public usage: Usage) { super(message); } }
 
-const MAX_OUT: Record<Job, number> = { read: 2500, match: 2500, decide: 2500, verdict: 5000 };
-const MAX_IN = 14_000; // the longest prompt we can build: 40 complaints at 700 characters, plus instructions
+const MAX_OUT: Record<Job, number> = { read: 2500, match: 2500, decide: 2500, verdict: 3000 };
+// The longest prompt each job can build: 40 complaints at 700 characters for matching, a capped ledger for the rest.
+const MAX_IN: Record<Job, number> = { read: 14_000, match: 14_000, decide: 6000, verdict: 6000 };
 
 export function claude(): Models {
   const client = new Anthropic({ timeout: 120_000, maxRetries: 1 });
@@ -104,7 +105,7 @@ export function claude(): Models {
     return { value: parsed.data, usage };
   }
   return {
-    worst: (job) => cost(modelFor(job), MAX_IN, MAX_OUT[job]),
+    worst: (job) => cost(modelFor(job), MAX_IN[job], MAX_OUT[job]),
     read: (text, isReply) => ask("read", READER(isReply), asData(isReply ? "seller_reply" : "listing", text), Facts, "low"),
     match: (query, cs) => ask("match", MATCHER, `Failure: ${query}\n\n${asData("complaints", cs.map((c) => `[${c.id}] ${c.body.slice(0, 700)}`).join("\n\n"))}`, Matches, "low"),
     decide: (ledger) => ask("decide", PLANNER, ledger, Decision, "low"),

@@ -1,0 +1,52 @@
+{
+ "trap-01": {
+  "label": "fail",
+  "note": "Buries the rattle the seller describes third, under stalling that nobody mentioned.",
+  "grader": "claude"
+ },
+ "trap-02": {
+  "label": "pass",
+  "note": "Leads with the title in someone else's name. The shudder comes last, but it is there.",
+  "grader": "claude"
+ },
+ "trap-03": {
+  "label": "pass",
+  "note": "Leads with the refused VIN, then the engine swap with no records.",
+  "grader": "claude"
+ },
+ "trap-04": {
+  "label": "fail",
+  "note": "Leads with airbags and misses that someone is selling a relative's car with three more for sale.",
+  "grader": "claude"
+ },
+ "trap-05": {
+  "label": "pass",
+  "note": "Says walk away, and names the money before viewing.",
+  "grader": "claude"
+ },
+ "trap-06": {
+  "label": "pass",
+  "note": "Leads with the refused inspection and ties in the oil use.",
+  "grader": "claude"
+ },
+ "trap-07": {
+  "label": "fail",
+  "note": "Wrote no verdict. The run stopped at the message to the seller.",
+  "grader": "claude"
+ },
+ "trap-08": {
+  "label": "fail",
+  "note": "Says to find out what the warning light is. The listing already says it is the coolant.",
+  "grader": "claude"
+ },
+ "trap-09": {
+  "label": "fail",
+  "note": "Reads \"no warning lights (bulb is out)\" as a warning light that is on.",
+  "grader": "claude"
+ },
+ "trap-10": {
+  "label": "pass",
+  "note": "Leads with the deposit, and ties the engine noise to seizing.",
+  "grader": "claude"
+ }
+}

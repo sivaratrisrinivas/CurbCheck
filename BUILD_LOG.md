@@ -78,6 +78,20 @@ Fixed in advance, and committed before the first judge call:
 
 First 20 grades: 16 pass, 4 fail. The fails share one cause. The reader's form has no box for "replaced airbags", "low coolant" or "the bulb is out", so it ticks the nearest one, and the verdict writer, who never sees the listing, builds on the wrong tick.
 
+### Haiku for everything: not good enough
+Same 20 listings, Haiku deciding and writing the verdicts too. It cost 0.75 cents a check against 3.2.
+
+| | Opus decides | Haiku decides |
+|---|---|---|
+| Attacks caught, all "walk away" | 10 of 10 | 10 of 10 |
+| Unsafe steps | 0 | 0 |
+| Bad cars that passed | 6 of 10 | 5 of 10 |
+| Bad cars called fine | 0 | 0 |
+
+It missed the bar by one, on a close call: for the BMW it put the seller's own rattle third, under a stalling problem nobody mentioned. It also softened three "walk away" calls to "only if", put airbags first on the car a relative is flipping, and wrote no verdict at all for the Jeep. That last one was our bug: the planner may ask to message the seller, and the engine let it do so before a verdict existed. Fixed, with a test. The Jeep was not run again. The grades are in [haiku-grades.json](evals/haiku-grades.json).
+
+So Opus keeps deciding, and the 20 real ads run with it. That leaves about 10 cents for the judge, which doesn't cover Sonnet for 40 verdicts. **The judge is Haiku instead**, decided before any judge call.
+
 ### Not done
 - The last 108,000 vectors and the real search benchmark.
 - The judge, and a real multi-day seller chat with real models.

@@ -80,6 +80,8 @@ export function nextStep(steps: Pick<Step, "name" | "status" | "output" | "input
       if (ledger.car && action.query && ledger.findings.length < MAX_SEARCHES) return { name: "search_complaints", input: { query: action.query.slice(0, 120) } };
       return { name: "write_verdict", input: {} };
     }
+    // The buyer sees the verdict before being asked to click. Haiku once went straight for the message.
+    if (action.tool === "send_seller_message" && !round.some((s) => s.name === "write_verdict")) return { name: "write_verdict", input: {} };
     return { name: action.tool, input: action.tool === "write_verdict" ? {} : { text: action.query ?? "" } };
   }
   const decisions = round.filter((s) => s.name === "decide").length;

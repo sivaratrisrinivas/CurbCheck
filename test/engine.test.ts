@@ -3,8 +3,8 @@ import { spawnSync } from "node:child_process";
 import { after, before, test } from "node:test";
 import { mint, valid } from "../lib/approval.ts";
 import { q } from "../lib/db.ts";
-import { addReply, approve, createRun, decline, drain, getRun, getSteps, LIMITS } from "../lib/engine.ts";
-import { citedIds } from "../lib/ledger.ts";
+import { addReply, approve, createRun, decline, drain, getRun, getSteps, LIMITS, nextStep } from "../lib/engine.ts";
+import { citedIds, emptyLedger } from "../lib/ledger.ts";
 import { canary, ModelStopped } from "../lib/models.ts";
 import { checkPath } from "../lib/path-checks.ts";
 import { closeDb, facts, fixtureDeps, LISTING, passTime, resetDb } from "./helpers.ts";
@@ -15,6 +15,12 @@ const names = async (id: string) => (await getSteps(id)).map((s) => s.name);
 const outbox = (id: string) => q("select * from outbox where run_id = $1", [id]);
 const start = async (deps = fixtureDeps()) => { const id = await createRun(LISTING, null); await drain(deps, { only: id }); return id; };
 const worker = (id: string, killAt = "") => spawnSync(process.execPath, ["--import", "tsx", "test/worker.ts", id], { env: { ...process.env, KILL_AT: killAt }, encoding: "utf8" });
+
+test("the verdict comes before any message to the seller", () => {
+  const done = (name: string, output: unknown = {}) => ({ name, status: "done" as const, input: {}, output: output as any });
+  const start = [done("read_listing"), done("decide", { why: "", actions: [{ tool: "send_seller_message", query: "Hi" }] })];
+  assert.equal((nextStep(start as any, emptyLedger()) as { name: string }).name, "write_verdict");
+});
 
 test("a run goes from listing to locked message, and nothing is sent", async () => {
   const id = await start();
