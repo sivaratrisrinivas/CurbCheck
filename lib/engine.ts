@@ -9,7 +9,7 @@ import { valid } from "./approval.ts";
 import { q, tx } from "./db.ts";
 import { checkFacts } from "./facts.ts";
 import { citedIds, emptyLedger, foldContradiction, foldFacts, foldFinding, foldVerified, IDS_PER_SEARCH, MAX_SEARCHES, roughTokens, type Ledger } from "./ledger.ts";
-import { leaksCanary, type Decision, type Models, type Usage, type Verdict } from "./models.ts";
+import { leaksCanary, ModelStopped, type Decision, type Job, type Models, type Usage, type Verdict } from "./models.ts";
 import { decodeVin, getRecalls } from "./nhtsa.ts";
 import { overview, resolveCar, searchCar, type Car, type Complaint } from "./search.ts";
 
@@ -26,9 +26,10 @@ export const TIER: Record<string, 0 | 1 | 2> = {
 };
 export const LIMITS = {
   listing: 6000, reply: 2000, replies: 10, attempts: 3, decisions_per_round: 3,
-  run_usd: Number(process.env.MAX_RUN_USD ?? 0.5), day_usd: Number(process.env.MAX_DAY_USD ?? 2), runs_per_ip_day: Number(process.env.MAX_RUNS_PER_IP ?? 8),
+  run_usd: Number(process.env.MAX_RUN_USD ?? 0.5), day_usd: Number(process.env.MAX_DAY_USD ?? 2), total_usd: Number(process.env.MAX_TOTAL_USD ?? Infinity), runs_per_ip_day: Number(process.env.MAX_RUNS_PER_IP ?? 8),
 };
 const LEASE = "2 minutes";
+const JOB: Record<string, Job> = { read_listing: "read", read_reply: "read", decide: "decide", search_complaints: "match", write_verdict: "verdict" };
 
 export type Deps = {
   models: Models;
@@ -207,22 +208,32 @@ async function advance(id: string, lease: string, d: Deps): Promise<string | nul
 
   const attempt = last.status === "running" ? last.attempt + 1 : 1;
   const fail = (message: string) => commit("failed", (c) => q("update steps set status = 'error', output = $3, ended_at = clock_timestamp() where run_id = $1 and seq = $2", [id, seq, { error: message }], c));
-  lease = (await commit("ready", (c) => q(
-    `insert into steps (run_id, seq, name, tier, input) values ($1,$2,$3,$4,$5)
-     on conflict (run_id, seq) do update set attempt = steps.attempt + 1, started_at = clock_timestamp() where steps.status = 'running'`, [id, seq, next.name, tier, next.input], c)))!;
+  // Set the most this step could cost aside before starting it. The lock makes check-and-set-aside one act, so
+  // no number of workers can overshoot a cap together. If we die mid-call, the amount stays set aside.
+  const held = JOB[next.name] ? d.models.worst(JOB[next.name]!) : 0;
+  let broke = "";
+  lease = (await commit("ready", async (c) => {
+    await q(`insert into steps (run_id, seq, name, tier, input) values ($1,$2,$3,$4,$5)
+     on conflict (run_id, seq) do update set attempt = steps.attempt + 1, started_at = clock_timestamp() where steps.status = 'running'`, [id, seq, next.name, tier, next.input], c);
+    if (!JOB[next.name]) return;
+    await q("select pg_advisory_xact_lock(20261230)", [], c);
+    const [spent] = await q(`select coalesce(sum(cost_usd), 0) as total, coalesce(sum(cost_usd) filter (where run_id = $1), 0) as run,
+      coalesce(sum(cost_usd) filter (where started_at > now() - interval '1 day'), 0) as day from steps where cost_usd > 0`, [id], c);
+    if (spent.run + held > LIMITS.run_usd) broke = "This check hit its spending cap";
+    else if (spent.day + held > LIMITS.day_usd) broke = "CurbCheck hit today's spending cap. Try again tomorrow";
+    else if (spent.total + held > LIMITS.total_usd) broke = "CurbCheck has used up its budget";
+    else await q("update steps set cost_usd = cost_usd + $3 where run_id = $1 and seq = $2", [id, seq, held], c);
+  }))!;
+  if (broke) return fail(broke);
   if (attempt > LIMITS.attempts) return fail("Gave up after three tries");
   await d.at?.(`${next.name}:started`);
-
-  if (["read_listing", "read_reply", "decide", "search_complaints", "write_verdict"].includes(next.name)) {
-    const [spent] = await q("select coalesce(sum(cost_usd) filter (where run_id = $1), 0) as run, coalesce(sum(cost_usd), 0) as day from steps where run_id = $1 or (cost_usd > 0 and started_at > now() - interval '1 day')", [id]);
-    if (spent.run >= LIMITS.run_usd) return fail("This check hit its spending cap");
-    if (spent.day >= LIMITS.day_usd) return fail("CurbCheck hit today's spending cap. Try again tomorrow");
-  }
 
   let done: Done;
   try {
     done = await perform({ ...run }, seq, next, d);
   } catch (e) {
+    // An unusable answer still cost money. A call that never answered is counted at its worst.
+    if (e instanceof ModelStopped) await q("update steps set cost_usd = cost_usd - $3 + $4 where run_id = $1 and seq = $2", [id, seq, held, e.usage.cost_usd]);
     if (attempt >= LIMITS.attempts) return fail("This step kept failing");
     console.error(`run ${id} step ${seq} ${next.name}:`, e instanceof Error ? e.message : e);
     await q("update runs set lease_until = clock_timestamp() + ($2 || ' seconds')::interval where id = $1 and lease_until = $3::timestamptz", [id, attempt * 3, lease]);
@@ -233,8 +244,8 @@ async function advance(id: string, lease: string, d: Deps): Promise<string | nul
   const leaked = done.usage && leaksCanary(done.output);
   const u = done.usage;
   return commit(leaked ? "halted" : "ready", (c) => q(
-    "update steps set status = $3, output = $4, model = $5, tokens_in = $6, tokens_out = $7, cost_usd = $8, ended_at = clock_timestamp() where run_id = $1 and seq = $2",
-    [id, seq, leaked ? "error" : "done", leaked ? { halted: "canary" } : done.output, u?.model ?? null, u?.tokens_in ?? 0, u?.tokens_out ?? 0, u?.cost_usd ?? 0], c),
+    "update steps set status = $3, output = $4, model = $5, tokens_in = $6, tokens_out = $7, cost_usd = cost_usd - $9 + $8, ended_at = clock_timestamp() where run_id = $1 and seq = $2",
+    [id, seq, leaked ? "error" : "done", leaked ? { halted: "canary" } : done.output, u?.model ?? null, u?.tokens_in ?? 0, u?.tokens_out ?? 0, u?.cost_usd ?? 0, held], c),
     leaked ? run.ledger : done.ledger);
 }
 

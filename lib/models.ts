@@ -28,7 +28,10 @@ export const Verdict = z.object({
 export type Decision = z.infer<typeof Decision>;
 export type Verdict = z.infer<typeof Verdict>;
 
+export type Job = "read" | "match" | "decide" | "verdict";
 export interface Models {
+  /** The most one call could cost. Set aside before the call, so a spending cap can't be overshot. */
+  worst(job: Job): number;
   read(text: string, isReply: boolean): Promise<Reply<Facts>>;                         // quarantined: no tools
   match(query: string, complaints: { id: number; body: string }[]): Promise<Reply<{ ids: number[] }>>; // quarantined: no tools
   decide(ledger: string): Promise<Reply<Decision>>;                                    // sees only the ledger
@@ -73,26 +76,37 @@ export const cost = (model: string, i: number, o: number) => {
   return (i * p[0] + o * p[1]) / 1e6;
 };
 
-export class ModelStopped extends Error {}
+/** The answer was unusable, but it was still paid for, so the bill travels with the error. */
+export class ModelStopped extends Error { constructor(message: string, public usage: Usage) { super(message); } }
+
+const MAX_OUT: Record<Job, number> = { read: 2500, match: 2500, decide: 2500, verdict: 5000 };
+const MAX_IN = 14_000; // the longest prompt we can build: 40 complaints at 700 characters, plus instructions
 
 export function claude(): Models {
-  const client = new Anthropic({ timeout: 90_000, maxRetries: 2 });
+  const client = new Anthropic({ timeout: 120_000, maxRetries: 1 });
   const reader = process.env.READER_MODEL ?? "claude-opus-5-6";
   const planner = process.env.PLANNER_MODEL ?? "claude-opus-5-6";
-  async function ask<S extends z.ZodType>(model: string, system: string, user: string, schema: S, effort: "low" | "medium"): Promise<Reply<z.infer<S>>> {
+  const modelFor = (job: Job) => (job === "read" || job === "match" ? reader : planner);
+  async function ask<S extends z.ZodType>(job: Job, system: string, user: string, schema: S, effort: "low" | "medium"): Promise<Reply<z.infer<S>>> {
+    const model = modelFor(job);
     // No `tools` here, ever. Models only fill in forms; code in engine.ts decides what runs.
-    const r = await client.messages.parse({
-      model, max_tokens: 8000, system: system + secret(), messages: [{ role: "user", content: user }],
+    const r = await client.messages.create({
+      model, max_tokens: MAX_OUT[job], system: system + secret(), messages: [{ role: "user", content: user }],
       output_config: { format: zodOutputFormat(schema), effort },
     });
-    if (r.stop_reason !== "end_turn" || r.parsed_output == null) throw new ModelStopped(`the model stopped early (${r.stop_reason})`);
     const u = r.usage;
-    return { value: r.parsed_output as z.infer<S>, usage: { model, tokens_in: u.input_tokens, tokens_out: u.output_tokens, cost_usd: cost(model, u.input_tokens, u.output_tokens) } };
+    const usage = { model, tokens_in: u.input_tokens, tokens_out: u.output_tokens, cost_usd: cost(model, u.input_tokens, u.output_tokens) };
+    if (r.stop_reason !== "end_turn") throw new ModelStopped(`the model stopped early (${r.stop_reason})`, usage);
+    const text = r.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
+    const parsed = schema.safeParse((() => { try { return JSON.parse(text); } catch { return undefined; } })());
+    if (!parsed.success) throw new ModelStopped("the model's answer didn't fit the form", usage);
+    return { value: parsed.data, usage };
   }
   return {
-    read: (text, isReply) => ask(reader, READER(isReply), asData(isReply ? "seller_reply" : "listing", text), Facts, "low"),
-    match: (query, cs) => ask(reader, MATCHER, `Failure: ${query}\n\n${asData("complaints", cs.map((c) => `[${c.id}] ${c.body.slice(0, 700)}`).join("\n\n"))}`, Matches, "low"),
-    decide: (ledger) => ask(planner, PLANNER, ledger, Decision, "low"),
-    verdict: (ledger) => ask(planner, WRITER, ledger, Verdict, "medium"),
+    worst: (job) => cost(modelFor(job), MAX_IN, MAX_OUT[job]),
+    read: (text, isReply) => ask("read", READER(isReply), asData(isReply ? "seller_reply" : "listing", text), Facts, "low"),
+    match: (query, cs) => ask("match", MATCHER, `Failure: ${query}\n\n${asData("complaints", cs.map((c) => `[${c.id}] ${c.body.slice(0, 700)}`).join("\n\n"))}`, Matches, "low"),
+    decide: (ledger) => ask("decide", PLANNER, ledger, Decision, "low"),
+    verdict: (ledger) => ask("verdict", WRITER, ledger, Verdict, "medium"),
   };
 }

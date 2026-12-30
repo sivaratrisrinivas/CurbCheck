@@ -18,6 +18,7 @@ export const facts = (over: Partial<Facts> = {}): Facts => ({
 const usage = { model: "fixture", tokens_in: 100, tokens_out: 20, cost_usd: 0.0001 };
 export function fixtureModels(over: Partial<Models> = {}): Models {
   return {
+    worst: () => 0.01,
     read: async (text, isReply) => ({ usage, value: isReply
       ? facts({ vin: null, miles: null, price_usd: null, claims: /not the first owner|third owner/i.test(text) ? ["service_records"] : [], owners: /third owner/i.test(text) ? 3 : null })
       : facts() }),

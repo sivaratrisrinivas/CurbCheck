@@ -59,4 +59,5 @@ create table if not exists complaints (
   vec       halfvec(256),                               -- exact vector, for the second stage
   bits      bit(256)                                    -- its signs, for the first stage
 );
+create index if not exists complaints_car on complaints (make, model, year);
 alter table complaints set (toast_tuple_target = 256);        -- compress the text; saves about a tenth

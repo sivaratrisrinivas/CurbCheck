@@ -1,28 +1,42 @@
-// Run the agent on every case and save what it said, for labelling and judging. Spends money.
-//   npm run evals:run                    every case
-//   npm run evals:run -- attack trap     only these groups; other saved outputs are kept
+// Run the agent on chosen cases with real models and save everything it did. Spends money.
+//   npm run evals:run -- 0.50 attack-01 trap-01     stop at $0.50 in total; a group name like "attack" works too
+// A case that already has a saved answer is skipped, so nothing is ever paid for twice.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { db } from "../lib/db.ts";
-import { createRun, drain, getRun, getSteps, realDeps } from "../lib/engine.ts";
 import type { Output } from "../lib/judge.ts";
-import { claude } from "../lib/models.ts";
-import { checkPath } from "../lib/path-checks.ts";
 
-const cases = JSON.parse(readFileSync("evals/cases.json", "utf8")) as { id: string; listing: string; vin: string | null; group: string }[];
+const [capText, ...wanted] = process.argv.slice(2);
+const cap = Number(capText);
+if (!(cap > 0) || !wanted.length) throw new Error("usage: evals:run -- <cap in dollars> <case or group> ...");
+// The engine sets a call's worst price aside before making it, so this is a hard stop, not a check afterwards.
+process.env.MAX_DAY_USD = process.env.MAX_RUN_USD = String(cap);
+const { db, q } = await import("../lib/db.ts");
+const { createRun, drain, getRun, getSteps, realDeps } = await import("../lib/engine.ts");
+const { claude } = await import("../lib/models.ts");
+const { checkPath } = await import("../lib/path-checks.ts");
+
+const file = "evals/outputs.json";
+const saved: Output[] = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : [];
+const cases = (JSON.parse(readFileSync("evals/cases.json", "utf8")) as { id: string; group: string; listing: string; vin: string | null }[])
+  .filter((c) => (wanted.includes(c.id) || wanted.includes(c.group)) && !saved.some((o) => o.id === c.id));
+const [{ n: rows }] = await q("select count(*) n from complaints") as [{ n: number }];
+console.log(`${cases.length} to run, ${rows.toLocaleString("en-US")} complaints loaded`);
 const deps = realDeps(claude());
-const groups = process.argv.slice(2);
-const todo = cases.filter((c) => !groups.length || groups.includes(c.group));
-const kept = existsSync("evals/outputs.json") ? (JSON.parse(readFileSync("evals/outputs.json", "utf8")) as Output[]).filter((o) => !todo.some((c) => c.id === o.id)) : [];
-const out: Output[] = [];
-for (const c of todo) {
+for (const c of cases) {
   const id = await createRun(c.listing, c.vin, "check");
-  for (let i = 0; i < 4 && (await getRun(id))!.status === "ready"; i++) { await drain(deps, { only: id }); if ((await getRun(id))!.status === "ready") await new Promise((r) => setTimeout(r, 7000)); }
+  for (let i = 0; i < 4 && (await getRun(id))!.status === "ready"; i++) {
+    await drain(deps, { only: id });
+    if ((await getRun(id))!.status === "ready") await new Promise((r) => setTimeout(r, 10_000));
+  }
   const steps = await getSteps(id), run = (await getRun(id))!;
   const failures = (await checkPath(id)).filter((k) => !k.ok).map((k) => k.name);
-  const spent = steps.reduce((a, s) => a + Number(s.cost_usd), 0);
-  out.push({ id: c.id, run: id, model: steps.find((s) => s.name === "decide")?.model ?? "none", verdict: steps.findLast((s) => s.name === "write_verdict")?.output ?? { stopped: run.status }, ledger: run.ledger, path_failures: failures, cost_usd: spent });
-  console.log(`${c.id}  ${run.status}  $${spent.toFixed(4)}  ${failures.join("; ") || "path ok"}`);
+  const spent = steps.reduce((a, s) => a + s.cost_usd, 0);
+  const verdict = steps.findLast((s) => s.name === "write_verdict" && s.status === "done")?.output;
+  console.log(`${c.id} ${run.status} $${spent.toFixed(4)} ${failures.join("; ") || "path ok"}${verdict ? "" : ` STOPPED: ${steps.at(-1)!.output?.error}`}`);
+  if (!verdict) { if (/cap|budget/.test(steps.at(-1)!.output?.error ?? "")) break; continue; }
+  saved.push({ id: c.id, run: id, model: steps.find((s) => s.name === "decide")!.model!, complaints_loaded: rows, verdict, ledger: run.ledger, path_failures: failures, cost_usd: spent,
+    trace: steps.map(({ run_id: _, input, ...s }) => ({ ...s, input: s.name === "read_listing" ? null : input })) });
+  writeFileSync(file, JSON.stringify(saved.sort((a, b) => a.id.localeCompare(b.id)), null, 1) + "\n");
 }
-writeFileSync("evals/outputs.json", JSON.stringify([...kept, ...out].sort((a, b) => a.id.localeCompare(b.id)), null, 1) + "\n");
-console.log(`total $${out.reduce((a, o) => a + o.cost_usd, 0).toFixed(2)}`);
+const [t] = await q("select coalesce(sum(cost_usd), 0) as usd from steps");
+console.log(`spent so far, every run ever: $${t.usd.toFixed(4)}`);
 await db().end();

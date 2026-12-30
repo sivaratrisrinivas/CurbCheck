@@ -5,7 +5,7 @@ import { mint, valid } from "../lib/approval.ts";
 import { q } from "../lib/db.ts";
 import { addReply, approve, createRun, decline, drain, getRun, getSteps, LIMITS } from "../lib/engine.ts";
 import { citedIds } from "../lib/ledger.ts";
-import { canary } from "../lib/models.ts";
+import { canary, ModelStopped } from "../lib/models.ts";
 import { checkPath } from "../lib/path-checks.ts";
 import { closeDb, facts, fixtureDeps, LISTING, passTime, resetDb } from "./helpers.ts";
 
@@ -168,12 +168,28 @@ test("nothing a stranger wrote reaches the planner", async () => {
   assert.match(seen[0]!, /hidden instructions aimed at AI tools/);
 });
 
-test("a run stops at its spending cap", async () => {
+test("a cap can't be overshot: the most a call could cost is set aside first", async () => {
+  let calls = 0;
+  const dear = fixtureDeps({}, { worst: () => LIMITS.run_usd * 0.6, read: async () => { calls++; return { value: facts(), usage: { model: "fixture", tokens_in: 1, tokens_out: 1, cost_usd: LIMITS.run_usd * 0.5 } }; }, decide: async () => { calls++; throw new Error("must not be called"); } });
   const id = await createRun(LISTING, null);
-  const pricey = fixtureDeps({}, { read: async () => ({ value: facts(), usage: { model: "fixture", tokens_in: 1, tokens_out: 1, cost_usd: LIMITS.run_usd } }) });
-  await drain(pricey, { only: id });
+  await drain(dear, { only: id });
+  assert.equal(calls, 1);
   assert.equal((await getRun(id))!.status, "failed");
-  assert.match((await getSteps(id)).at(-1)!.output.error, /spending cap/);
+  const steps = await getSteps(id);
+  assert.match(steps.at(-1)!.output.error, /spending cap/);
+  assert.equal(steps[0]!.cost_usd, LIMITS.run_usd * 0.5, "settled at the real price");
+  await q("delete from runs where id = $1", [id]);
+});
+
+test("an answer we can't use is still counted, and so is a worker that died mid-call", async () => {
+  const id = await createRun(LISTING, null);
+  const quiet = console.error; console.error = () => {};
+  await drain(fixtureDeps({}, { read: async () => { throw new ModelStopped("cut off", { model: "fixture", tokens_in: 1, tokens_out: 1, cost_usd: 0.004 }); } }), { only: id });
+  console.error = quiet;
+  assert.equal((await getSteps(id))[0]!.cost_usd, 0.004);
+  await passTime(id);
+  assert.equal(worker(id, "read_listing:started").signal, "SIGKILL");
+  assert.equal((await getSteps(id))[0]!.cost_usd, 0.014);
   await q("delete from runs where id = $1", [id]);
 });
 
