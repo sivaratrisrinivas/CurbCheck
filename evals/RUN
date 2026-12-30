@@ -1,2 +1,2 @@
-read 2
+run haiku 2.10 attack
 # Only the first line counts. Changing this file starts the run.

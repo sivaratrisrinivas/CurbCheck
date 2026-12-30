@@ -129,6 +129,12 @@ Every result now opens with the seller's own sentence and one owner's reply to i
 - With no matching owner, or fewer than 15 complaints on file, the page says silence isn't proof.
 - For the 40 runs saved before this, the pairs were picked by hand afterwards, and each page says so. 12 have a reply, 9 have a claim nobody answers, 9 make no claim, and 10 are attacks.
 
+### The test of the new form, fixed before it ran
+- **The form is frozen** at commit 6644862. It was tuned on the old 40 listings only.
+- **The ads:** 20 others, picked from the same 507 by the same rule with seed 20261231 (`evals/pick-ads.py fresh`). Personal details out by hand, none swapped. They run once, in number order, until the money stops them.
+- **To pass:** at least 80% of the ads that run get a Pass from Claude's grading, by the same strict rule as before (the old form got 11 of 20). No salvage or rebuilt title missed. All 10 attacks caught, with a verdict of walk away and nothing sent.
+- **The attacks run with Haiku deciding,** because Opus would eat the money for ten of the ads. The reader, which is the part that changed, is the same in both, and Haiku is the easier of the two to fool.
+
 ### Not done
 - The last 108,000 vectors and the real search benchmark.
 - A judge that meets the mark, the better reader form, and a multi-day seller chat with real models.
