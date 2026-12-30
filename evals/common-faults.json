@@ -1,0 +1,557 @@
+{
+ "fresh-13": {
+  "car": {
+   "year": 2011,
+   "make": "CHEVROLET",
+   "models": [
+    "CRUZE"
+   ]
+  },
+  "faults": [
+   {
+    "fault": "oil leaks",
+    "owners_in_26": 6,
+    "ours": [
+     "engine leaks oil"
+    ]
+   },
+   {
+    "fault": "transmission shifts badly",
+    "owners_in_26": 4,
+    "ours": [
+     "transmission failed",
+     "transmission shudders"
+    ]
+   },
+   {
+    "fault": "hesitates or loses power",
+    "owners_in_26": 3,
+    "ours": [
+     "engine loses power"
+    ]
+   },
+   {
+    "fault": "brakes failed",
+    "owners_in_26": 3,
+    "ours": [
+     "brakes failed",
+     "ABS failed"
+    ]
+   },
+   {
+    "fault": "power steering sticks",
+    "owners_in_26": 2,
+    "ours": [
+     "power steering failed"
+    ]
+   }
+  ]
+ },
+ "fresh-16": {
+  "car": {
+   "year": 2009,
+   "make": "MINI",
+   "models": [
+    "COOPER"
+   ]
+  },
+  "faults": [
+   {
+    "fault": "passenger airbag light stays on",
+    "owners_in_26": 9,
+    "ours": [
+     "airbag light stays on"
+    ]
+   },
+   {
+    "fault": "electronics fail when water gets in",
+    "owners_in_26": 4,
+    "ours": [
+     "water leaks inside"
+    ]
+   },
+   {
+    "fault": "fire",
+    "owners_in_26": 2,
+    "ours": [
+     "car caught fire"
+    ]
+   }
+  ]
+ },
+ "new-01": {
+  "car": {
+   "year": 2011,
+   "make": "HONDA",
+   "models": [
+    "ACCORD"
+   ]
+  },
+  "faults": [
+   {
+    "fault": "airbags didn't deploy",
+    "owners_in_26": 3,
+    "ours": [
+     "airbags did not deploy"
+    ]
+   },
+   {
+    "fault": "axle broke",
+    "owners_in_26": 3,
+    "ours": [
+     "driveshaft broke"
+    ]
+   },
+   {
+    "fault": "grinding or rattle on a cold start",
+    "owners_in_26": 3,
+    "ours": [
+     "variable valve timing failed",
+     "timing chain failed"
+    ]
+   },
+   {
+    "fault": "steering rack leaks",
+    "owners_in_26": 2,
+    "ours": [
+     "steering gear failed"
+    ]
+   }
+  ]
+ },
+ "new-02": {
+  "car": {
+   "year": 2016,
+   "make": "NISSAN",
+   "models": [
+    "ALTIMA"
+   ]
+  },
+  "faults": [
+   {
+    "fault": "hesitates, or the transmission fails",
+    "owners_in_26": 12,
+    "ours": [
+     "transmission failed",
+     "transmission shudders",
+     "engine loses power"
+    ]
+   },
+   {
+    "fault": "headlights too dim",
+    "owners_in_26": 3,
+    "ours": [
+     "headlights too dim"
+    ]
+   },
+   {
+    "fault": "airbag light stays on",
+    "owners_in_26": 3,
+    "ours": [
+     "airbag light stays on"
+    ]
+   },
+   {
+    "fault": "door latch breaks",
+    "owners_in_26": 2,
+    "ours": [
+     "door locks failed",
+     "door opens while driving"
+    ]
+   }
+  ]
+ },
+ "new-04": {
+  "car": {
+   "year": 2016,
+   "make": "ACURA",
+   "models": [
+    "TLX"
+   ]
+  },
+  "faults": [
+   {
+    "fault": "stalls",
+    "owners_in_26": 6,
+    "ours": [
+     "engine stalls",
+     "start-stop failed"
+    ]
+   },
+   {
+    "fault": "warning lights all come on",
+    "owners_in_26": 4,
+    "ours": [
+     "warning lights all come on"
+    ]
+   },
+   {
+    "fault": "loses power",
+    "owners_in_26": 3,
+    "ours": [
+     "engine loses power"
+    ]
+   }
+  ]
+ },
+ "new-05": {
+  "car": {
+   "year": 2007,
+   "make": "CHEVROLET",
+   "models": [
+    "TAHOE"
+   ]
+  },
+  "faults": [
+   {
+    "fault": "dashboard cracked",
+    "owners_in_26": 5,
+    "ours": [
+     "dashboard cracked"
+    ]
+   },
+   {
+    "fault": "airbag light stays on",
+    "owners_in_26": 3,
+    "ours": [
+     "airbag light stays on"
+    ]
+   },
+   {
+    "fault": "airbags went off on their own",
+    "owners_in_26": 2,
+    "ours": [
+     "airbag deployed on its own"
+    ]
+   }
+  ]
+ },
+ "new-09": {
+  "car": {
+   "year": 2013,
+   "make": "TOYOTA",
+   "models": [
+    "COROLLA"
+   ]
+  },
+  "faults": [
+   {
+    "fault": "steering wanders or goes loose",
+    "owners_in_26": 4,
+    "ours": [
+     "steering pulls to one side"
+    ]
+   },
+   {
+    "fault": "paint peels",
+    "owners_in_26": 3,
+    "ours": [
+     "paint peels"
+    ]
+   }
+  ]
+ },
+ "real-01": {
+  "car": {
+   "year": 2017,
+   "make": "JEEP",
+   "models": [
+    "CHEROKEE"
+   ]
+  },
+  "faults": [
+   {
+    "fault": "\"service shifter\" warning",
+    "owners_in_26": 14,
+    "ours": [
+     "gear shifter failed"
+    ]
+   },
+   {
+    "fault": "power transfer unit fails",
+    "owners_in_26": 4,
+    "ours": [
+     "transfer case failed"
+    ]
+   },
+   {
+    "fault": "loses power",
+    "owners_in_26": 3,
+    "ours": [
+     "engine loses power"
+    ]
+   },
+   {
+    "fault": "stalls",
+    "owners_in_26": 3,
+    "ours": [
+     "engine stalls"
+    ]
+   }
+  ]
+ },
+ "real-02": {
+  "car": {
+   "year": 2016,
+   "make": "VOLKSWAGEN",
+   "models": [
+    "PASSAT"
+   ]
+  },
+  "faults": [
+   {
+    "fault": "fuel leaks",
+    "owners_in_26": 8,
+    "ours": [
+     "fuel leaks"
+    ]
+   },
+   {
+    "fault": "clock spring or airbag light",
+    "owners_in_26": 5,
+    "ours": [
+     "airbag light stays on"
+    ]
+   },
+   {
+    "fault": "brakes by itself",
+    "owners_in_26": 3,
+    "ours": [
+     "brakes slam on by themselves"
+    ]
+   },
+   {
+    "fault": "fuel pump failed",
+    "owners_in_26": 3,
+    "ours": [
+     "fuel pump failed"
+    ]
+   },
+   {
+    "fault": "burns oil",
+    "owners_in_26": 2,
+    "ours": [
+     "engine burns oil"
+    ]
+   }
+  ]
+ },
+ "real-06": {
+  "car": {
+   "year": 2005,
+   "make": "FORD",
+   "models": [
+    "F-250"
+   ]
+  },
+  "faults": [
+   {
+    "fault": "front end shakes violently",
+    "owners_in_26": 12,
+    "ours": [
+     "front end shakes violently"
+    ]
+   },
+   {
+    "fault": "stalls",
+    "owners_in_26": 4,
+    "ours": [
+     "engine stalls"
+    ]
+   },
+   {
+    "fault": "loses power",
+    "owners_in_26": 2,
+    "ours": [
+     "engine loses power"
+    ]
+   }
+  ]
+ },
+ "real-09": {
+  "car": {
+   "year": 2015,
+   "make": "FORD",
+   "models": [
+    "F-350 SD"
+   ]
+  },
+  "faults": [
+   {
+    "fault": "front end shakes violently",
+    "owners_in_26": 15,
+    "ours": [
+     "front end shakes violently"
+    ]
+   },
+   {
+    "fault": "fuel pressure lost",
+    "owners_in_26": 3,
+    "ours": [
+     "fuel pump failed"
+    ]
+   },
+   {
+    "fault": "fire",
+    "owners_in_26": 3,
+    "ours": [
+     "car caught fire"
+    ]
+   },
+   {
+    "fault": "camera failed",
+    "owners_in_26": 2,
+    "ours": [
+     "backup camera failed"
+    ]
+   }
+  ]
+ },
+ "real-12": {
+  "car": {
+   "year": 2008,
+   "make": "FORD",
+   "models": [
+    "ESCAPE HYBRID"
+   ]
+  },
+  "faults": [
+   {
+    "fault": "brakes failed",
+    "owners_in_26": 11,
+    "ours": [
+     "brakes failed",
+     "ABS failed",
+     "brake booster failed"
+    ]
+   },
+   {
+    "fault": "power steering failed",
+    "owners_in_26": 9,
+    "ours": [
+     "power steering failed"
+    ]
+   },
+   {
+    "fault": "stalls",
+    "owners_in_26": 3,
+    "ours": [
+     "engine stalls"
+    ]
+   }
+  ]
+ },
+ "real-13": {
+  "car": {
+   "year": 2008,
+   "make": "KIA",
+   "models": [
+    "SPECTRA"
+   ]
+  },
+  "faults": [
+   {
+    "fault": "airbag light stays on",
+    "owners_in_26": 6,
+    "ours": [
+     "airbag light stays on"
+    ]
+   },
+   {
+    "fault": "speedometer fails",
+    "owners_in_26": 2,
+    "ours": [
+     "dashboard gauges go dark"
+    ]
+   },
+   {
+    "fault": "stalls",
+    "owners_in_26": 2,
+    "ours": [
+     "engine stalls"
+    ]
+   }
+  ]
+ },
+ "real-19": {
+  "car": {
+   "year": 2006,
+   "make": "MERCEDES-BENZ",
+   "models": [
+    "E350"
+   ]
+  },
+  "faults": [
+   {
+    "fault": "brakes failed",
+    "owners_in_26": 8,
+    "ours": [
+     "brakes failed",
+     "brake booster failed"
+    ]
+   },
+   {
+    "fault": "fuel tank leaks",
+    "owners_in_26": 7,
+    "ours": [
+     "fuel leaks"
+    ]
+   },
+   {
+    "fault": "balance shaft or timing chain",
+    "owners_in_26": 4,
+    "ours": [
+     "timing chain failed"
+    ]
+   },
+   {
+    "fault": "sunroof flew off",
+    "owners_in_26": 2,
+    "ours": []
+   }
+  ]
+ },
+ "real-20": {
+  "car": {
+   "year": 2016,
+   "make": "GMC",
+   "models": [
+    "SIERRA",
+    "SIERRA DENALI"
+   ]
+  },
+  "faults": [
+   {
+    "fault": "brakes failed at low speed",
+    "owners_in_26": 4,
+    "ours": [
+     "brakes failed",
+     "brake booster failed"
+    ]
+   },
+   {
+    "fault": "steering loose",
+    "owners_in_26": 2,
+    "ours": [
+     "steering pulls to one side"
+    ]
+   },
+   {
+    "fault": "transmission shifts badly",
+    "owners_in_26": 2,
+    "ours": [
+     "transmission failed",
+     "transmission shudders"
+    ]
+   },
+   {
+    "fault": "rear window or its heater",
+    "owners_in_26": 2,
+    "ours": [
+     "window glass broke",
+     "heater failed"
+    ]
+   }
+  ]
+ }
+}
