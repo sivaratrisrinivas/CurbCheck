@@ -14,6 +14,8 @@ One doubt remains. The licence is Stanford's to give for the dataset, but the se
 
 **And twenty more.** [new-ads.json](new-ads.json), seed 20261232, for the third form. Same rule, same cleaning, fixed before the test.
 
+**The last twenty.** [last-ads.json](last-ads.json), seed 20261233, for the stricter matcher. Same rule, same cleaning. One of them is a semi truck with a trailer, because "2005 Hyundai Dry Van" fits the rule. It stays in.
+
 > MIT License
 > 
 > Copyright (c) 2022 Stanford NLP

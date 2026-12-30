@@ -1095,5 +1095,324 @@
    }
   ],
   "cost_usd": 0.000793
+ },
+ {
+  "round": "2",
+  "car": "2005 HONDA PILOT",
+  "query": "airbag light on",
+  "looked_at": [
+   11435498,
+   11423180,
+   11510523,
+   11469249,
+   11557678,
+   11691189,
+   11695419,
+   11394632,
+   11577511,
+   11436668,
+   11460957,
+   11443778,
+   11386696,
+   11495975,
+   11744233,
+   11519514,
+   11708565,
+   11399391,
+   11424398,
+   11522276,
+   11618909,
+   11527465,
+   11518827,
+   11574041,
+   11403833,
+   11429969,
+   11628163,
+   11527807
+  ],
+  "matches": [
+   {
+    "id": 11435498,
+    "words": "the passenger’s side airbag light illuminated continuously"
+   },
+   {
+    "id": 11423180,
+    "words": "Airbag tensioner seatbelt light is on (red one)"
+   }
+  ],
+  "left_out": [],
+  "cost_usd": 0.0008872000000000001
+ },
+ {
+  "round": "2",
+  "car": "2009 SATURN VUE",
+  "query": "timing chain stretched",
+  "looked_at": [
+   11525489,
+   11615531,
+   11420066,
+   11430907,
+   11488477,
+   11691955,
+   11385133,
+   11446620,
+   11618624
+  ],
+  "matches": [],
+  "left_out": [],
+  "cost_usd": 0.0003014
+ },
+ {
+  "round": "2",
+  "car": "2009 SATURN VUE",
+  "query": "timing chain failed",
+  "looked_at": [
+   11525489,
+   11488477,
+   11691955,
+   11430907,
+   11385133,
+   11420066,
+   11446620,
+   11615531,
+   11618624
+  ],
+  "matches": [],
+  "left_out": [],
+  "cost_usd": 0.0002999
+ },
+ {
+  "round": "2",
+  "car": "2009 SATURN VUE",
+  "query": "engine stalls while driving",
+  "looked_at": [
+   11618624,
+   11420066,
+   11615531,
+   11446620,
+   11385133,
+   11525489,
+   11691955,
+   11488477,
+   11430907
+  ],
+  "matches": [],
+  "left_out": [
+   {
+    "id": 11618624,
+    "words": "Stalls stops, with Engine power reduced, stabilitrak off. After turning or braking."
+   }
+  ],
+  "cost_usd": 0.0005962000000000001
+ },
+ {
+  "round": "2",
+  "car": "2009 SATURN VUE",
+  "query": "power steering stops working",
+  "looked_at": [
+   11420066,
+   11446620,
+   11385133,
+   11691955,
+   11615531,
+   11618624,
+   11525489,
+   11488477,
+   11430907
+  ],
+  "matches": [
+   {
+    "id": 11420066,
+    "words": "I lose power steering and power of my car"
+   },
+   {
+    "id": 11446620,
+    "words": "The power steering goes out especially at lower speeds"
+   },
+   {
+    "id": 11691955,
+    "words": "the steering wheel became difficult to turn and was inoperable"
+   },
+   {
+    "id": 11615531,
+    "words": "Vehicle has lost power steering."
+   }
+  ],
+  "left_out": [
+   {
+    "id": 11385133,
+    "words": "WHEN I AM TURNING THE STEERING WHEEL GETS VERY HARD TO TURN"
+   }
+  ],
+  "cost_usd": 0.0007313
+ },
+ {
+  "round": "2",
+  "car": "2009 SATURN VUE",
+  "query": "transmission slipping",
+  "looked_at": [
+   11525489,
+   11420066,
+   11385133,
+   11615531,
+   11618624,
+   11446620,
+   11691955,
+   11488477,
+   11430907
+  ],
+  "matches": [],
+  "left_out": [],
+  "cost_usd": 0.00044290000000000003
+ },
+ {
+  "round": "3",
+  "car": "2013 BMW 328I",
+  "query": "engine stalls while driving",
+  "looked_at": [
+   11588285,
+   11383616,
+   11425496,
+   11480123,
+   11631050,
+   11531729,
+   11456692,
+   11456773,
+   11675730,
+   11512781,
+   11437042,
+   11621417,
+   11423154,
+   11377125,
+   11469440,
+   11618363,
+   11419337,
+   11637798,
+   11470614,
+   11622494,
+   11396991,
+   11588395,
+   11646760,
+   11617974,
+   11612817,
+   11469310,
+   11526520,
+   11487347,
+   11383999,
+   11623663,
+   11704595,
+   11572816,
+   11619515,
+   11647604,
+   11723979,
+   11622569,
+   11646550,
+   11616321,
+   11477261,
+   11624728
+  ],
+  "matches": [
+   {
+    "id": 11425496,
+    "words": "Car stalled while driving on highway due to drivetrain error code"
+   },
+   {
+    "id": 11480123,
+    "words": "while driving 40-45 MPH, the vehicle stalled"
+   },
+   {
+    "id": 11437042,
+    "words": "stalled out on a major intersection while my son was driving"
+   },
+   {
+    "id": 11423154,
+    "words": "while driving 5 mph, the vehicle stalled"
+   },
+   {
+    "id": 11470614,
+    "words": "the vehicle suddenly began to lose automotive power and stalled"
+   },
+   {
+    "id": 11612817,
+    "words": "while driving 60 MPH, the vehicle stalled in the middle of the roadway"
+   }
+  ],
+  "left_out": [
+   {
+    "id": 11456692,
+    "words": "my vehicle also stopped working while I was driving it"
+   },
+   {
+    "id": 11617974,
+    "words": "the vehicle briefly vibrated before losing motive power"
+   },
+   {
+    "id": 11704595,
+    "words": "the vehicle lost power and would not restart"
+   }
+  ],
+  "cost_usd": 0.0022998000000000003
+ },
+ {
+  "round": "3",
+  "car": "2005 HONDA PILOT",
+  "query": "engine stalls while driving",
+  "looked_at": [
+   11403833,
+   11399391,
+   11429969,
+   11618909,
+   11469249,
+   11691189,
+   11460957,
+   11510523,
+   11519514,
+   11443778,
+   11744233,
+   11557678,
+   11708565,
+   11386696,
+   11695419,
+   11394632,
+   11435498,
+   11495975,
+   11423180,
+   11527465,
+   11436668,
+   11628163,
+   11522276,
+   11527807,
+   11424398,
+   11577511,
+   11518827,
+   11574041
+  ],
+  "matches": [],
+  "left_out": [],
+  "cost_usd": 0.0006933999999999999
+ },
+ {
+  "round": "3",
+  "car": "2009 SATURN VUE",
+  "query": "engine stalls while driving",
+  "looked_at": [
+   11618624,
+   11420066,
+   11615531,
+   11446620,
+   11385133,
+   11525489,
+   11691955,
+   11488477,
+   11430907
+  ],
+  "matches": [
+   {
+    "id": 11618624,
+    "words": "Stalls stops, with Engine power reduced, stabilitrak off."
+   }
+  ],
+  "left_out": [],
+  "cost_usd": 0.0005617
  }
 ]

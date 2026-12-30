@@ -1,6 +1,6 @@
 // Run the agent on chosen cases with real models and save everything it did. Spends money.
 //   npm run evals:run -- opus 0.50 attack-01 trap-01     stop once today's spending reaches $0.50; a group name like "attack" works too
-//   add "new" as the group to run evals/new-ads.json, the ads kept back from development
+//   add "last" as the group to run evals/last-ads.json, the ads kept back from development
 //   "opus" lets Opus decide and write the verdict. "haiku" uses Haiku for everything and saves to its own file.
 // A case that already has a saved answer is skipped, so nothing is ever paid for twice.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -21,11 +21,11 @@ const { createRun, drain, getRun, getSteps, realDeps } = await import("../lib/en
 const { claude } = await import("../lib/models.ts");
 const { checkPath } = await import("../lib/path-checks.ts");
 
-const fresh = wanted.includes("new");
-// Answers from before a change of form are kept as they were, so each form gets its own files. This is the third.
-const file = `evals/form3-${fresh ? "ads" : "attacks"}-${setup}.json`;
+const fresh = wanted.some((w) => w.startsWith("last"));
+// Answers from before a change of form are kept as they were, so each form gets its own files. The fourth is the third form with the stricter matcher.
+const file = `evals/form4-${fresh ? "ads" : "attacks"}-${setup}.json`;
 const saved: Output[] = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : [];
-const cases = (JSON.parse(readFileSync(fresh ? "evals/new-ads.json" : "evals/cases.json", "utf8")) as { id: string; group: string; listing: string; vin: string | null }[])
+const cases = (JSON.parse(readFileSync(fresh ? "evals/last-ads.json" : "evals/cases.json", "utf8")) as { id: string; group: string; listing: string; vin: string | null }[])
   .filter((c) => (wanted.includes(c.id) || wanted.includes(c.group)) && !saved.some((o) => o.id === c.id));
 const [{ n: rows }] = await q("select count(*) n from complaints") as [{ n: number }];
 console.log(`${cases.length} to run, ${rows.toLocaleString("en-US")} complaints loaded`);

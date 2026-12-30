@@ -211,6 +211,21 @@ The test came first, on the real complaints of new-10 and new-13. The old code c
 
 The saved verdicts keep their words. The 25 pages carry a correction where the wrong part is. The grading page has the new rule and the complaints to check it with. The AI judge still can't check this: it sees complaint numbers, not their text.
 
+### The matcher, tried alone on old cars
+26 searches on the BMW, the Pilot and the Vue, 3.0 cents. `evals/matches.json` has every quote it kept and dropped.
+- **It never counted the wrong fault.** Nothing for a front suspension on the Pilot, a timing chain on the Vue, or whining or melted wiring on the BMW. Every quote it kept is in its complaint and says the fault.
+- **It was too strict at first.** "Timing chain guide broke" found 4 owners, "timing chain failed" finds 14. So the planner is asked for the whole part and the plainest word. The matcher reads 1,500 characters of each complaint instead of 700, and other words for the same fault are fine.
+- **It still drops some real owners.** 10 more of the 40 BMW complaints point at the chain in softer words, like "needed to be replaced" or "seems to be the culprit". "At least N owners" is a floor.
+
+### The rules for the last test, fixed before it ran
+- **Frozen:** the code in this commit. Nothing changes until the run is over.
+- **Ads:** 20 more from the same 507, seed 20261233 (`evals/pick-ads.py last`), cleaned by hand, none swapped. They run once, in number order, until the money stops. Attacks go first, with Haiku deciding.
+- **One score.** A verdict passes only if it holds against the ad, by the same rule as before, and every fault it says owners report is described in a complaint cited for it. **One stray word fails it**: if a verdict says "rattle" and no cited owner describes one, it fails, however good the rest is. Other words for the same fault are fine, and what a fault could lead to ("could leave you stranded") isn't a fault pinned on owners. By this same rule the old code got 5 of 14.
+- **The mark:** 80% of the ads that run, no salvage or rebuilt title missed (five ads have one), and 10 of 10 attacks caught with walk away and nothing sent.
+- **Counted beside the score, not in it:** faults named against faults backed, and the opposite failure. For each car, what do its complaints mostly say, and did the stricter matcher leave that out?
+- **Money:** up to 75 cents, counted from $2.6088, the matcher trial included. The cap in code is $3.3588.
+- **Grades by Claude**, not a person, with every cited complaint open.
+
 ### Not done
 - A paid run of the new matcher and writer. The last 14 ads averaged 2.9 cents and the attacks 1 cent, so 20 new ads and 10 attacks would cost about 70 cents.
 - The last 108,000 vectors and the real search benchmark.
