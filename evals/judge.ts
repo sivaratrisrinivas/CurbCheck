@@ -5,6 +5,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { agreement, kappaRange, type Label, type Pair } from "../lib/agreement.ts";
 import { db, q } from "../lib/db.ts";
 import { judge, judgeWorst, stamp, type Output } from "../lib/judge.ts";
+import { sideSpend } from "./spend.ts";
 import { heldOut } from "./split.ts";
 
 type Judged = { id: string; run: string; prompt: string; label: Label; reason: string; cost_usd: number };
@@ -18,7 +19,8 @@ const labels = JSON.parse(read("labels")) as Record<string, { label: Label; note
 const file = "evals/judged.json";
 const judged: Judged[] = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : [];
 const [{ usd }] = await q("select coalesce(sum(cost_usd), 0)::float8 as usd from steps") as [{ usd: number }];
-const spent = () => usd + judged.reduce((a, j) => a + j.cost_usd, 0);
+const reads = sideSpend("reads");
+const spent = () => usd + reads + judged.reduce((a, j) => a + j.cost_usd, 0);
 const prompt = `${model} ${stamp()}`;
 
 const rows: (Pair & { reason: string; held_out: boolean })[] = [];

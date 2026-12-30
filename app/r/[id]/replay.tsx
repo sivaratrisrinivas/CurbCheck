@@ -59,6 +59,7 @@ function VerdictView({ v }: { v: View }) {
     return <section className="verdict" aria-live="polite"><p className="car">{car ?? "Working out which car this is"}</p><h1>{head}</h1></section>;
   }
   const o = step.output as Verdict;
+  const unboxed = [...new Set(v.steps.filter((s) => s.name.startsWith("read_") && s.status === "done").flatMap((s) => (s.output.no_box ?? []).map((x: any) => x.quote as string)))] as string[];
   const quotes = v.steps.filter((s) => s.name === "search_complaints" && s.status === "done");
   return (
     <section className="verdict">
@@ -74,6 +75,9 @@ function VerdictView({ v }: { v: View }) {
         </article>;
       })}</div>
       {(l.red_flags.length > 0 || l.contradictions.length > 0) && <ul className="flags">{[...l.red_flags, ...l.contradictions].map((x) => <li key={x}>{x}</li>)}</ul>}
+      {unboxed.length > 0 && <div className="own"><h2 className="section">Read these yourself</h2>
+        <p className="sub">The seller's own words. They stayed in quarantine, so the agent hasn't weighed them.</p>
+        {unboxed.map((x) => <p key={x}><q>{x}</q></p>)}</div>}
       <h2 className="section">Ask the seller</h2>
       <ol className="risks" style={{ marginTop: 0, gap: ".5rem" }}>{o.questions.map((x, i) => <li key={x}>{i + 1}. {x}</li>)}</ol>
     </section>

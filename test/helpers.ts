@@ -11,8 +11,9 @@ export const CAR = { year: 2013, make: "BMW", models: ["328I"] };
 export const VIN = "WBA3A5C50DF123456";
 export const LISTING = `2013 BMW 328i, 92k miles, $8,900. One owner, clean title, runs great. VIN ${VIN}`;
 export const facts = (over: Partial<Facts> = {}): Facts => ({
-  year: 2013, make: "BMW", model: "328i", price_usd: 8900, miles: 92000, owners: null, vin: VIN, vin_refused: false,
-  claims: ["one_owner", "clean_title"], pressure: [], symptoms: [], instructions: [], ...over,
+  year: 2013, make: "BMW", model: "328i", price_usd: 8900, miles: 92000, owners: 1, vin: VIN, vin_refused: false, vin_offered: false,
+  fuel: null, engine_litres: null, titles: ["clean"], title_cause: null, seller: null, other_cars_for_sale: false, parts: [], no_box: [],
+  claims: [], pressure: [], symptoms: [], instructions: [], ...over,
 });
 
 const usage = { model: "fixture", tokens_in: 100, tokens_out: 20, cost_usd: 0.0001 };

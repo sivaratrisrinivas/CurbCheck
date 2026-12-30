@@ -23,7 +23,7 @@ const decide = async (l: string) => ({ usage, value: JSON.parse(l).findings.leng
   : { why: "A cold-start rattle on this engine points at the timing chain, and oil problems go with it.", actions: Object.keys(words).slice(0, 2).map((x) => ({ tool: "search_complaints" as const, query: x })) } });
 
 const good = fixtureDeps(base, { match, decide, verdict: async () => ({ usage, value: verdict }),
-  read: async (t, reply) => ({ usage, value: reply ? facts({ vin: null, year: null, make: null, model: null, price_usd: null, miles: null, claims: ["no_service_records"], owners: 3, vin_refused: true }) : facts({ vin: null, claims: ["one_owner", "clean_title", "no_known_issues"], symptoms: ["engine_noise"], pressure: ["urgency"] }) }) });
+  read: async (t, reply) => ({ usage, value: reply ? facts({ vin: null, year: null, make: null, model: null, price_usd: null, miles: null, claims: ["no_service_records"], owners: 3, vin_refused: true }) : facts({ vin: null, claims: ["no_known_issues"], symptoms: ["engine_noise"], pressure: ["urgency"] }) }) });
 const one = await createRun(text("trap-01"), null);
 await drain(good, { only: one });
 const gate = one;

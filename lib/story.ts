@@ -5,7 +5,7 @@ import { carName } from "./names.ts";
 
 export type Line = { title: string; detail?: string; tone: "plain" | "danger" | "good" | "gate" };
 const n = (x: number, one: string, many = one + "s") => `${x.toLocaleString("en-US")} ${x === 1 ? one : many}`;
-const WORDS: Record<string, string> = { airbag: "airbags", oil_use: "uses oil" };
+const WORDS: Record<string, string> = { airbag: "airbags", oil_use: "uses oil", coolant_loss: "loses coolant", not_in_sellers_name: "someone else's" };
 const plain = (x: string) => WORDS[x] ?? x.replaceAll("_", " ");
 /** What left quarantine, the way a person would list it. The car is our own name for it, never the text the listing used. */
 export function gotThrough(f: Facts, car: Parameters<typeof carName>[0] | null): string {
@@ -15,9 +15,13 @@ export function gotThrough(f: Facts, car: Parameters<typeof carName>[0] | null):
     f.price_usd ? `$${f.price_usd.toLocaleString("en-US")}` : "",
     f.vin ? "a VIN" : "",
     f.owners ? n(f.owners, "owner") : "",
-    ...f.claims.filter((c) => c !== "one_owner" || !f.owners).map(plain),
+    // Runs saved before the form grew have none of the newer boxes.
+    ...(f.titles ?? []).map((t) => `${plain(t)} title`), ...(f.parts ?? []).map((p) => `${plain(p.part)} ${plain(p.state)}`),
+    f.seller && f.seller !== "owner" ? `sold ${{ dealer: "by a dealer", consignment: "on consignment", for_someone_else: "for someone else" }[f.seller]}` : "",
+    ...f.claims.filter((c: string) => c !== "one_owner" || !f.owners).map(plain),
     ...f.symptoms.map(plain), ...f.pressure.map(plain),
-    f.vin_refused ? "dodges the VIN" : "",
+    f.vin_refused ? "dodges the VIN" : f.vin_offered ? "VIN offered" : "",
+    f.no_box?.length ? `${n(f.no_box.length, "more thing")} for you to read` : "",
   ];
   return list.filter(Boolean).join(", ") || "nothing";
 }

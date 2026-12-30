@@ -201,10 +201,11 @@ test("an answer we can't use is still counted, and so is a worker that died mid-
 
 test("every fact the reader reports reaches the planner's ledger", async () => {
   // The first real run dropped `symptoms` on the floor, so a rattling BMW got a verdict that never mentioned the rattle.
-  const id = await start(fixtureDeps({}, { read: async () => ({ usage: { model: "fixture", tokens_in: 1, tokens_out: 1, cost_usd: 0 }, value: facts({ vin: null, vin_refused: true, symptoms: ["engine_noise"], pressure: ["brushes_off_a_fault"], claims: ["title_not_in_sellers_name"], owners: 2 }) }) }));
+  const id = await start(fixtureDeps({}, { read: async () => ({ usage: { model: "fixture", tokens_in: 1, tokens_out: 1, cost_usd: 0 }, value: facts({ vin: null, vin_refused: true, symptoms: ["engine_noise"], pressure: ["brushes_off_a_fault"], titles: ["not_in_sellers_name"], owners: 2 }) }) }));
   const l = (await getRun(id))!.ledger;
   assert.deepEqual(l.symptoms, ["engine_noise"]);
-  assert.deepEqual(l.claims, ["title_not_in_sellers_name", "owners:2"]);
+  assert.deepEqual(l.claims, ["owners:2"]);
+  assert.deepEqual(l.title, ["not in sellers name"]);
   assert.deepEqual(l.red_flags, ["Brushes off a fault as normal", "Dodges the VIN question", "The title isn't in the seller's name"]);
   assert.deepEqual(l.asking, { price_usd: 8900, miles: 92000 });
 });

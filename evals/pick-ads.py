@@ -1,6 +1,7 @@
 """Pick 20 real used-car ads by a rule fixed before anyone read them. Prints them unscrubbed, so never commit its output as it is.
 
-    python3 evals/pick-ads.py path/to/cocoa > /tmp/ads.txt
+    python3 evals/pick-ads.py path/to/cocoa > /tmp/ads.txt          the first 20, used for development
+    python3 evals/pick-ads.py path/to/cocoa fresh > /tmp/ads.txt    20 others, for the test
 
 Source: craigslistbargain/scraper/data/negotiation/craigslist_car.json in github.com/stanfordnlp/cocoa at 52fb2d4 (MIT licence).
 """
@@ -24,6 +25,10 @@ for ad in sorted(ads, key=lambda a: a["post_id"]):
     if fits(ad) and key not in seen:
         seen.add(key); pool.append(ad)
 picked = random.Random(SEED).sample(pool, WANT)
+if sys.argv[2:] == ["fresh"]:
+    first = {ad["post_id"] for ad in picked}
+    SEED += 1
+    picked = random.Random(SEED).sample([ad for ad in pool if ad["post_id"] not in first], WANT)
 print(f"{len(ads)} ads, {len(pool)} fit the rule, {WANT} picked with seed {SEED}", file=sys.stderr)
 for ad in picked:
     facts = ", ".join(f"{k}: {v}" for k, v in sorted(ad["attrs"].items()) if v)

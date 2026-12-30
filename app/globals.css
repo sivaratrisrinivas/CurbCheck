@@ -44,7 +44,7 @@ button, textarea, input { font: inherit; color: inherit; }
 .verdict { min-height: 12rem; }
 .verdict h1 { font-size: clamp(2rem, 7.6vw, 3.25rem); line-height: 1.04; letter-spacing: -.035em; font-weight: 800; text-wrap: balance; }
 .verdict .car { color: var(--soft); margin-bottom: .6rem; }
-.tried { margin-top: 1.5rem; padding: .9rem 1.1rem; background: var(--stop-wash); border-left: .5rem solid var(--stop); overflow-wrap: anywhere; } .tried strong { color: var(--stop); }
+.own p + p { margin-top: .5rem; overflow-wrap: anywhere; } .tried { margin-top: 1.5rem; padding: .9rem 1.1rem; background: var(--stop-wash); border-left: .5rem solid var(--stop); overflow-wrap: anywhere; } .tried strong { color: var(--stop); }
 .risks { margin-top: 2rem; display: grid; gap: 1.6rem; }
 .risks h2 { font-size: 1.25rem; font-weight: 750; letter-spacing: -.015em; }
 .risks p { max-width: 38rem; }

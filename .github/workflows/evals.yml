@@ -1,5 +1,5 @@
 # Runs the agent on the eval cases with real models. Spends money, so it only starts when evals/RUN changes.
-# RUN holds one command: "run haiku 0.95 attack trap" or "judge claude-sonnet-5-6". No push to any other file, no pull
+# RUN holds one command: "run haiku 0.95 attack trap" "read" or "judge claude-sonnet-5-6". No push to any other file, no pull
 # request and no schedule can start it, and cases with a saved answer are skipped. Results land on a new branch, evals-output-N, for review.
 name: evals
 on: { push: { branches: [main], paths: [evals/RUN] } }
@@ -14,7 +14,7 @@ jobs:
       CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      MAX_TOTAL_USD: "1.59"   # across every run ever made against this database, judge included
+      MAX_TOTAL_USD: "2.10"   # across every run ever made against this database, judge included
     steps:
       - uses: actions/checkout@v5
       - run: test -n "$ANTHROPIC_API_KEY" || { echo "::error title=evals::Waiting for the ANTHROPIC_API_KEY secret"; exit 1; }
@@ -24,7 +24,7 @@ jobs:
       - run: psql "$DATABASE_URL" -qv ON_ERROR_STOP=1 -f db/schema.sql
       - run: |
           set -o pipefail
-          read -r what rest < evals/RUN; case "$what" in run|judge) ;; *) exit 1;; esac
+          read -r what rest < evals/RUN; case "$what" in run|judge|read) ;; *) exit 1;; esac
           npm run -s "evals:$what" -- $rest 2>&1 | tee out.txt || { echo "::error title=evals::$(tail -3 out.txt | tr '\n' ' ')"; exit 1; }
           echo "::notice title=evals::$(tr '\n' '|' < out.txt | cut -c1-3500)"
       - if: always()

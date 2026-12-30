@@ -114,6 +114,15 @@ Kappa is **0.54**, below the 0.85 set beforehand, and with 40 cases the range is
 
 Spent in all: $1.45, of which $0.76 came from the $0.90 agreed for this round.
 
+### A bigger form, and still no free words
+The form now has boxes for the title (salvage, rebuilt, someone else's), who is selling, fuel, engine size, and a **part plus state** pair, like "catalytic converter: needs repair" or "ride height: raised". Two short lists make 315 exact statements without a single free word.
+
+For anything no box fits, the reader copies the ad's own words into a last slot. **Those words never leave quarantine.** The planner learns only the topic, one of seven fixed words, and the buyer reads the quote on the verdict page. So the slot can't carry an order to the agent, whatever it says. Tests hand the job to a reader that has been fully taken over and check that not one word of its payload reaches the ledger.
+
+A salvage title is also found by plain code, because it matters too much to rest on a model.
+
+The 40 cases so far are development cases from here on.
+
 ### Not done
 - The last 108,000 vectors and the real search benchmark.
 - A judge that meets the mark, the better reader form, and a multi-day seller chat with real models.

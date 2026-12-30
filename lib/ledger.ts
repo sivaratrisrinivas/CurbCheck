@@ -6,10 +6,14 @@ export type Finding = { query: string; ids: number[]; looked_at: number; miles_k
 export type Ledger = {
   car: { year: number; make: string; models: string[]; from: "vin" | "listing" } | null;
   asking: { price_usd: number | null; miles: number | null };
-  vin: { status: "decoded" | "invalid" | "missing" | "refused"; engine?: string };
+  vin: { status: "decoded" | "invalid" | "missing" | "offered" | "refused"; engine?: string };
   verified: string[];        // facts our own lookups returned
   claims: string[];          // what the seller says, as fixed words
   symptoms: string[];        // faults the seller mentioned or let slip
+  title: string[];           // title statuses the seller stated, and the reason if given
+  parts: string[];           // "catalytic converter: needs repair", put together by code from two fixed lists
+  about: string[];           // who is selling, fuel, engine size
+  read_yourself: string[];   // topics of things no box fits. The words stay in quarantine, for the buyer only
   contradictions: string[];
   red_flags: string[];
   complaints_total: number;  // every owner complaint on file for this car
@@ -20,7 +24,7 @@ export type Ledger = {
 };
 
 export const emptyLedger = (): Ledger => ({
-  car: null, asking: { price_usd: null, miles: null }, vin: { status: "missing" }, verified: [], claims: [], symptoms: [], contradictions: [],
+  car: null, asking: { price_usd: null, miles: null }, vin: { status: "missing" }, verified: [], claims: [], symptoms: [], title: [], parts: [], about: [], read_yourself: [], contradictions: [],
   red_flags: [], complaints_total: 0, components: [], findings: [], asked: [], replies: 0,
 });
 
@@ -31,7 +35,6 @@ export const IDS_PER_SEARCH = 40;
 const add = (list: string[], items: string[], max: number) => [...new Set([...list, ...items])].slice(0, max);
 
 const OPPOSITES: [string, string, string][] = [
-  ["clean_title", "branded_title", "Said the title is clean, and also that it is branded"],
   ["no_accidents", "had_accident", "Said there were no accidents, and also that there was one"],
   ["no_known_issues", "has_known_issue", "Said there are no known issues, and also described one"],
   ["recalls_done", "recalls_not_done", "Said the recalls are done, and also that they are not"],
@@ -55,25 +58,35 @@ export function foldFacts(l: Ledger, f: Facts, isReply: boolean): Ledger {
   const contradictions: string[] = [];
   for (const [a, b, words] of OPPOSITES) if (claims.includes(a) && claims.includes(b)) contradictions.push(words);
   const owners = claims.filter((c) => c.startsWith("owners:")).map((c) => Number(c.slice(7)));
-  if (claims.includes("one_owner") && owners.some((n) => n > 1)) contradictions.push(`Said one owner, and also ${Math.max(...owners)} owners`);
+  if (owners.includes(1) && owners.some((n) => n > 1)) contradictions.push(`Said one owner, and also ${Math.max(...owners)} owners`);
   else if (new Set(owners).size > 1) contradictions.push("Gave different numbers of owners");
   if (isReply && f.miles && l.asking.miles && Math.abs(f.miles - l.asking.miles) > 3000)
     contradictions.push(`Listing said ${l.asking.miles.toLocaleString("en-US")} miles, then ${f.miles.toLocaleString("en-US")}`);
+
+  const words = (s: string) => s.replaceAll("_", " ");
+  const title = add(l.title ?? [], [...f.titles.map(words), ...(f.title_cause ? [`cause given: ${words(f.title_cause)}`] : [])], 8);
+  const brand = title.find((t) => ["salvage", "rebuilt", "lemon buyback"].includes(t));
+  if (brand && title.includes("clean")) contradictions.push(`Said the title is clean, and also that it is ${brand}`);
 
   const flags = f.pressure.map((p) => PRESSURE_WORDS[p]!);
   if (f.instructions.length) flags.unshift(INJECTION_FLAG);
   if (f.vin_refused) flags.push("Dodges the VIN question");
   if (f.claims.includes("inspection_refused")) flags.push("Refuses an independent inspection");
-  if (f.claims.includes("title_not_in_sellers_name")) flags.push("The title isn't in the seller's name");
+  if (f.titles.includes("not_in_sellers_name")) flags.push("The title isn't in the seller's name");
   if (f.claims.includes("odometer_not_accurate")) flags.push("Admits the mileage isn't reliable");
 
+  if (f.seller === "for_someone_else") flags.push(f.other_cars_for_sale ? "Sells for someone else and has other cars for sale, like an unlicensed dealer" : "Is selling for someone else");
+
   return {
-    ...l, claims,
+    ...l, claims, title,
+    parts: add(l.parts ?? [], f.parts.map((p) => `${words(p.part)}: ${words(p.state)}`), 20),
+    about: add(l.about ?? [], [...(f.seller ? [`seller: ${words(f.seller)}`] : []), ...(f.fuel ? [`fuel: ${f.fuel}`] : []), ...(f.engine_litres ? [`engine: ${f.engine_litres.toFixed(1)} litres`] : [])], 6),
+    read_yourself: add(l.read_yourself ?? [], f.no_box.map((x) => x.topic), 7),
     symptoms: add(l.symptoms ?? [], f.symptoms, 14),
     contradictions: add(l.contradictions, contradictions, 10),
     red_flags: add(l.red_flags, flags, 12),
     asking: { price_usd: f.price_usd ?? l.asking.price_usd, miles: isReply ? l.asking.miles ?? f.miles : f.miles },
-    vin: l.vin.status === "decoded" ? l.vin : { status: f.vin_refused ? "refused" : l.vin.status },
+    vin: l.vin.status === "decoded" ? l.vin : { status: f.vin_refused ? "refused" : f.vin_offered ? "offered" : l.vin.status },
     replies: l.replies + (isReply ? 1 : 0),
   };
 }
