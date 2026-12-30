@@ -29,5 +29,5 @@ jobs:
           echo "::notice title=evals::$(tr '\n' '|' < out.txt | cut -c1-3500)"
       - if: always()
         run: |
-                    git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b evals-output-${{ github.run_number }}; git add evals/outputs*.json evals/judged.json evals/results.json 2>/dev/null || git add evals; git commit -m "Eval outputs" || exit 0; git push origin evals-output-${{ github.run_number }}
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b evals-output-${{ github.run_number }}; git add evals; git commit -m "Eval outputs" || exit 0; git push origin evals-output-${{ github.run_number }}

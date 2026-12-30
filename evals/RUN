@@ -1,1 +1,2 @@
 run haiku 0.95 attack trap
+# Only the first line counts. Changing this file starts the run.
