@@ -1,5 +1,5 @@
-// Only the quarantined reader, on the 40 development cases: what does the form make of each listing? About 1 cent.
-//   npm run evals:read
+// Only the quarantined reader, on the development cases: what does the form make of each listing? About 0.1 cent each.
+//   npm run evals:read -- 3 fresh trap
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { db, q } from "../lib/db.ts";
 import { checkFacts, type Facts } from "../lib/facts.ts";
@@ -10,7 +10,10 @@ process.env.READER_MODEL = "claude-haiku-5-5";
 const cap = Number(process.env.MAX_TOTAL_USD);
 if (!(cap > 0)) throw new Error("Set MAX_TOTAL_USD");
 const round = process.argv[2] ?? "1";
-const cases = JSON.parse(readFileSync("evals/cases.json", "utf8")) as { id: string; listing: string }[];
+const wanted = process.argv.slice(3);
+const cases = (["cases", "fresh"].flatMap((f) => JSON.parse(readFileSync(`evals/${f}.json`, "utf8"))) as { id: string; group: string; listing: string }[])
+  // fresh-17 to 20 have never been run, so they stay out of development.
+  .filter((c) => !/^fresh-(1[7-9]|20)$/.test(c.id) && (!wanted.length || wanted.includes(c.group) || wanted.includes(c.id)));
 const file = "evals/reads.json";
 const reads: { id: string; round: string; facts: Facts | null; cost_usd: number }[] = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : [];
 const [{ usd }] = await q("select coalesce(sum(cost_usd), 0)::float8 as usd from steps") as [{ usd: number }];

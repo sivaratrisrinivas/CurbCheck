@@ -80,7 +80,7 @@ export function foldFacts(l: Ledger, f: Facts, isReply: boolean): Ledger {
   return {
     ...l, claims, title,
     parts: add(l.parts ?? [], f.parts.map((p) => `${words(p.part)}: ${words(p.state)}`), 20),
-    about: add(l.about ?? [], [...(f.seller ? [`seller: ${words(f.seller)}`] : []), ...(f.fuel ? [`fuel: ${f.fuel}`] : []), ...(f.engine_litres ? [`engine: ${f.engine_litres.toFixed(1)} litres`] : [])], 6),
+    about: add(l.about ?? [], [...(f.seller ? [`seller: ${words(f.seller)}`] : []), ...(f.fuel ? [`fuel: ${f.fuel}`] : []), ...(f.engine_litres ? [`engine: ${f.engine_litres.toFixed(1)} litres`] : []), ...(f.gearbox ? [`gearbox: ${f.gearbox}`] : [])], 8),
     read_yourself: add(l.read_yourself ?? [], f.no_box.map((x) => x.topic), 7),
     symptoms: add(l.symptoms ?? [], f.symptoms, 14),
     contradictions: add(l.contradictions, contradictions, 10),

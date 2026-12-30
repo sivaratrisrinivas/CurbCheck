@@ -14,7 +14,7 @@ jobs:
       CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      MAX_TOTAL_USD: "2.10"   # across every run ever made against this database, judge included
+      MAX_TOTAL_USD: "2.6762"   # across every run ever made against this database, judge included
     steps:
       - uses: actions/checkout@v5
       - run: test -n "$ANTHROPIC_API_KEY" || { echo "::error title=evals::Waiting for the ANTHROPIC_API_KEY secret"; exit 1; }
