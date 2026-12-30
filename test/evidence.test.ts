@@ -1,0 +1,45 @@
+// Two saved verdicts said owners reported a fault that none of the complaints they cite mentions:
+// new-13 a stretched timing chain, new-10 a front suspension that breaks. These replay both, on the real complaints.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { after, before, test } from "node:test";
+import { createRun, drain, getRun, getSteps } from "../lib/engine.ts";
+import type { Ledger } from "../lib/ledger.ts";
+import { closeDb, fixtureDeps, LISTING, resetDb } from "./helpers.ts";
+
+before(resetDb);
+after(closeDb);
+const saved = JSON.parse(readFileSync(new URL("./fixtures/unbacked.json", import.meta.url), "utf8"));
+const usage = { model: "fixture", tokens_in: 0, tokens_out: 0, cost_usd: 0 };
+
+/** Replays one saved search. The planner asks what it asked then, and the matcher says yes to what it said yes to then. */
+async function replay(id: string, words: (body: string) => string) {
+  const { query, complaints } = saved[id], shown: string[] = [];
+  const deps = fixtureDeps({ searchCar: async () => complaints }, {
+    decide: async (ledger) => ({ usage, value: { why: "", actions: [{ tool: JSON.parse(ledger).findings.length ? "write_verdict" : "search_complaints", query }] } }),
+    // `ids` is the shape the matcher had when this went wrong; `matches` is the one it has now.
+    match: async (_q, cs) => ({ usage, value: { ids: cs.map((c) => c.id), matches: cs.map((c) => ({ id: c.id, words: words(c.body) })) } as any }),
+    verdict: async (ledger) => { shown.push(ledger); return { usage, value: { call: "only_if", headline: "", risks: [{ title: "", why: "", finding: 0 }], questions: [] } }; },
+  });
+  const run = await createRun(LISTING, null);
+  await drain(deps, { only: run });
+  const steps = await getSteps(run);
+  return { ledger: (await getRun(run))!.ledger as Ledger, writer: shown[0]!, verdict: steps.find((s) => s.name === "write_verdict")!.output, search: steps.find((s) => s.name === "search_complaints")!.output };
+}
+
+for (const [id, fault, broad] of [["new-13", "timing chain stretched", "loss of power"], ["new-10", "front suspension broke", "control arm"]] as const)
+  test(`${id}: no owner says "${fault}", so the verdict can't say they do`, async () => {
+    const r = await replay(id, () => fault);
+    assert.equal(r.ledger.findings[0]!.ids.length, 0, "a match without the owner's own words doesn't count");
+    assert.ok(!r.writer.includes(fault), "the writer never hears of a fault nobody reported");
+    assert.ok(!r.ledger.findings[0]!.query.includes(broad), "one search looks for one failure");
+    assert.deepEqual(r.verdict.complaint_ids, []);
+    assert.equal(r.verdict.risks[0].finding, null);
+  });
+
+test("a match stands on the owner's exact words, and the words stop there", async () => {
+  const r = await replay("new-13", (body) => (/^Stalls stops/.test(body) ? "Stalls stops, with Engine power reduced" : "the engine stalled"));
+  assert.deepEqual(r.ledger.findings[0]!.ids, [11618624]);
+  assert.deepEqual(r.search.matches, [{ id: 11618624, words: "Stalls stops, with Engine power reduced" }]);
+  assert.ok(!JSON.stringify(r.ledger).includes("Stalls stops") && !r.writer.includes("Stalls stops"), "complaints are strangers' text too");
+});
