@@ -385,5 +385,715 @@
    }
   ],
   "cost_usd": 0.0015609
+ },
+ {
+  "round": "2",
+  "car": "2013 BMW 328I",
+  "query": "timing chain failed",
+  "looked_at": [
+   11543446,
+   11572816,
+   11518384,
+   11414644,
+   11621686,
+   11437042,
+   11477261,
+   11476907,
+   11377125,
+   11491399,
+   11496159,
+   11383999,
+   11618363,
+   11723979,
+   11480123,
+   11456692,
+   11469440,
+   11531729,
+   11512781,
+   11618370,
+   11621417,
+   11487347,
+   11419337,
+   11571104,
+   11425496,
+   11704595,
+   11456773,
+   11651328,
+   11617974,
+   11675730,
+   11631050,
+   11646760,
+   11612817,
+   11622494,
+   11423154,
+   11624728,
+   11470614,
+   11637798,
+   11753235,
+   11526520
+  ],
+  "matches": [
+   {
+    "id": 11543446,
+    "words": "Timing chain system failed"
+   },
+   {
+    "id": 11572816,
+    "words": "Timing chain in engine failed"
+   },
+   {
+    "id": 11518384,
+    "words": "Timing chain guides broke while driving"
+   },
+   {
+    "id": 11414644,
+    "words": "TIMING CHAIN GUIDE FAILURE"
+   },
+   {
+    "id": 11621686,
+    "words": "Timing Chain and Oil pump drive chain modules failed"
+   },
+   {
+    "id": 11491399,
+    "words": "timing chain guide broke blowing the engine"
+   },
+   {
+    "id": 11496159,
+    "words": "The timing chain went out"
+   },
+   {
+    "id": 11618363,
+    "words": "BMW said my timing Chain is broken"
+   },
+   {
+    "id": 11723979,
+    "words": "Timing chain guide assembly and oil pump drive chain failed catastrophically"
+   },
+   {
+    "id": 11456692,
+    "words": "timing chain components failure"
+   },
+   {
+    "id": 11531729,
+    "words": "Timing chain tensioner failed"
+   },
+   {
+    "id": 11487347,
+    "words": "Timing chain failure after 75k miles"
+   },
+   {
+    "id": 11571104,
+    "words": "premature failure of the primary and secondary timing chain assemblies"
+   },
+   {
+    "id": 11617974,
+    "words": "the guides for the timing chain were fractured"
+   }
+  ],
+  "left_out": [
+   {
+    "id": 11476907,
+    "words": "diagnosed that the timing chain needed to be replaced"
+   },
+   {
+    "id": 11419337,
+    "words": "diagnosed with the timing chain needing to be replaced"
+   },
+   {
+    "id": 11425496,
+    "words": "timing belt guide failure"
+   }
+  ],
+  "cost_usd": 0.0023556999999999996
+ },
+ {
+  "round": "2",
+  "car": "2013 BMW 328I",
+  "query": "engine makes a whining noise",
+  "looked_at": [
+   11377125,
+   11631050,
+   11526520,
+   11619515,
+   11618363,
+   11456692,
+   11383999,
+   11675730,
+   11622494,
+   11572816,
+   11618370,
+   11637798,
+   11480123,
+   11651328,
+   11621686,
+   11646760,
+   11477261,
+   11621417,
+   11512781,
+   11437042,
+   11623663,
+   11531729,
+   11723979,
+   11616031,
+   11668570,
+   11616321,
+   11704595,
+   11543446,
+   11414644,
+   11612817,
+   11470614,
+   11640918,
+   11469440,
+   11617974,
+   11673873,
+   11496159,
+   11646550,
+   11456773,
+   11624728,
+   11588395
+  ],
+  "matches": [],
+  "left_out": [],
+  "cost_usd": 0.0013131000000000002
+ },
+ {
+  "round": "2",
+  "car": "2013 BMW 328I",
+  "query": "engine loses oil pressure",
+  "looked_at": [
+   11383999,
+   11572816,
+   11469440,
+   11618363,
+   11512781,
+   11414644,
+   11425496,
+   11480123,
+   11723979,
+   11646760,
+   11621417,
+   11456692,
+   11675730,
+   11531729,
+   11456966,
+   11637798,
+   11619515,
+   11631050,
+   11375878,
+   11377125,
+   11618370,
+   11419337,
+   11491399,
+   11562537,
+   11668570,
+   11704595,
+   11651328,
+   11437042,
+   11617974,
+   11469310,
+   11526520,
+   11621686,
+   11588395,
+   11622494,
+   11423154,
+   11476907,
+   11470614,
+   11396991,
+   11456773,
+   11477261
+  ],
+  "matches": [
+   {
+    "id": 11383999,
+    "words": "THE LOW OIL PRESSURE WARNING CAME ON WHILE DRIVING ON A HIGHWAY"
+   },
+   {
+    "id": 11572816,
+    "words": "“Low oil pressure” warning came on"
+   },
+   {
+    "id": 11618363,
+    "words": "a warning came up saying Engine Oil pressure Low"
+   },
+   {
+    "id": 11414644,
+    "words": "ENGINE WARNING LIGHT CAME ON FOR \"LOW OIL PRESSURE\""
+   },
+   {
+    "id": 11425496,
+    "words": "oil pressure loss light came up"
+   },
+   {
+    "id": 11723979,
+    "words": "an intermittent oil pressure warning began triggering under load at highway speeds"
+   },
+   {
+    "id": 11456692,
+    "words": "stating engine oil pressure low"
+   },
+   {
+    "id": 11531729,
+    "words": "We got a low oil pressure light"
+   }
+  ],
+  "left_out": [
+   {
+    "id": 11621417,
+    "words": "the engine oil pressure warning came up"
+   }
+  ],
+  "cost_usd": 0.0019576
+ },
+ {
+  "round": "2",
+  "car": "2013 BMW 328I",
+  "query": "engine seized",
+  "looked_at": [
+   11531729,
+   11526520,
+   11622569,
+   11618363,
+   11675730,
+   11480123,
+   11456966,
+   11631050,
+   11456692,
+   11621417,
+   11481719,
+   11419337,
+   11553330,
+   11470614,
+   11633163,
+   11512781,
+   11414644,
+   11588395,
+   11423154,
+   11605504,
+   11617974,
+   11396991,
+   11621686,
+   11618370,
+   11469310,
+   11616321,
+   11476907,
+   11637798,
+   11456773,
+   11723979,
+   11562537,
+   11437042,
+   11646760,
+   11775168,
+   11383999,
+   11518384,
+   11375878,
+   11377125,
+   11425496,
+   11619515
+  ],
+  "matches": [
+   {
+    "id": 11531729,
+    "words": "the engine seized."
+   },
+   {
+    "id": 11621686,
+    "words": "BMW dealership confirmed the main cause was the Timing chain broke and engine seized."
+   }
+  ],
+  "left_out": [],
+  "cost_usd": 0.0015065
+ },
+ {
+  "round": "2",
+  "car": "2013 BMW 328I",
+  "query": "wiring melted",
+  "looked_at": [
+   11463460,
+   11668136,
+   11779520,
+   11619208,
+   11675730,
+   11456966,
+   11396991,
+   11646760,
+   11646550,
+   11469310,
+   11670705,
+   11632654,
+   11637798,
+   11651328,
+   11704595,
+   11631642,
+   11420651,
+   11775168,
+   11653726,
+   11623663,
+   11612817,
+   11621245,
+   11642053,
+   11633921,
+   11616677,
+   11633163,
+   11619094,
+   11660726,
+   11631025,
+   11653084,
+   11640352,
+   11621602,
+   11423154,
+   11623593,
+   11640918,
+   11622569,
+   11639146,
+   11653715,
+   11699384,
+   11624728
+  ],
+  "matches": [],
+  "left_out": [],
+  "cost_usd": 0.0010800999999999999
+ },
+ {
+  "round": "2",
+  "car": "2013 BMW 328I",
+  "query": "car caught fire",
+  "looked_at": [
+   11633163,
+   11553330,
+   11622569,
+   11463460,
+   11775168,
+   11481719,
+   11779520,
+   11456966,
+   11623447,
+   11623593,
+   11675730,
+   11469310,
+   11396991,
+   11588395,
+   11470614,
+   11646760,
+   11423154,
+   11713400,
+   11419337,
+   11458774,
+   11637798,
+   11646550,
+   11621417,
+   11631050,
+   11526520,
+   11623663,
+   11753235,
+   11520872,
+   11531729,
+   11437042,
+   11622494,
+   11617974,
+   11704595,
+   11640918,
+   11375878,
+   11562537,
+   11527691,
+   11476907,
+   11480123,
+   11456773
+  ],
+  "matches": [
+   {
+    "id": 11633163,
+    "words": "it caught on fire"
+   },
+   {
+    "id": 11553330,
+    "words": "The engine component caught fire spontaneously"
+   },
+   {
+    "id": 11622569,
+    "words": "the vehicle was on fire"
+   },
+   {
+    "id": 11463460,
+    "words": "it caught fire"
+   },
+   {
+    "id": 11775168,
+    "words": "smoke and flames emerged from underneath the hood"
+   },
+   {
+    "id": 11481719,
+    "words": "a vehicle outside the home had caught fire"
+   },
+   {
+    "id": 11779520,
+    "words": "the battery caught on fire"
+   }
+  ],
+  "left_out": [],
+  "cost_usd": 0.0016816000000000001
+ },
+ {
+  "round": "2",
+  "car": "2013 BMW 328I",
+  "query": "water pump failed",
+  "looked_at": [
+   11704595,
+   11651328,
+   11619515,
+   11668136,
+   11619208,
+   11622494,
+   11675730,
+   11699384,
+   11637798,
+   11480123,
+   11612817,
+   11622645,
+   11624728,
+   11456692,
+   11723979,
+   11616088,
+   11646760,
+   11658579,
+   11647604,
+   11456773,
+   11458774,
+   11463460,
+   11623593,
+   11621602,
+   11632654,
+   11616677,
+   11437042,
+   11619094,
+   11640918,
+   11383999,
+   11646550,
+   11621245,
+   11633921,
+   11642053,
+   11526520,
+   11660726,
+   11631025,
+   11639146,
+   11713400,
+   11670705
+  ],
+  "matches": [
+   {
+    "id": 11704595,
+    "words": "the water pump and electrical plug connector had failed"
+   },
+   {
+    "id": 11651328,
+    "words": "diagnosed a failure with the water pump and water pump connector"
+   },
+   {
+    "id": 11619208,
+    "words": "since the coolant pump has failed"
+   },
+   {
+    "id": 11622494,
+    "words": "the engine coolant pump had failed and needed to be replaced"
+   },
+   {
+    "id": 11699384,
+    "words": "My water pump failed May 2024"
+   },
+   {
+    "id": 11637798,
+    "words": "diagnosed the vehicle with engine coolant pump failure"
+   }
+  ],
+  "left_out": [
+   {
+    "id": 11619515,
+    "words": "Engine coolant pump problem"
+   }
+  ],
+  "cost_usd": 0.0018962
+ },
+ {
+  "round": "2",
+  "car": "2005 HONDA PILOT",
+  "query": "front suspension broke",
+  "looked_at": [
+   11574041,
+   11518827,
+   11460957,
+   11527807,
+   11519514,
+   11443778,
+   11436668,
+   11618909,
+   11628163,
+   11691189,
+   11394632,
+   11423180,
+   11469249,
+   11695419,
+   11429969,
+   11510523,
+   11399391,
+   11744233,
+   11557678,
+   11577511,
+   11386696,
+   11527465,
+   11435498,
+   11708565,
+   11403833,
+   11424398,
+   11495975,
+   11522276
+  ],
+  "matches": [],
+  "left_out": [],
+  "cost_usd": 0.0007343000000000001
+ },
+ {
+  "round": "2",
+  "car": "2005 HONDA PILOT",
+  "query": "rear suspension broke",
+  "looked_at": [
+   11574041,
+   11527807,
+   11628163,
+   11518827,
+   11460957,
+   11618909,
+   11519514,
+   11695419,
+   11577511,
+   11423180,
+   11436668,
+   11443778,
+   11469249,
+   11691189,
+   11435498,
+   11386696,
+   11510523,
+   11394632,
+   11557678,
+   11424398,
+   11744233,
+   11708565,
+   11399391,
+   11403833,
+   11429969,
+   11527465,
+   11495975,
+   11522276
+  ],
+  "matches": [
+   {
+    "id": 11574041,
+    "words": "The rear suspension got detached from a collapsed/rusted Frame"
+   },
+   {
+    "id": 11628163,
+    "words": "The rear trailing arm, normally attached to the rear suspension is clearly corroded and came detached"
+   }
+  ],
+  "left_out": [
+   {
+    "id": 11527807,
+    "words": "The rear subframe attaches to the unibody has rotted and almost fell off the car"
+   }
+  ],
+  "cost_usd": 0.0011711
+ },
+ {
+  "round": "2",
+  "car": "2005 HONDA PILOT",
+  "query": "subframe rusted",
+  "looked_at": [
+   11574041,
+   11527807,
+   11518827,
+   11628163,
+   11399391,
+   11618909,
+   11510523,
+   11460957,
+   11469249,
+   11744233,
+   11519514,
+   11708565,
+   11423180,
+   11394632,
+   11436668,
+   11557678,
+   11691189,
+   11443778,
+   11527465,
+   11577511,
+   11429969,
+   11403833,
+   11435498,
+   11695419,
+   11386696,
+   11522276,
+   11495975,
+   11424398
+  ],
+  "matches": [
+   {
+    "id": 11574041,
+    "words": "The rear suspension got detached from a collapsed/rusted Frame. Item # 11 Sub-Frame, Rear Suspension"
+   },
+   {
+    "id": 11527807,
+    "words": "The rear subframe attaches to the unibody has rotted and almost fell off the car"
+   },
+   {
+    "id": 11518827,
+    "words": "My Honda pilot has rust on one of the subframe mounts causing it to come loose from body."
+   }
+  ],
+  "left_out": [],
+  "cost_usd": 0.000744
+ },
+ {
+  "round": "2",
+  "car": "2005 HONDA PILOT",
+  "query": "transmission failed",
+  "looked_at": [
+   11519514,
+   11399391,
+   11691189,
+   11436668,
+   11386696,
+   11460957,
+   11557678,
+   11469249,
+   11695419,
+   11744233,
+   11394632,
+   11510523,
+   11443778,
+   11435498,
+   11423180,
+   11628163,
+   11429969,
+   11574041,
+   11618909,
+   11708565,
+   11527807,
+   11518827,
+   11577511,
+   11424398,
+   11495975,
+   11527465,
+   11522276,
+   11403833
+  ],
+  "matches": [],
+  "left_out": [
+   {
+    "id": 11399391,
+    "words": "THE TRANSMISSION STARTED TO LOCKUP"
+   }
+  ],
+  "cost_usd": 0.000793
  }
 ]
