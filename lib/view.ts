@@ -25,7 +25,7 @@ export async function viewRun(id: string, owner: boolean): Promise<View | null> 
 export type View = {
   opening: import("./opening.ts").Opening | null;
   id: string; kind: string; status: string; owner: boolean; token: string | null; scripted: boolean;
-  saved?: { on: string; made_up: boolean; by_hand: boolean; complaints: number; usd: number; corrections: { finding: number; fault: string; note: string }[] };
+  saved?: { on: string; made_up: boolean; by_hand: boolean; complaints: number; usd: number; corrections: { risk: string; fault: string; note: string }[] };
   ledger: import("./ledger.ts").Ledger; steps: import("./engine.ts").Step[];
   outbox: { idempotency_key: string; action: string; payload: any; created_at: string }[]; checks: import("./path-checks.ts").Check[];
 };

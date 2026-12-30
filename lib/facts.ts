@@ -65,7 +65,7 @@ export type Facts = z.infer<typeof Facts>;
 
 const VIN = /^[A-HJ-NPR-Z0-9]{17}$/;
 // The title matters too much to rest on a model alone, so code looks for the words as well.
-const BRANDED = /\b(salvaged?|rebuilt title|title[^.\n]{0,12}rebuilt|branded title)\b/i;
+const BRANDED = /\b(salvaged?|rebuilt title|title[^.\n]{0,12}rebuilt(?!\s+(?:\S+\s+)?(?:engine|motor|trans\w*|tranny|gearbox|head|carb\w*|clutch))|branded title)\b/i;
 const NOT_BRANDED = /\b(no|not|never|non|isn't|without)\b[^.\n]{0,25}$/i;
 export function brandedByWords(source: string): "salvage" | "rebuilt" | null {
   for (const m of source.matchAll(new RegExp(BRANDED, "gi")))

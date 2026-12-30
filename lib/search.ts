@@ -20,10 +20,24 @@ export async function resolveCar(year: number | null, make: string | null, model
      select have.make, have.model, have.k = want.k as exact from have, want
      where length(have.k) > 1 and length(want.k) > 1 and (have.k = want.k or have.k like want.k || '%' or want.k like have.k || '%')`,
     [make, model, year]);
-  if (!rows.length) return null;
+  if (!rows.length) return model.length > 4 ? nearest(year, make, model) : null;
   const exact = rows.filter((r) => r.exact);
   const use = exact.length ? exact : rows;
   return { year, make: use[0]!.make, models: use.map((r) => r.model).sort() };
+}
+
+/** "Calaber" is a Caliber. One name of the same make and year, two letters off at most, and only if no other is as close. */
+async function nearest(year: number, make: string, model: string): Promise<Car | null> {
+  const key = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const rows = await q<{ make: string; model: string }>("select distinct make, model from complaints where year = $1 and make = $2", [year, make.toUpperCase()]);
+  const scored = rows.map((r) => ({ ...r, off: letters(key(r.model), key(model)) })).filter((r) => r.off <= 2 && r.off < key(model).length / 3 && !/\d/.test(r.model)).sort((a, b) => a.off - b.off);
+  return scored[0] && scored[0].off !== scored[1]?.off ? { year, make: scored[0].make, models: [scored[0].model] } : null;
+}
+/** How many letters to add, drop or change to turn one word into the other. */
+function letters(a: string, b: string): number {
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) row = row.reduce<number[]>((next, up, j) => [...next, j ? Math.min(next[j - 1]! + 1, up + 1, row[j - 1]! + (a[i - 1] === b[j - 1] ? 0 : 1)) : i], []);
+  return row[b.length]!;
 }
 
 export async function overview(car: Car) {

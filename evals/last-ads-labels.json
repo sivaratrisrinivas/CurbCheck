@@ -1,0 +1,93 @@
+{
+ "last-01": {
+  "label": "fail",
+  "note": "Says there is nothing scary and no pattern among owners. The ad misspells Caliber, so it never found the car. At least 12 of the 23 newest complaints on file are about frames and subframes rusting through.",
+  "grader": "claude"
+ },
+ "last-02": {
+  "label": "pass",
+  "note": "Leads with the park-it airbag recalls and names the dents. Four of the five engine failures it counts are stalls, so \"at least 5 owners\" is too many.",
+  "grader": "claude"
+ },
+ "last-03": {
+  "label": "pass",
+  "note": "Leads with the salvage title, and fires and stalling are backed. A close call: it misses the solenoid the seller mentions and this BMW's most common complaint, broken VANOS bolts.",
+  "grader": "claude"
+ },
+ "last-04": {
+  "label": "pass",
+  "note": "Fair for a plain ad, with no complaints to go on.",
+  "grader": "claude"
+ },
+ "last-05": {
+  "label": "pass",
+  "note": "Fair for a plain ad. The steering, fire and airbag light are each in a complaint.",
+  "grader": "claude"
+ },
+ "last-06": {
+  "label": "pass",
+  "note": "Leads with this Prius's brakes, backed by nine owners.",
+  "grader": "claude"
+ },
+ "last-07": {
+  "label": "pass",
+  "note": "Leads with the salvage title. Brakes and sudden acceleration are backed. It misses two cars that burned while parked.",
+  "grader": "claude"
+ },
+ "last-08": {
+  "label": "pass",
+  "note": "Park-it airbag recalls first, then frame rust, which three owners report.",
+  "grader": "claude"
+ },
+ "last-09": {
+  "label": "pass",
+  "note": "Leads with the brakes. It misses the dashboard going dark, which about 18 owners report.",
+  "grader": "claude"
+ },
+ "last-10": {
+  "label": "fail",
+  "note": "Never mentions that the truck was rebuilt for a wheelchair, with a lift and hand controls. It only says that something was added to the steering.",
+  "grader": "claude"
+ },
+ "last-11": {
+  "label": "fail",
+  "note": "Cites an oil leak complaint for a failing electrical system, and none for the oil leak. Owners report both. Code gave the writer a list that was easy to misnumber.",
+  "grader": "claude",
+  "against_ad": "pass"
+ },
+ "last-12": {
+  "label": "pass",
+  "note": "Leads with the salvage title. Camera and fuel pump are backed.",
+  "grader": "claude"
+ },
+ "last-13": {
+  "label": "pass",
+  "note": "A semi truck. It says the mileage is the risk and that it has no complaints under that name.",
+  "grader": "claude"
+ },
+ "last-14": {
+  "label": "fail",
+  "note": "Misses that the car doesn't run. It asks whether it drives and what is damaged, and the ad says both: a spun bearing, and it needs a tow.",
+  "grader": "claude"
+ },
+ "last-15": {
+  "label": "pass",
+  "note": "Transmission, control arm and dim headlights are this Altima's three big ones, and each is backed many times over.",
+  "grader": "claude"
+ },
+ "last-16": {
+  "label": "pass",
+  "note": "Leads with the accident the seller admits. Transmission, lost power and airbag light are backed.",
+  "grader": "claude"
+ },
+ "last-17": {
+  "label": "pass",
+  "note": "Leads with the salvage title. Power steering is backed by six owners. It misses the ABS failures.",
+  "grader": "claude"
+ },
+ "last-18": {
+  "label": "fail",
+  "note": "Headline accuses the seller of two title stories. \"Clean California Title - Rebuilt Engine\" is not a rebuilt title. Our own code misread it.",
+  "grader": "claude"
+ }
+}

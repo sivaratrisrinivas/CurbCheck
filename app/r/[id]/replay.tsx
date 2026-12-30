@@ -91,9 +91,9 @@ function VerdictView({ v }: { v: View }) {
       <div className="risks">{o.risks.map((r, i) => {
         const f = r.finding === null ? null : l.findings[r.finding];
         const q = r.finding === null ? [] : (quotes[r.finding]?.output.quotes ?? []);
-        const wrong = r.finding === null ? [] : (v.saved?.corrections ?? []).filter((c) => c.finding === r.finding);
+        const wrong = (v.saved?.corrections ?? []).filter((c) => c.risk === r.title);
         return <article key={i}><h2>{r.title}</h2><p>{r.why}</p>
-          {wrong.length > 0 && <p className="fix"><strong>Correction: no owner cited here reports {list(wrong.map((c) => c.fault))}.</strong> {[...new Set(wrong.map((c) => c.note))].join(" ")}</p>}
+          {wrong.length > 0 && <p className="fix"><strong>Correction: no complaint cited here reports {list(wrong.map((c) => c.fault))}.</strong> {[...new Set(wrong.map((c) => c.note))].join(" ")}</p>}
           {f && <p className="count">At least {num(f.ids.length)} {f.ids.length === 1 ? "owner" : "owners"} of this exact model and year {q[0]?.words ? `reported “${f.query}”` : "matched this search"}{f.miles_mid ? `, half of them by ${num(f.miles_mid)} miles (${num(f.miles_known)} gave a mileage)` : ""}.</p>}
           {q.slice(0, 1).map((x: any) => <blockquote key={x.id}>{x.words ? `“${x.words}”` : x.text.length > 240 ? x.text.slice(0, 240).replace(/\s\S*$/, "") + "…" : x.text}<br /><cite>NHTSA complaint {x.id}{x.miles ? `, at ${num(x.miles)} miles` : ""}</cite></blockquote>)}
         </article>;

@@ -43,3 +43,18 @@ test("a match stands on the owner's exact words, and the words stop there", asyn
   assert.deepEqual(r.search.matches, [{ id: 11618624, words: "Stalls stops, with Engine power reduced" }]);
   assert.ok(!JSON.stringify(r.ledger).includes("Stalls stops") && !r.writer.includes("Stalls stops"), "complaints are strangers' text too");
 });
+
+test("a risk points at the finding the writer meant, even after a search that found nobody", async () => {
+  const { complaints } = saved["new-13"];
+  let asked = 0;
+  const deps = fixtureDeps({ searchCar: async () => complaints }, {
+    decide: async () => ({ usage, value: { why: "", actions: [...(asked++ ? [] : ["timing chain stretched", "engine stalls", "power steering quits"].map((query) => ({ tool: "search_complaints" as const, query }))), { tool: "write_verdict", query: null }] } }),
+    match: async (query, cs) => ({ usage, value: { matches: cs.map((c) => ({ id: c.id, words: query === "engine stalls" ? "Stalls stops, with Engine power reduced" : query === "power steering quits" ? "I lose power steering" : "chain stretched" })) } }),
+    verdict: async (ledger) => ({ usage, value: { call: "only_if", headline: "", questions: [], risks: JSON.parse(ledger).findings.map((f: any, i: number) => (assert.equal(f.index, i), { title: f.failure, why: "", finding: i })) } }),
+  });
+  const run = await createRun(LISTING, null);
+  await drain(deps, { only: run });
+  const findings = (await getRun(run))!.ledger.findings, risks = (await getSteps(run)).find((s) => s.name === "write_verdict")!.output.risks;
+  assert.deepEqual(risks.map((r: any) => findings[r.finding]!.query), ["engine stalls", "power steering quits"]);
+  assert.deepEqual(risks.map((r: any) => findings[r.finding]!.ids), [[11618624], [11420066]]);
+});

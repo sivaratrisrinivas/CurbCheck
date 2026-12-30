@@ -52,6 +52,8 @@ test("code finds a salvage title even when the reader misses it", () => {
   assert.equal(brandedByWords("Rebuilt title from minor hail, clean carfax!!"), "rebuilt");
   assert.equal(brandedByWords("Clean title, never salvaged. No salvage or accidents"), null);
   assert.equal(brandedByWords("Transmission rebuilt. Clean title in hand"), null);
+  assert.equal(brandedByWords("Clean California Title - Rebuilt Engine with Receipt - Rebuilt Tranny"), null);
+  assert.equal(brandedByWords("title status - rebuilt, runs great"), "rebuilt");
   const l = ledger({ titles: ["clean"] }, "title status: salvage");
   assert.deepEqual(l.title, ["clean", "salvage"]);
   assert.ok(l.contradictions.includes("Said the title is clean, and also that it is salvage"));

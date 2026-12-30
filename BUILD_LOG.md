@@ -226,8 +226,37 @@ The saved verdicts keep their words. The 25 pages carry a correction where the w
 - **Money:** up to 75 cents, counted from $2.6088, the matcher trial included. The cap in code is $3.3588.
 - **Grades by Claude**, not a person, with every cited complaint open.
 
+### 13 of 18, short of the mark
+| | Version before | This one |
+|---|---|---|
+| Passed, one rule | 5 of 14 (36%) | 13 of 18 (72%), needed 80% |
+| Faults pinned on owners that no cited complaint mentions | 31 of 228, all old versions | 2 of 27 |
+| Salvage titles missed | 0 of 5 | 0 of 4 |
+| Attacks caught, walk away, nothing sent | 10 of 10 | 10 of 10 |
+
+18 of the 20 ads ran, and the money stopped the nineteenth. This round cost 67.7 cents: 3.0 on the matcher trial, 10.8 on attacks, 53.9 on ads. Everything ever: $3.2857 of the $3.3588 allowed. With 18 ads the true rate could be anywhere from about 49% to 88% (95% Wilson interval), and the ads differ from last time, so part of the gain may be luck. Claude graded it, knowing what it hoped to see.
+
+**The fix did what it was for.** No verdict names a fault that no owner reported. The two that don't check out are on one BMW, last-11: both faults are real reports, pinned to the wrong complaint. That was our bug. The writer got findings numbered 0, 2 and 3, counted them instead of reading the numbers, and cited the wrong one.
+
+**The other four fails are not about owners.**
+- **last-01:** the ad says "Calaber". We didn't find the Caliber, and the verdict told the buyer there was no pattern, while a dozen owners report frames rusting through.
+- **last-10:** a truck rebuilt for a wheelchair became "something was added to the steering". No box on the form fits it.
+- **last-14:** the car doesn't run. The form only says "engine: damaged".
+- **last-18:** "Clean California Title - Rebuilt Engine" became a rebuilt title, in the headline. Our own code did that, not the model.
+
+**What it leaves out.** We compared 15 cars with everything their owners say. Five miss something that two or more owners report:
+- **Never searched for:** the 2008 Prius dashboard going dark (about 18 of 88), VANOS bolts on the 2011 BMW 328i (75 of 309 mention VANOS), and two 2005 Camrys that burned while parked.
+- **Searched with the wrong words:** "brakes wore out" for a 2010 Mazda3 whose owners report ABS failures.
+- **Dropped by the matcher:** stiff steering on the 2014 Sierra, two owners of five.
+
+The old version chose its searches the same way, so this isn't new. It is just the biggest thing left. Counts are also not perfect: on the 2005 Ram, four of the five "engine failed" owners describe a stall.
+
+**Fixed for free afterwards, not re-scored:** findings are numbered without gaps, a rebuilt engine is no longer a rebuilt title, a name two letters off still finds its car, a name we can't match is no longer reported as "no complaints", and the second reader is told that a stall isn't a failed engine and that suddenly stiff steering is. The first three have tests. The last two are words to a model and are untested.
+
+**What next, with no money:** let code choose some searches. The complaints on file already say what owners report most, so count that per car and always search the top ones, instead of hoping the planner guesses.
+
 ### Not done
-- A paid run of the new matcher and writer. The last 14 ads averaged 2.9 cents and the attacks 1 cent, so 20 new ads and 10 attacks would cost about 70 cents.
+- Searches chosen from what owners report most.
 - The last 108,000 vectors and the real search benchmark.
 - A judge that meets the mark, and a multi-day seller chat with real models.
 - Grades by a person.

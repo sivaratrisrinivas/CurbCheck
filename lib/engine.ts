@@ -59,7 +59,7 @@ export const getSteps = (id: string) => q<Step>("select * from steps where run_i
 
 /** The whole state machine: given what has happened, what happens next? Pure, so it can be tested on its own. */
 /** The ad names a car we have no complaints for. Its name is still the ad's words, so the planner gets our sentence instead. */
-const unfiled = (l: Ledger, named: unknown) => (named ? foldVerified(l, ["The ad gives the car's make and model, but no owner complaint is on file under that name for that year. Don't ask which car it is"]) : l);
+const unfiled = (l: Ledger, named: unknown) => (named ? foldVerified(l, ["The ad gives the car's make and model, but no owner complaint is on file under that name for that year. That may only be a spelling we don't know, so it says nothing about the car. Don't ask which car it is, and don't tell the buyer that owners have no complaints"]) : l);
 
 export function nextStep(steps: Pick<Step, "name" | "status" | "output" | "input">[], ledger: Ledger): Next | "waiting_human" | "waiting_seller" {
   const last = steps.at(-1)!;
@@ -99,7 +99,9 @@ export function nextStep(steps: Pick<Step, "name" | "status" | "output" | "input
 const messageFrom = (v: Verdict) => `Hi, I'm interested in the car. Before I come and see it:\n${v.questions.map((x, i) => `${i + 1}. ${x}`).join("\n")}`;
 const forPlanner = (l: Ledger) => JSON.stringify(typed(l));
 /** The writer never hears of a search that found nobody, so it can't pin that fault on owners. */
-const forWriter = (l: Ledger) => { const t = typed(l); return JSON.stringify({ ...t, findings: t.findings.filter((f) => f.owners_reporting) }); };
+const forWriter = (l: Ledger) => JSON.stringify(typed({ ...l, findings: heard(l) }));
+/** What the writer sees, numbered from 0 with no gaps. It once counted down the list instead of reading the numbers, and cited the wrong complaint. */
+const heard = (l: Ledger) => l.findings.filter((f) => f.ids.length);
 const typed = (l: Ledger) => ({ ...l, findings: l.findings.map((f, i) => ({ index: i, failure: f.query, owners_reporting: f.ids.length, looked_at: f.looked_at, miles_mid: f.miles_mid, crashes: f.crashes, fires: f.fires })) });
 
 type Done = { output: any; ledger: Ledger; usage?: Usage };
@@ -171,7 +173,7 @@ async function perform(run: Run, seq: number, next: Next, d: Deps): Promise<Done
     }
     case "write_verdict": {
       const { value, usage } = await d.models.verdict(forWriter(l));
-      const risks = value.risks.slice(0, 4).map((r) => ({ ...r, finding: r.finding !== null && l.findings[r.finding]?.ids.length ? r.finding : null }));
+      const risks = value.risks.slice(0, 4).map((r) => ({ ...r, finding: r.finding !== null && heard(l)[r.finding] ? l.findings.indexOf(heard(l)[r.finding]!) : null }));
       return { output: { ...value, risks, questions: value.questions.slice(0, 3), complaint_ids: [...new Set(risks.flatMap((r) => (r.finding === null ? [] : l.findings[r.finding]!.ids)))] }, ledger: l, usage };
     }
     case "find_answer": {

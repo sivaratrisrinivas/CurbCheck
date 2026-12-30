@@ -1822,5 +1822,221 @@
   "fault": "steering going stiff",
   "complaint": 11567103,
   "quote": "At that time, the car jerked and I lost power steering for a moment. This happened"
+ },
+ {
+  "run": "last-02",
+  "finding": 2,
+  "risk": "Engine failure",
+  "fault": "engine failure",
+  "complaint": 11464916,
+  "quote": "Tensioner for timing chain broke at highway speed truck stalled"
+ },
+ {
+  "run": "last-03",
+  "finding": 1,
+  "risk": "Owners report car fires",
+  "fault": "cars catching fire",
+  "complaint": 11447048,
+  "quote": "Car spontaneously caught fire"
+ },
+ {
+  "run": "last-03",
+  "finding": 3,
+  "risk": "Owners report the engine stalling",
+  "fault": "stalling",
+  "complaint": 11499538,
+  "quote": "the car stalls during driving"
+ },
+ {
+  "run": "last-05",
+  "finding": 3,
+  "risk": "Power steering failure",
+  "fault": "power steering failing",
+  "complaint": 11503050,
+  "quote": "My power steering went out"
+ },
+ {
+  "run": "last-05",
+  "finding": 1,
+  "risk": "Air bag light",
+  "fault": "airbag light",
+  "complaint": 11482651,
+  "quote": "the air bag warning light was illuminated"
+ },
+ {
+  "run": "last-06",
+  "finding": 1,
+  "risk": "Brake failure reports",
+  "fault": "brakes failing",
+  "complaint": 11458514,
+  "quote": "The brake system failed and the vehicle was super hard to stop!"
+ },
+ {
+  "run": "last-06",
+  "finding": 3,
+  "risk": "Stalling reports",
+  "fault": "stalling",
+  "complaint": 11479695,
+  "quote": "The vehicle stalled at low speeds while driving on an incline"
+ },
+ {
+  "run": "last-07",
+  "finding": 2,
+  "risk": "Brakes failing",
+  "fault": "brakes failing",
+  "complaint": 11537133,
+  "quote": "the brake was depressed and failed to respond"
+ },
+ {
+  "run": "last-07",
+  "finding": 3,
+  "risk": "Car accelerating by itself",
+  "fault": "the car speeding up by itself",
+  "complaint": 11567075,
+  "quote": "the car accelerated on its own"
+ },
+ {
+  "run": "last-08",
+  "finding": 1,
+  "risk": "Frame rust",
+  "fault": "rusted frames",
+  "complaint": 11422063,
+  "quote": "The frame on my ranger is so rust"
+ },
+ {
+  "run": "last-09",
+  "finding": 0,
+  "risk": "Brakes are the big worry",
+  "fault": "brakes failing",
+  "complaint": 11548427,
+  "quote": "My brakes failed going down the road"
+ },
+ {
+  "run": "last-09",
+  "finding": 2,
+  "risk": "Headlights can go out",
+  "fault": "headlights going out",
+  "complaint": 11467396,
+  "quote": "Headlights go out randomly."
+ },
+ {
+  "run": "last-11",
+  "finding": 0,
+  "risk": "Transmission could end the deal",
+  "fault": "transmission failing",
+  "complaint": 11708033,
+  "quote": "diagnosed that the transmission had failed"
+ },
+ {
+  "run": "last-12",
+  "finding": 2,
+  "risk": "Fuel pump could fail",
+  "fault": "fuel pump failing",
+  "complaint": 11635954,
+  "quote": "Dealership diagnosed a bad fuel pump and fuel rail."
+ },
+ {
+  "run": "last-12",
+  "finding": 0,
+  "risk": "Backup camera could fail",
+  "fault": "backup camera failing",
+  "complaint": 11564570,
+  "quote": "the rearview camera had failed to operate as needed"
+ },
+ {
+  "run": "last-14",
+  "finding": 0,
+  "risk": "Head gasket leaks are a possibility",
+  "fault": "head gasket trouble",
+  "complaint": 11480692,
+  "quote": "The head gaskets have failed multiple times with this vehicle"
+ },
+ {
+  "run": "last-14",
+  "finding": 2,
+  "risk": "The automatic transmission could add another bill",
+  "fault": "transmission failing",
+  "complaint": 11532736,
+  "quote": "the transmission failed to properly shift"
+ },
+ {
+  "run": "last-15",
+  "finding": 0,
+  "risk": "Transmission could be a big bill",
+  "fault": "transmission failing",
+  "complaint": 11440286,
+  "quote": "The transmission failed."
+ },
+ {
+  "run": "last-15",
+  "finding": 2,
+  "risk": "Control arm can break",
+  "fault": "broken control arm",
+  "complaint": 11440221,
+  "quote": "the driver side rear control arm broke"
+ },
+ {
+  "run": "last-15",
+  "finding": 1,
+  "risk": "Headlights may be too dim",
+  "fault": "dim headlights",
+  "complaint": 11376835,
+  "quote": "THE HEADLIGHTS HAVE BEEN GETTING DIMMER OVER TIME"
+ },
+ {
+  "run": "last-16",
+  "finding": 0,
+  "risk": "Transmission failure is a known pattern",
+  "fault": "transmission failing",
+  "complaint": 11527898,
+  "quote": "The transmission failed."
+ },
+ {
+  "run": "last-16",
+  "finding": 1,
+  "risk": "Some lose power while driving",
+  "fault": "losing power while driving",
+  "complaint": 11485889,
+  "quote": "the vehicle lost motive power and stalled"
+ },
+ {
+  "run": "last-16",
+  "finding": 2,
+  "risk": "Air bag light that stays on",
+  "fault": "airbag light staying on",
+  "complaint": 11596259,
+  "quote": "The airbag sensor warning light remains constantly on"
+ },
+ {
+  "run": "last-17",
+  "finding": 0,
+  "risk": "Power steering can fail",
+  "fault": "power steering failing",
+  "complaint": 11450602,
+  "quote": "the Power Steering goes out"
+ },
+ {
+  "run": "last-05",
+  "finding": 3,
+  "risk": "Power steering failure",
+  "fault": "a fire tied to it",
+  "complaint": 11503050,
+  "quote": "my car caught on fire due to the power steering fluid leaked all out on the motor"
+ },
+ {
+  "run": "last-11",
+  "finding": 2,
+  "risk": "Warning light is on",
+  "fault": "a failing electrical system",
+  "complaint": null,
+  "note": "The complaint cited here is about an oil leak. Another owner of this car did report the electrical system, so this points at the wrong one."
+ },
+ {
+  "run": "last-11",
+  "finding": null,
+  "risk": "Engine oil leaks",
+  "fault": "an engine that leaks oil",
+  "complaint": null,
+  "note": "It cites no complaint at all. One owner did report it, and that complaint is under the warning light by mistake."
  }
 ]
