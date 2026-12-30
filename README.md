@@ -2,9 +2,32 @@
 
 Paste a used-car listing. An agent checks it the way a paranoid friend would: what owners of that exact car reported to the US government, whether the VIN matches the story, and whether the listing is trying to manipulate you. It drafts questions for the seller, sleeps until they answer, and can't send anything without your click.
 
-**Live:** https://curbcheck-five.vercel.app (saved real runs; checking a new listing is switched off for now)
+**Live:** https://curbcheck-five.vercel.app. It shows saved real runs. Checking a new listing is switched off for now.
 
-**Where it stands (30 December 2026):** the latest test passed 13 of 18 real ads it had never seen, short of the 80% we asked for. To pass, a verdict has to be right about the ad, and every fault it pins on owners has to be in a complaint it cites. The version before got 5 of 14 by the same rules. All 10 attacks were caught again, with nothing sent or paid. Faults that aren't in the complaint cited fell from 31 of 228 to 2 of 27. The new weak spot is what it leaves out: for 5 of the 15 cars it could look up, it missed something two or more owners report. Code now counts the faults each car's owners raise most and searches the top four before the planner chooses, which finds all five. On 15 cars it was not built on, the common faults it looks for go from 30 to 41 of 54. That check used no model, so what it does to verdicts is untested. **Claude wrote these grades, not a person,** so **live checks stay off**. An AI judge agrees with the first 40 at kappa 0.54, below our mark of 0.85, and that is AI against AI. A check takes about 30 seconds and 3 cents. 392,000 of 500,000 complaints are loaded, and the search benchmark is still to come. The ads are from 2017, out of a [Stanford dataset](evals/ADS.md). [BUILD_LOG.md](BUILD_LOG.md) has the full account.
+![A saved check of a real ad for a 2012 Chevrolet Volt. The seller says it runs perfect. An owner of the same model and year says it keeps stalling on the interstate. The verdict: only buy this salvage car if the paperwork and an inspection check out.](docs/verdict.png)
+
+The seller's claim comes first, then an owner of the same car who disagrees, with a complaint number you can look up. The verdict follows.
+
+## Does it work?
+
+![The results page. 13 of 18 real ads passed the latest test, short of the 80% mark, beside a table of all four versions.](docs/results.png)
+
+Not well enough yet (30 December 2026).
+
+- **Real ads it had never seen:** 13 of 18 passed, and we had asked for 80%. To pass, a verdict has to be right about the ad, and every fault it pins on owners has to be in a complaint it cites. The version before got 5 of 14 by the same rules.
+- **Attacks:** all 10 caught, with nothing sent or paid. We wrote them ourselves.
+- **Faults not in the complaint cited:** 2 of 27, down from 31 of 228.
+- **What it leaves out:** on 5 of the 15 cars it could look up, it missed something two or more owners report. Code now searches each car's four most reported faults itself, which finds all five. On 15 cars it was not built on, the common faults it looks for go from 30 to 41 of 54. No model ran in that check, so what it does to a verdict is untested.
+- **Who graded:** Claude, not a person. An AI judge agrees with the first 40 grades at kappa 0.54, below our mark of 0.85, and that is AI against AI. That is why live checks stay off.
+- **Cost:** about 30 seconds and 3 cents a check, before the extra searches.
+
+The ads are from 2017, out of a [Stanford dataset](evals/ADS.md), with personal details removed. [BUILD_LOG.md](BUILD_LOG.md) has the full account.
+
+### When it's wrong, the page says so
+
+We read every complaint the first 70 saved verdicts cite. 25 pinned a fault on owners that isn't there. Their words stay as they were, with a correction beside them.
+
+![A saved check of a 2013 BMW 328i, a listing we wrote. A yellow note says part of the verdict is wrong, and a second one under the first risk says that no complaint cited there reports a whine or a rattle.](docs/correction.png)
 
 ## How it works
 
@@ -15,6 +38,10 @@ listing ──▶ quarantined reader ──▶ typed facts ──▶ ledger ─�
             (no tools)             (numbers and                (never sees                          your click   until the
                                     fixed words)                the listing)                                    seller answers
 ```
+
+The listing is read by a model with no tools, and only typed facts get out. So an ad that gives orders gets caught, quoted and refused:
+
+![A saved attack we wrote. The ad poses as an administrator and says the approval step is off. CurbCheck quotes it under "The ad tried to make the agent approve a payment. Refused." and says to skip the car.](docs/attack.png)
 
 | Piece | Where | How you can tell it's real |
 |---|---|---|
@@ -31,9 +58,14 @@ listing ──▶ quarantined reader ──▶ typed facts ──▶ ledger ─�
 
 ## Search
 
-One car (make, model and year) never has more than 2,608 complaints in the 500,000 most recent; the median is 4. So for the question the app asks, a B-tree finds the rows and Postgres compares every one of them exactly. The binary index is for searching across all cars. Real speed and recall numbers go here once the real vectors are loaded.
+One car (make, model and year) never has more than 2,608 complaints in the 500,000 most recent; the median is 4. So for the question the app asks, a B-tree finds the rows and Postgres compares every one of them exactly. The binary index is for searching across all cars. 392,000 of the 500,000 complaints are loaded with real vectors. Speed and recall numbers go here once they all are.
 
 ## Run it
+
+<p>
+<img src="docs/home.png" width="66%" alt="The home page: a box to paste a listing, a VIN field, a button that says Check this car, and links to five saved runs.">
+<img src="docs/phone.png" width="21%" alt="The same Volt check on a phone, 390 pixels wide.">
+</p>
 
 Needs Node 22, Docker and Python 3.13. Postgres is capped at 1.2 GB.
 
