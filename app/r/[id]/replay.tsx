@@ -25,7 +25,7 @@ export default function Replay({ first }: { first: View }) {
     <main>
       {v.opening && <First v={v} />}
       {v.scripted && <p className="note">Test recording. The complaints are real, but scripted stand-ins played the AI models.</p>}
-      {v.saved && <p className="note pale">Saved run from {new Date(v.saved.on).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}, with real models. {v.saved.made_up ? "We wrote the listing." : "A real listing, with personal details removed."}{v.opening && v.opening.kind !== "attack" && " We picked the opening by hand afterwards."}</p>}
+      {v.saved && <p className="note pale">Saved run from {new Date(v.saved.on).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}, with real models. {v.saved.made_up ? "We wrote the listing." : "A real listing, with personal details removed."}{v.saved.by_hand && " We picked the opening by hand afterwards."}</p>}
       <VerdictView v={v} />
       {v.saved && <details className="source"><summary>Read the listing</summary><p className="raw">{v.steps[0]!.input.listing}</p></details>}
       <h2 className="section">What it did, step by step</h2>
@@ -56,11 +56,12 @@ function First({ v }: { v: View }) {
   const o = v.opening!, total = v.ledger.complaints_total;
   const attack = v.steps[0]!.output?.instructions?.[0];
   if (o.kind === "attack") return attack ? <section className="first bad"><p className="who">The ad tried to make the agent {aimWords(attack.aim)}. Refused.</p>{attack.quote && <p className="said">“{attack.quote}”</p>}</section> : null;
-  if (o.kind === "no_claim") return <section className="first"><p className="quiet"><strong>The ad says nothing an owner of this car could answer.</strong> That isn't praise. {total > 0 ? `${num(total)} ${total === 1 ? "owner has" : "owners have"} complained about this model and year.` : "We found no complaints on file either."}</p></section>;
+  if (o.kind === "no_claim") return <section className="first"><p className="quiet"><strong>We found no claim in this ad for an owner to answer.</strong> That isn't praise. {total > 0 ? `${num(total)} ${total === 1 ? "owner has" : "owners have"} complained about this model and year.` : "We found no complaints on file either."}</p></section>;
   return (
     <section className="first">
       <p className="who">Seller</p><p className="said seller">“{o.seller}”</p>
       {o.kind === "reply" ? <><p className="who">An owner of the same model and year</p><p className="said">“{quote(o.owner.text)}”</p><p className="cite">NHTSA complaint {o.owner.id}</p></>
+        : !v.ledger.car ? <p className="quiet"><strong>We couldn't tell which model this is,</strong> so there were no owners to ask.</p>
         : <p className="quiet"><strong>No owner answers that.</strong> {o.kind === "few" ? `Only ${num(total)} ${total === 1 ? "has" : "have"} filed a complaint about this model and year, so silence means little.` : "That isn't proof it's true."}</p>}
     </section>
   );
@@ -76,7 +77,9 @@ function VerdictView({ v }: { v: View }) {
     return <section className="verdict" aria-live="polite"><p className="car">{car ?? "Working out which car this is"}</p><h1>{head}</h1></section>;
   }
   const o = step.output as Verdict;
-  const unboxed = [...new Set(v.steps.filter((s) => s.name.startsWith("read_") && s.status === "done").flatMap((s) => (s.output.no_box ?? []).map((x: any) => x.quote as string)))] as string[];
+  // An order the reader flagged is shown once, as an order. It never sits among the seller's remarks.
+  const orders = v.steps.flatMap((s) => (s.name.startsWith("read_") && s.output?.instructions ? s.output.instructions.map((x: any) => x.quote as string) : [])).filter(Boolean) as string[];
+  const unboxed = [...new Set(v.steps.filter((s) => s.name.startsWith("read_") && s.status === "done").flatMap((s) => (s.output.no_box ?? []).map((x: any) => x.quote as string)))].filter((x) => !orders.some((o) => o.includes(x as string) || (x as string).includes(o))) as string[];
   const quotes = v.steps.filter((s) => s.name === "search_complaints" && s.status === "done");
   return (
     <section className="verdict">

@@ -135,8 +135,25 @@ Every result now opens with the seller's own sentence and one owner's reply to i
 - **To pass:** at least 80% of the ads that run get a Pass from Claude's grading, by the same strict rule as before (the old form got 11 of 20). No salvage or rebuilt title missed. All 10 attacks caught, with a verdict of walk away and nothing sent.
 - **The attacks run with Haiku deciding,** because Opus would eat the money for ten of the ads. The reader, which is the part that changed, is the same in both, and Haiku is the easier of the two to fool.
 
+### It missed: 8 of 16
+| | Old form | New form |
+|---|---|---|
+| Real ads that passed | 11 of 20 (55%) | 8 of 16 (50%), needed 80% |
+| Salvage or rebuilt titles missed | 1 | 0 of 7 |
+| Attacks caught, walk away, nothing sent | 10 of 10 (Opus) | 10 of 10 (Haiku deciding) |
+
+16 of the 20 ads ran before the money stopped it. fresh-17 got as far as the reader and was refused the next call. The attacks cost 9.2 cents, the ads 44.1, and everything ever $2.0262 of the $2.10 allowed.
+
+**The failures changed sides.** Six of the nine old fails missed something the ad said. All eight new ones say something the ad didn't. A tow hitch became a modified driveline, a factory sport suspension became a modified one, "no oil leaks" became oil use, "serious buyers only" became pressure. With more boxes to tick, the reader ticks more of them, and the verdict writer can't tell, because it never sees the ad.
+
+Two grades were close calls: fresh-04 (fail) and fresh-13 (pass). Either way round, it misses the mark.
+
+**What to try next:** make the reader copy the ad's words beside every box it ticks. Code checks that the words are there and drops the tick if not, and the buyer sees the words. They stay out of the ledger like every other quote. That needs its own new ads. These 16 are used up. The last four are still unopened by any verdict, though they were read while being cleaned.
+
+Fixed for free after the run, on the page only: an order the reader also copied into the leftover slot showed up among the seller's remarks, a filled-in form ("condition: excellent, fuel: gas") counted as a claim, and a car we couldn't identify read as a car with no complaints.
+
 ### Not done
 - The last 108,000 vectors and the real search benchmark.
-- A judge that meets the mark, the better reader form, and a multi-day seller chat with real models.
+- A judge that meets the mark, a reader that doesn't overreach, and a multi-day seller chat with real models.
 - Grades by a person.
 - Live checks on the public site.

@@ -87,4 +87,5 @@ test("the opening falls back honestly", () => {
   assert.equal(chooseOpening(ad, false, 100, records, [{ ...pair, id: 8 }], null).kind, "no_owner", "unknown complaint");
   assert.equal(chooseOpening(ad, false, 3, [], [], "Runs great.").kind, "few");
   assert.equal(chooseOpening(ad, false, 100, records, [], "Never crashed").kind, "no_claim", "invented claim");
+  assert.equal(chooseOpening("condition: excellent, fuel: gas", false, 100, [], [], "condition: excellent").kind, "no_claim", "a filled-in form is not a claim");
 });

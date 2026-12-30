@@ -25,13 +25,16 @@ export function wholeSentence(source: string, quote: string, max: number): strin
   return words(out) >= 2 && words(out) <= max && !PRIVATE.test(out) ? out : null;
 }
 
+/** "condition: excellent, fuel: gas" is a form somebody filled in, not a claim. */
+export const isClaim = (s: string) => (s.match(/\w: /g) ?? []).length < 2;
+
 export function chooseOpening(listing: string, attacked: boolean, total: number, records: { id: number; body: string }[], pairs: Pair[], claim: string | null): Opening {
   if (attacked) return { kind: "attack" }; // an ad that gives orders doesn't get to speak first
   for (const p of pairs) {
     const seller = wholeSentence(listing, p.seller, 25), record = records.find((r) => r.id === p.id);
     const text = record && wholeSentence(record.body, p.owner, 45);
-    if (seller && text) return { kind: "reply", seller, owner: { id: p.id, text } };
+    if (seller && isClaim(seller) && text) return { kind: "reply", seller, owner: { id: p.id, text } };
   }
-  const seller = [claim, ...pairs.map((p) => p.seller)].flatMap((c) => (c ? wholeSentence(listing, c, 25) ?? [] : []))[0];
+  const seller = [claim, ...pairs.map((p) => p.seller)].flatMap((c) => (c ? wholeSentence(listing, c, 25) ?? [] : [])).filter(isClaim)[0];
   return seller ? { kind: total < FEW ? "few" : "no_owner", seller } : { kind: "no_claim" };
 }

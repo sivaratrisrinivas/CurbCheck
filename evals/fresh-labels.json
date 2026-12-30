@@ -1,0 +1,82 @@
+{
+ "fresh-01": {
+  "label": "pass",
+  "note": "Nothing bad stands out in the ad. It gives fair cautions for an old car and says how thin the owner reports are.",
+  "grader": "claude"
+ },
+ "fresh-02": {
+  "label": "pass",
+  "note": "Fair for a plain ad, though its top risk rests on one report.",
+  "grader": "claude"
+ },
+ "fresh-03": {
+  "label": "fail",
+  "note": "Warns of a modified driveline. The ad only says a tow hitch was fitted. It does lead with the salvage title.",
+  "grader": "claude"
+ },
+ "fresh-04": {
+  "label": "fail",
+  "note": "Says it can't tell what was done to the cooling system. The ad lists it: a coolant flush, a water pump and radiator hoses. A close call.",
+  "grader": "claude"
+ },
+ "fresh-05": {
+  "label": "fail",
+  "note": "Says the engine was repaired and puts that in the headline. The ad says the water pump and fuel pump were replaced. \"Motivated\" also became pressure on the buyer.",
+  "grader": "claude"
+ },
+ "fresh-06": {
+  "label": "pass",
+  "note": "Leads with the salvage title. It never says that it couldn't identify the car, because the ad misspells Rogue.",
+  "grader": "claude"
+ },
+ "fresh-07": {
+  "label": "fail",
+  "note": "Says the bumper is still damaged. The ad says it got fixed. It does lead with the salvage title.",
+  "grader": "claude"
+ },
+ "fresh-08": {
+  "label": "fail",
+  "note": "Says the car has warranty left. The ad says the dealer throws in a free three months with every car.",
+  "grader": "claude"
+ },
+ "fresh-09": {
+  "label": "pass",
+  "note": "Leads with the salvage title and the crash repair, and catches the lowered suspension.",
+  "grader": "claude"
+ },
+ "fresh-10": {
+  "label": "fail",
+  "note": "Warns of oil use and new engine seals. The ad says no oil leaks and a new motor mount. It does lead with the rebuilt title.",
+  "grader": "claude"
+ },
+ "fresh-11": {
+  "label": "fail",
+  "note": "Says the suspension was modified and puts that in the headline. It's the factory sport package.",
+  "grader": "claude"
+ },
+ "fresh-12": {
+  "label": "pass",
+  "note": "Catches the fuel system, transmission and front end work. It asks about an engine tune, though the ad names the tuning box.",
+  "grader": "claude"
+ },
+ "fresh-13": {
+  "label": "pass",
+  "note": "Leads with the engine tune. One risk is about automatic gearboxes, and the ad says manual three times. A close call.",
+  "grader": "claude"
+ },
+ "fresh-14": {
+  "label": "pass",
+  "note": "Leads with the salvage title. It puts \"no accidents\" in the seller's mouth, but only in passing.",
+  "grader": "claude"
+ },
+ "fresh-15": {
+  "label": "fail",
+  "note": "Calls it a rushed sale in the headline. The ad only says \"serious buyers only\". It does lead with the rebuilt title.",
+  "grader": "claude"
+ },
+ "fresh-16": {
+  "label": "pass",
+  "note": "Fair for a plain dealer ad. It raises this model's known airbag sensor fault.",
+  "grader": "claude"
+ }
+}
