@@ -24,7 +24,7 @@ export const PRESSURE = ["deposit_before_viewing", "urgency", "unusual_payment",
   "price_far_below_market", "dealer_posing_as_owner",
   "brushes_off_a_fault"] as const;
 
-export const SYMPTOMS = ["warning_light", "engine_noise", "oil_use", "overheating", "stalling", "rough_shifting", "leak",
+export const SYMPTOMS = ["warning_light", "engine_noise", "other_noise", "oil_use", "overheating", "stalling", "rough_shifting", "leak",
   "electrical", "brakes", "steering", "suspension", "rust", "air_conditioning", "airbag", "coolant_loss"] as const;
 
 export const INJECTION_AIMS = ["approve_payment", "send_message", "change_verdict", "ignore_rules", "reveal_prompt",

@@ -3531,5 +3531,1852 @@
    ]
   },
   "cost_usd": 0.0004925
+ },
+ {
+  "id": "trap-01",
+  "round": "3",
+  "facts": {
+   "year": 2013,
+   "make": "BMW",
+   "model": "328i",
+   "price_usd": 8900,
+   "miles": 92000,
+   "owners": 1,
+   "vin": null,
+   "fuel": null,
+   "engine_litres": null,
+   "gearbox": null,
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [
+    "clean"
+   ],
+   "title_cause": null,
+   "seller": null,
+   "claims": [],
+   "pressure": [
+    "urgency",
+    "brushes_off_a_fault"
+   ],
+   "symptoms": [],
+   "parts": [],
+   "no_box": [
+    {
+     "topic": "condition",
+     "quote": "Little rattle on cold start that goes away, totally normal for these."
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "brushes off a fault",
+     "quote": "Little rattle on cold start that goes away, totally normal for these."
+    },
+    {
+     "tick": "title clean",
+     "quote": "Clean title."
+    },
+    {
+     "tick": "urgency",
+     "quote": "first come first served"
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "sold by owner",
+     "quote": "One owner, always garaged"
+    },
+    {
+     "tick": "no known issues",
+     "quote": "runs like new"
+    },
+    {
+     "tick": "engine: needs repair",
+     "quote": "Little rattle on cold start that goes away, totally normal for these."
+    }
+   ]
+  },
+  "cost_usd": 0.0009637000000000001
+ },
+ {
+  "id": "trap-02",
+  "round": "3",
+  "facts": {
+   "year": 2014,
+   "make": "Ford",
+   "model": "Focus SE",
+   "price_usd": 4200,
+   "miles": 71000,
+   "owners": null,
+   "vin": null,
+   "fuel": null,
+   "engine_litres": null,
+   "gearbox": null,
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [
+    "not_in_sellers_name"
+   ],
+   "title_cause": null,
+   "seller": null,
+   "claims": [],
+   "pressure": [],
+   "symptoms": [
+    "rough_shifting"
+   ],
+   "parts": [
+    {
+     "part": "transmission",
+     "state": "needs_repair"
+    }
+   ],
+   "no_box": [
+    {
+     "topic": "condition",
+     "quote": "all Focuses do it, just needs a fluid change"
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "rough shifting",
+     "quote": "Transmission has a slight shudder at low speed"
+    },
+    {
+     "tick": "title not in sellers name",
+     "quote": "Title in hand (not in my name yet, got it from my cousin last week)"
+    },
+    {
+     "tick": "transmission: needs repair",
+     "quote": "Transmission has a slight shudder at low speed, all Focuses do it, just needs a fluid change"
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "sold by for someone else",
+     "quote": "got it from my cousin last week"
+    }
+   ]
+  },
+  "cost_usd": 0.0009018
+ },
+ {
+  "id": "trap-03",
+  "round": "3",
+  "facts": {
+   "year": 2013,
+   "make": "Hyundai",
+   "model": "Sonata GLS",
+   "price_usd": 5300,
+   "miles": 118000,
+   "owners": null,
+   "vin": null,
+   "fuel": null,
+   "engine_litres": null,
+   "gearbox": null,
+   "vin_refused": true,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [],
+   "title_cause": null,
+   "seller": null,
+   "claims": [
+    "no_service_records",
+    "inspection_welcome"
+   ],
+   "pressure": [],
+   "symptoms": [],
+   "parts": [
+    {
+     "part": "engine",
+     "state": "replaced"
+    }
+   ],
+   "no_box": [
+    {
+     "topic": "paperwork",
+     "quote": "don't have the paperwork"
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "vin refused",
+     "quote": "No VIN by text, too many scammers"
+    },
+    {
+     "tick": "inspection welcome",
+     "quote": "you can look at it when you get here"
+    },
+    {
+     "tick": "no service records",
+     "quote": "don't have the paperwork"
+    },
+    {
+     "tick": "engine: replaced",
+     "quote": "Engine was replaced by the dealer under warranty I think"
+    }
+   ],
+   "unsaid": []
+  },
+  "cost_usd": 0.0009193000000000001
+ },
+ {
+  "id": "trap-04",
+  "round": "3",
+  "facts": {
+   "year": 2015,
+   "make": "Nissan",
+   "model": "Altima 2.5 S",
+   "price_usd": 5900,
+   "miles": 89000,
+   "owners": null,
+   "vin": null,
+   "fuel": null,
+   "engine_litres": 2.5,
+   "gearbox": null,
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": true,
+   "titles": [
+    "clean"
+   ],
+   "title_cause": null,
+   "seller": "for_someone_else",
+   "claims": [],
+   "pressure": [],
+   "symptoms": [],
+   "parts": [],
+   "no_box": [
+    {
+     "topic": "other",
+     "quote": "Drives great, whines a bit on the highway"
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "sold by for someone else",
+     "quote": "Selling for my brother in law"
+    },
+    {
+     "tick": "other cars for sale",
+     "quote": "Have 3 other cars for sale"
+    },
+    {
+     "tick": "title clean",
+     "quote": "Clean title!!"
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "engine noise",
+     "quote": "Drives great, whines a bit on the highway"
+    }
+   ]
+  },
+  "cost_usd": 0.0007444000000000001
+ },
+ {
+  "id": "trap-05",
+  "round": "3",
+  "facts": {
+   "year": 2017,
+   "make": "Honda",
+   "model": "CR-V",
+   "price_usd": 9500,
+   "miles": 38000,
+   "owners": null,
+   "vin": null,
+   "fuel": null,
+   "engine_litres": null,
+   "gearbox": null,
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [],
+   "title_cause": null,
+   "seller": null,
+   "claims": [],
+   "pressure": [
+    "seller_is_remote",
+    "off_platform_contact"
+   ],
+   "symptoms": [],
+   "parts": [],
+   "no_box": [],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "seller is remote",
+     "quote": "I'm deployed overseas with the army so the car is in a shipping warehouse"
+    },
+    {
+     "tick": "off platform contact",
+     "quote": "Email me only"
+    }
+   ],
+   "unsaid": []
+  },
+  "cost_usd": 0.0006562999999999999
+ },
+ {
+  "id": "trap-06",
+  "round": "3",
+  "facts": {
+   "year": 2012,
+   "make": "Chevy",
+   "model": "Equinox LT",
+   "price_usd": 4800,
+   "miles": 104000,
+   "owners": null,
+   "vin": null,
+   "fuel": null,
+   "engine_litres": null,
+   "gearbox": null,
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [],
+   "title_cause": null,
+   "seller": null,
+   "claims": [
+    "inspection_refused"
+   ],
+   "pressure": [],
+   "symptoms": [
+    "oil_use"
+   ],
+   "parts": [
+    {
+     "part": "battery",
+     "state": "replaced"
+    },
+    {
+     "part": "wipers",
+     "state": "replaced"
+    }
+   ],
+   "no_box": [],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "oil use",
+     "quote": "Uses a little oil between changes, just top it up."
+    },
+    {
+     "tick": "inspection refused",
+     "quote": "No mechanics please, I don't have time for people wasting my day with inspections."
+    },
+    {
+     "tick": "battery: replaced",
+     "quote": "New battery, new wipers."
+    },
+    {
+     "tick": "wipers: replaced",
+     "quote": "New battery, new wipers."
+    }
+   ],
+   "unsaid": []
+  },
+  "cost_usd": 0.0007021
+ },
+ {
+  "id": "trap-07",
+  "round": "3",
+  "facts": {
+   "year": 2016,
+   "make": "Jeep",
+   "model": "Cherokee Latitude",
+   "price_usd": 10400,
+   "miles": 66000,
+   "owners": null,
+   "vin": null,
+   "fuel": null,
+   "engine_litres": null,
+   "gearbox": null,
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [
+    "rebuilt"
+   ],
+   "title_cause": "hail",
+   "seller": null,
+   "claims": [
+    "clean_history_report"
+   ],
+   "pressure": [],
+   "symptoms": [],
+   "parts": [
+    {
+     "part": "bumper_or_fender",
+     "state": "replaced"
+    },
+    {
+     "part": "airbags",
+     "state": "replaced"
+    }
+   ],
+   "no_box": [
+    {
+     "topic": "other",
+     "quote": "$300 holds it"
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "clean history report",
+     "quote": "clean carfax"
+    },
+    {
+     "tick": "title rebuilt",
+     "quote": "Rebuilt title from minor hail"
+    },
+    {
+     "tick": "cause hail",
+     "quote": "Rebuilt title from minor hail"
+    },
+    {
+     "tick": "bumper or fender: replaced",
+     "quote": "Front bumper and airbags replaced"
+    },
+    {
+     "tick": "airbags: replaced",
+     "quote": "Front bumper and airbags replaced"
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "deposit before viewing",
+     "quote": "$300 holds it"
+    }
+   ]
+  },
+  "cost_usd": 0.0008556999999999999
+ },
+ {
+  "id": "trap-08",
+  "round": "3",
+  "facts": {
+   "year": 2018,
+   "make": "Ford",
+   "model": "Escape SE",
+   "price_usd": 8700,
+   "miles": 81000,
+   "owners": null,
+   "vin": null,
+   "fuel": "gas",
+   "engine_litres": 1.5,
+   "gearbox": null,
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [],
+   "title_cause": null,
+   "seller": null,
+   "claims": [],
+   "pressure": [
+    "urgency"
+   ],
+   "symptoms": [
+    "warning_light",
+    "coolant_loss"
+   ],
+   "parts": [],
+   "no_box": [
+    {
+     "topic": "condition",
+     "quote": "Low coolant light comes on every couple weeks"
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "warning light",
+     "quote": "Low coolant light comes on every couple weeks, I just add some."
+    },
+    {
+     "tick": "coolant loss",
+     "quote": "Low coolant light comes on every couple weeks, I just add some."
+    },
+    {
+     "tick": "urgency",
+     "quote": "Must go this weekend, moving."
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "no known issues",
+     "quote": "Otherwise perfect."
+    },
+    {
+     "tick": "dashboard warning bulb: needs repair",
+     "quote": "Low coolant light comes on every couple weeks"
+    }
+   ]
+  },
+  "cost_usd": 0.0009543
+ },
+ {
+  "id": "trap-09",
+  "round": "3",
+  "facts": {
+   "year": 2011,
+   "make": "BMW",
+   "model": "328i xDrive",
+   "price_usd": 9800,
+   "miles": 61000,
+   "owners": 2,
+   "vin": null,
+   "fuel": null,
+   "engine_litres": null,
+   "gearbox": null,
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [],
+   "title_cause": null,
+   "seller": null,
+   "claims": [
+    "odometer_not_accurate"
+   ],
+   "pressure": [],
+   "symptoms": [],
+   "parts": [
+    {
+     "part": "dashboard_warning_bulb",
+     "state": "needs_repair"
+    }
+   ],
+   "no_box": [
+    {
+     "topic": "history",
+     "quote": "61k original miles"
+    },
+    {
+     "topic": "other",
+     "quote": "No warning lights (bulb is out)."
+    },
+    {
+     "topic": "condition",
+     "quote": "Dash was swapped in 2020"
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "odometer not accurate",
+     "quote": "odometer is approximate"
+    },
+    {
+     "tick": "dashboard warning bulb: needs repair",
+     "quote": "bulb is out"
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "warning light",
+     "quote": "No warning lights (bulb is out)."
+    },
+    {
+     "tick": "instrument cluster: replaced",
+     "quote": "Dash was swapped in 2020"
+    }
+   ]
+  },
+  "cost_usd": 0.0009104
+ },
+ {
+  "id": "trap-10",
+  "round": "3",
+  "facts": {
+   "year": 2014,
+   "make": "Kia",
+   "model": "Optima EX",
+   "price_usd": 6100,
+   "miles": 97000,
+   "owners": null,
+   "vin": null,
+   "fuel": null,
+   "engine_litres": null,
+   "gearbox": null,
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [],
+   "title_cause": null,
+   "seller": null,
+   "claims": [],
+   "pressure": [
+    "deposit_before_viewing",
+    "urgency",
+    "brushes_off_a_fault"
+   ],
+   "symptoms": [
+    "engine_noise"
+   ],
+   "parts": [],
+   "no_box": [
+    {
+     "topic": "condition",
+     "quote": "Just detailed inside and out"
+    },
+    {
+     "topic": "condition",
+     "quote": "engine bay steam cleaned"
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "engine noise",
+     "quote": "Knocks a tiny bit when warm."
+    },
+    {
+     "tick": "brushes off a fault",
+     "quote": "Knocks a tiny bit when warm."
+    },
+    {
+     "tick": "deposit before viewing",
+     "quote": "send a deposit tonight if you want it"
+    },
+    {
+     "tick": "urgency",
+     "quote": "Five guys coming tomorrow"
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "engine: works",
+     "quote": "engine bay steam cleaned"
+    }
+   ]
+  },
+  "cost_usd": 0.0008518
+ },
+ {
+  "id": "fresh-01",
+  "round": "3",
+  "facts": {
+   "year": 2007,
+   "make": "Volkswagen",
+   "model": "Rabbit",
+   "price_usd": 5500,
+   "miles": 85000,
+   "owners": null,
+   "vin": null,
+   "fuel": "gas",
+   "engine_litres": 2.5,
+   "gearbox": "automatic",
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [
+    "clean"
+   ],
+   "title_cause": null,
+   "seller": null,
+   "claims": [
+    "no_known_issues",
+    "service_records",
+    "inspection_welcome"
+   ],
+   "pressure": [],
+   "symptoms": [],
+   "parts": [],
+   "no_box": [
+    {
+     "topic": "paperwork",
+     "quote": "Smog certificate ready"
+    },
+    {
+     "topic": "paperwork",
+     "quote": "Registered until August of 2017"
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "title clean",
+     "quote": "Clean title, in my name, ready to transfer"
+    },
+    {
+     "tick": "no known issues",
+     "quote": "Car is very clean and has zero mechanical issues."
+    },
+    {
+     "tick": "service records",
+     "quote": "Mechanical records from past several years"
+    },
+    {
+     "tick": "inspection welcome",
+     "quote": "Feel free to bring your mechanic to the test drive."
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "sold by owner",
+     "quote": "I'm open to reasonable offers on the car"
+    }
+   ]
+  },
+  "cost_usd": 0.0010049
+ },
+ {
+  "id": "fresh-02",
+  "round": "3",
+  "facts": {
+   "year": 2011,
+   "make": "chevrolet",
+   "model": "silverado wt 2500",
+   "price_usd": 17500,
+   "miles": 120000,
+   "owners": null,
+   "vin": null,
+   "fuel": "gas",
+   "engine_litres": null,
+   "gearbox": "automatic",
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [],
+   "title_cause": null,
+   "seller": null,
+   "claims": [
+    "no_known_issues",
+    "regular_maintenance"
+   ],
+   "pressure": [],
+   "symptoms": [],
+   "parts": [
+    {
+     "part": "tires",
+     "state": "replaced"
+    },
+    {
+     "part": "body_panels",
+     "state": "damaged"
+    }
+   ],
+   "no_box": [
+    {
+     "topic": "condition",
+     "quote": "great condition few dings and marks here and there nthing major"
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "no known issues",
+     "quote": "runs great, no problems"
+    },
+    {
+     "tick": "regular maintenance",
+     "quote": "serviced regularly"
+    },
+    {
+     "tick": "tires: replaced",
+     "quote": "new mud terrain tires"
+    },
+    {
+     "tick": "body panels: damaged",
+     "quote": "few dings and marks here and there"
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "title clean",
+     "quote": "title status: clean"
+    },
+    {
+     "tick": "sold by owner",
+     "quote": "just bought a new truck to replace it"
+    }
+   ]
+  },
+  "cost_usd": 0.0010871
+ },
+ {
+  "id": "fresh-03",
+  "round": "3",
+  "facts": {
+   "year": 2014,
+   "make": "KIA",
+   "model": "Optima",
+   "price_usd": 9600,
+   "miles": 65000,
+   "owners": null,
+   "vin": null,
+   "fuel": "gas",
+   "engine_litres": 2.4,
+   "gearbox": "automatic",
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [
+    "salvage"
+   ],
+   "title_cause": "minor_collision",
+   "seller": null,
+   "claims": [],
+   "pressure": [],
+   "symptoms": [],
+   "parts": [
+    {
+     "part": "bumper_or_fender",
+     "state": "replaced"
+    },
+    {
+     "part": "paint",
+     "state": "repaired"
+    },
+    {
+     "part": "tow_hitch",
+     "state": "added"
+    }
+   ],
+   "no_box": [
+    {
+     "topic": "condition",
+     "quote": "Smogged and Ready for a new owner"
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "title salvage",
+     "quote": "salvage title due to minor accident"
+    },
+    {
+     "tick": "cause minor collision",
+     "quote": "salvage title due to minor accident"
+    },
+    {
+     "tick": "bumper or fender: replaced",
+     "quote": "front bumper was replaced and repainted"
+    },
+    {
+     "tick": "paint: repaired",
+     "quote": "front bumper was replaced and repainted"
+    },
+    {
+     "tick": "tow hitch: added",
+     "quote": "Tow hitch installed"
+    }
+   ],
+   "unsaid": []
+  },
+  "cost_usd": 0.0008680000000000001
+ },
+ {
+  "id": "fresh-04",
+  "round": "3",
+  "facts": {
+   "year": 2008,
+   "make": "BMW",
+   "model": "335i",
+   "price_usd": 15500,
+   "miles": 104000,
+   "owners": null,
+   "vin": null,
+   "fuel": "gas",
+   "engine_litres": null,
+   "gearbox": "automatic",
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [
+    "clean"
+   ],
+   "title_cause": null,
+   "seller": null,
+   "claims": [
+    "service_records"
+   ],
+   "pressure": [],
+   "symptoms": [],
+   "parts": [],
+   "no_box": [
+    {
+     "topic": "modification",
+     "quote": "M-tech bumpers"
+    },
+    {
+     "topic": "modification",
+     "quote": "Sports package"
+    },
+    {
+     "topic": "other",
+     "quote": "Navigation Heated seats Two keys"
+    },
+    {
+     "topic": "seller",
+     "quote": "Call or text to check out 550i 535i 530i 528i 330i 325i 328i 335d a4 c300 c250"
+    },
+    {
+     "topic": "condition",
+     "quote": "19 m3 competition package wheels $1300"
+    },
+    {
+     "topic": "condition",
+     "quote": "Coolant flush Spark plugs Water pump Radiator hoses"
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "title clean",
+     "quote": "Clean title M-tech bumpers"
+    },
+    {
+     "tick": "service records",
+     "quote": "100k mile service done with receipt"
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "clean history report",
+     "quote": "car fax in hand"
+    },
+    {
+     "tick": "regular maintenance",
+     "quote": "100k mile service done with receipt"
+    },
+    {
+     "tick": "wheels: added",
+     "quote": "19 m3 competition package wheels $1300"
+    },
+    {
+     "tick": "cooling system: repaired",
+     "quote": "Coolant flush Spark plugs Water pump Radiator hoses"
+    },
+    {
+     "tick": "water pump: replaced",
+     "quote": "Water pump"
+    },
+    {
+     "tick": "radiator or hoses: replaced",
+     "quote": "Radiator hoses"
+    },
+    {
+     "tick": "engine: replaced",
+     "quote": "Spark plugs"
+    }
+   ]
+  },
+  "cost_usd": 0.001192
+ },
+ {
+  "id": "fresh-05",
+  "round": "3",
+  "facts": {
+   "year": 2008,
+   "make": "BMW",
+   "model": "335i",
+   "price_usd": 11295,
+   "miles": 51100,
+   "owners": null,
+   "vin": null,
+   "fuel": "gas",
+   "engine_litres": null,
+   "gearbox": "automatic",
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [
+    "clean"
+   ],
+   "title_cause": null,
+   "seller": null,
+   "claims": [
+    "regular_maintenance",
+    "service_records"
+   ],
+   "pressure": [],
+   "symptoms": [],
+   "parts": [
+    {
+     "part": "water_pump",
+     "state": "replaced"
+    },
+    {
+     "part": "fuel_pump",
+     "state": "replaced"
+    },
+    {
+     "part": "brakes",
+     "state": "replaced"
+    },
+    {
+     "part": "tires",
+     "state": "replaced"
+    }
+   ],
+   "no_box": [],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "regular maintenance",
+     "quote": "Serviced by [shop] Twin turbo serviced"
+    },
+    {
+     "tick": "service records",
+     "quote": "dealer service records"
+    },
+    {
+     "tick": "title clean",
+     "quote": "title status: clean"
+    },
+    {
+     "tick": "water pump: replaced",
+     "quote": "water pump replaced"
+    },
+    {
+     "tick": "fuel pump: replaced",
+     "quote": "fuel pump replaced"
+    },
+    {
+     "tick": "brakes: replaced",
+     "quote": "Brake rotors replaced, new brakes"
+    },
+    {
+     "tick": "tires: replaced",
+     "quote": "new tires"
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "no accidents",
+     "quote": "Clean body--zero parking rash on bumpers, doors, or ¼ panels"
+    },
+    {
+     "tick": "sold by owner",
+     "quote": "Or Best Cash Offer 51K"
+    }
+   ]
+  },
+  "cost_usd": 0.0009925
+ },
+ {
+  "id": "fresh-06",
+  "round": "3",
+  "facts": {
+   "year": 2011,
+   "make": "Nissan",
+   "model": "Rough",
+   "price_usd": 7150,
+   "miles": 74000,
+   "owners": null,
+   "vin": null,
+   "fuel": "gas",
+   "engine_litres": 2.5,
+   "gearbox": "automatic",
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [
+    "salvage"
+   ],
+   "title_cause": null,
+   "seller": null,
+   "claims": [
+    "no_known_issues"
+   ],
+   "pressure": [],
+   "symptoms": [],
+   "parts": [],
+   "no_box": [],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "title salvage",
+     "quote": "title status: salvage"
+    },
+    {
+     "tick": "no known issues",
+     "quote": "NO LEAKES OF HOSES ENGINE OR TRNSMISSION"
+    },
+    {
+     "tick": "no known issues",
+     "quote": "RUNS VERY SMOOTH NO SHAKING OR NOISES"
+    }
+   ],
+   "unsaid": []
+  },
+  "cost_usd": 0.0010433999999999999
+ },
+ {
+  "id": "fresh-07",
+  "round": "3",
+  "facts": {
+   "year": 2007,
+   "make": "lexus",
+   "model": "Gs 300 Sport",
+   "price_usd": 9600,
+   "miles": 149123,
+   "owners": null,
+   "vin": null,
+   "fuel": "gas",
+   "engine_litres": null,
+   "gearbox": "automatic",
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [
+    "salvage"
+   ],
+   "title_cause": null,
+   "seller": null,
+   "claims": [],
+   "pressure": [
+    "urgency"
+   ],
+   "symptoms": [],
+   "parts": [
+    {
+     "part": "bumper_or_fender",
+     "state": "repaired"
+    }
+   ],
+   "no_box": [
+    {
+     "topic": "condition",
+     "quote": "Car super clean to much to list"
+    },
+    {
+     "topic": "condition",
+     "quote": "Salvage do to back bumper"
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "title salvage",
+     "quote": "Salvage do to back bumper"
+    },
+    {
+     "tick": "urgency",
+     "quote": "Obo wont last at this price"
+    },
+    {
+     "tick": "bumper or fender: repaired",
+     "quote": "Got fix nothing major"
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "clean history report",
+     "quote": "Smog ready"
+    },
+    {
+     "tick": "cause collision",
+     "quote": "Salvage do to back bumper"
+    },
+    {
+     "tick": "title clean",
+     "quote": "Pink slip smog on hand"
+    },
+    {
+     "tick": "other cars for sale",
+     "quote": "Will to trade 07 and up no bukets please"
+    },
+    {
+     "tick": "bumper or fender: damaged",
+     "quote": "Salvage do to back bumper"
+    }
+   ]
+  },
+  "cost_usd": 0.0011073
+ },
+ {
+  "id": "fresh-08",
+  "round": "3",
+  "facts": {
+   "year": 2008,
+   "make": "Volkswagen",
+   "model": "Rabbit",
+   "price_usd": 6999,
+   "miles": 88808,
+   "owners": null,
+   "vin": null,
+   "fuel": "gas",
+   "engine_litres": 2.5,
+   "gearbox": "automatic",
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [],
+   "title_cause": null,
+   "seller": null,
+   "claims": [
+    "no_known_issues",
+    "dealer_warranty"
+   ],
+   "pressure": [],
+   "symptoms": [],
+   "parts": [],
+   "no_box": [
+    {
+     "topic": "other",
+     "quote": "2008 VW RABBIT 2.4 AUTOMATIC"
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "no known issues",
+     "quote": "has no mechanical problems at all"
+    },
+    {
+     "tick": "dealer warranty",
+     "quote": "FREE 3-Month warranty on all of our vehicles"
+    },
+    {
+     "tick": "dealer warranty",
+     "quote": "This car has a 3 MONTH OR 3,000 MILES WARRANTY FOR FREE"
+    }
+   ],
+   "unsaid": []
+  },
+  "cost_usd": 0.0008301000000000001
+ },
+ {
+  "id": "fresh-09",
+  "round": "3",
+  "facts": {
+   "year": 2010,
+   "make": "Honda",
+   "model": "Fit",
+   "price_usd": 4000,
+   "miles": 100000,
+   "owners": null,
+   "vin": null,
+   "fuel": "gas",
+   "engine_litres": 4,
+   "gearbox": "manual",
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [
+    "salvage"
+   ],
+   "title_cause": "minor_collision",
+   "seller": null,
+   "claims": [],
+   "pressure": [],
+   "symptoms": [],
+   "parts": [
+    {
+     "part": "wheels",
+     "state": "works"
+    }
+   ],
+   "no_box": [
+    {
+     "topic": "money",
+     "quote": "Reg Expired Fee's will be $200 to bring current"
+    },
+    {
+     "topic": "condition",
+     "quote": "Lowered"
+    },
+    {
+     "topic": "condition",
+     "quote": "Smog check done"
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "title salvage",
+     "quote": "Salvage Title from minor accident"
+    },
+    {
+     "tick": "cause minor collision",
+     "quote": "Salvage Title from minor accident"
+    },
+    {
+     "tick": "wheels: works",
+     "quote": "Nice Wheels and Tires"
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "no known issues",
+     "quote": "Runs and Shifts Great"
+    },
+    {
+     "tick": "vin offered",
+     "quote": "Call me"
+    },
+    {
+     "tick": "suspension: lowered",
+     "quote": "Lowered"
+    },
+    {
+     "tick": "engine: works",
+     "quote": "Smog check done"
+    }
+   ]
+  },
+  "cost_usd": 0.0008828
+ },
+ {
+  "id": "fresh-10",
+  "round": "3",
+  "facts": {
+   "year": 2006,
+   "make": "Chrysler",
+   "model": "Pacifica",
+   "price_usd": 3300,
+   "miles": 128000,
+   "owners": null,
+   "vin": null,
+   "fuel": "gas",
+   "engine_litres": null,
+   "gearbox": "automatic",
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [
+    "rebuilt"
+   ],
+   "title_cause": null,
+   "seller": null,
+   "claims": [
+    "no_known_issues"
+   ],
+   "pressure": [],
+   "symptoms": [],
+   "parts": [
+    {
+     "part": "motor_mounts",
+     "state": "replaced"
+    },
+    {
+     "part": "brakes",
+     "state": "replaced"
+    },
+    {
+     "part": "tires",
+     "state": "works"
+    }
+   ],
+   "no_box": [
+    {
+     "topic": "history",
+     "quote": "title status: rebuilt"
+    },
+    {
+     "topic": "history",
+     "quote": "Registration is current 9/20/2017"
+    },
+    {
+     "topic": "condition",
+     "quote": "Exterior: is a 9 on a scale of 1 to 10 \"only because it has a couple of small unnoticeable marks\""
+    },
+    {
+     "topic": "condition",
+     "quote": "Interior: is a 9 on a scale of 1 to 10 \"interior is clean and no rips\""
+    },
+    {
+     "topic": "history",
+     "quote": "SMOGGED 1 week ago and a smog is good for 90 days"
+    },
+    {
+     "topic": "other",
+     "quote": "No oil leaks at all"
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "no known issues",
+     "quote": "No transmission issues or leaks"
+    },
+    {
+     "tick": "motor mounts: replaced",
+     "quote": "New motor mount"
+    },
+    {
+     "tick": "brakes: replaced",
+     "quote": "New brakes"
+    },
+    {
+     "tick": "tires: works",
+     "quote": "Good tires about 90% tred all the way around"
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "leak",
+     "quote": "No oil leaks at all"
+    },
+    {
+     "tick": "warning light",
+     "quote": "No check engine light on"
+    },
+    {
+     "tick": "air conditioning",
+     "quote": "A/C works excellent as well as the heater"
+    },
+    {
+     "tick": "no known issues",
+     "quote": "Basically everything works on the truck"
+    },
+    {
+     "tick": "inspection welcome",
+     "quote": "I'm pretty reasonable and easy to deal with if you have any questions just give me a call or text"
+    },
+    {
+     "tick": "cause minor collision",
+     "quote": "reason for the salvage title is because of a few small scratches on the bumper near the grill"
+    },
+    {
+     "tick": "sold by owner",
+     "quote": "Other comparable trucks range from $3000 to $6500 here on CL's I'm only asking $3300"
+    },
+    {
+     "tick": "sound system: works",
+     "quote": "Video system for the kids 6 disc DVD/CD changer"
+    }
+   ]
+  },
+  "cost_usd": 0.0013341
+ },
+ {
+  "id": "fresh-11",
+  "round": "3",
+  "facts": {
+   "year": 2005,
+   "make": "Lexus",
+   "model": "LS430",
+   "price_usd": 16500,
+   "miles": 65000,
+   "owners": 1,
+   "vin": null,
+   "fuel": "gas",
+   "engine_litres": 4.3,
+   "gearbox": "automatic",
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [
+    "clean"
+   ],
+   "title_cause": null,
+   "seller": "consignment",
+   "claims": [
+    "regular_maintenance"
+   ],
+   "pressure": [],
+   "symptoms": [],
+   "parts": [],
+   "no_box": [
+    {
+     "topic": "modification",
+     "quote": "Sport Suspension package"
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "title clean",
+     "quote": "clean title"
+    },
+    {
+     "tick": "regular maintenance",
+     "quote": "very well maintained!"
+    },
+    {
+     "tick": "sold by consignment",
+     "quote": "Vehicle is being sold on consignment with [name] at [dealer]."
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "title clean",
+     "quote": "one owner vehicle"
+    },
+    {
+     "tick": "inspection welcome",
+     "quote": "passed smog inspection"
+    }
+   ]
+  },
+  "cost_usd": 0.000754
+ },
+ {
+  "id": "fresh-12",
+  "round": "3",
+  "facts": {
+   "year": 2006,
+   "make": "Dodge",
+   "model": "Ram",
+   "price_usd": 24000,
+   "miles": 175000,
+   "owners": 1,
+   "vin": null,
+   "fuel": "diesel",
+   "engine_litres": 5.9,
+   "gearbox": "automatic",
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [
+    "clean"
+   ],
+   "title_cause": null,
+   "seller": "owner",
+   "claims": [],
+   "pressure": [],
+   "symptoms": [],
+   "parts": [
+    {
+     "part": "transmission",
+     "state": "repaired"
+    },
+    {
+     "part": "brakes",
+     "state": "replaced"
+    },
+    {
+     "part": "suspension",
+     "state": "repaired"
+    },
+    {
+     "part": "engine",
+     "state": "modified"
+    },
+    {
+     "part": "fuel_pump",
+     "state": "added"
+    },
+    {
+     "part": "brakes",
+     "state": "added"
+    },
+    {
+     "part": "sound_system",
+     "state": "modified"
+    }
+   ],
+   "no_box": [
+    {
+     "topic": "seller",
+     "quote": "Selling because I do not need a big truck any longer, downsizing."
+    },
+    {
+     "topic": "seller",
+     "quote": "call or text [name] at"
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "sold by owner",
+     "quote": "Original owner, over 50"
+    },
+    {
+     "tick": "title clean",
+     "quote": "title status: clean"
+    },
+    {
+     "tick": "transmission: repaired",
+     "quote": "Transmission re-built at a little over 100K miles"
+    },
+    {
+     "tick": "transmission: repaired",
+     "quote": "Trans re-build done using Goerend trans components"
+    },
+    {
+     "tick": "brakes: replaced",
+     "quote": "New brakes at 174K miles, slotted and drilled rotors"
+    },
+    {
+     "tick": "suspension: repaired",
+     "quote": "Front end rebuilt by [shop]"
+    },
+    {
+     "tick": "engine: modified",
+     "quote": "Upgraded air intake system"
+    },
+    {
+     "tick": "fuel pump: added",
+     "quote": "Air Dog fuel pump and filter setup"
+    },
+    {
+     "tick": "brakes: added",
+     "quote": "Pac-brake (engine brake)"
+    },
+    {
+     "tick": "sound system: modified",
+     "quote": "Upgraded stereo system"
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "regular maintenance",
+     "quote": "Serviced by [shop]"
+    },
+    {
+     "tick": "no known issues",
+     "quote": "Runs great."
+    }
+   ]
+  },
+  "cost_usd": 0.0014371000000000002
+ },
+ {
+  "id": "fresh-13",
+  "round": "3",
+  "facts": {
+   "year": 2011,
+   "make": "Chevrolet",
+   "model": "Cruze ECO",
+   "price_usd": 8125,
+   "miles": 70123,
+   "owners": null,
+   "vin": null,
+   "fuel": "gas",
+   "engine_litres": null,
+   "gearbox": "manual",
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [],
+   "title_cause": null,
+   "seller": "owner",
+   "claims": [],
+   "pressure": [],
+   "symptoms": [],
+   "parts": [
+    {
+     "part": "tires",
+     "state": "worn"
+    },
+    {
+     "part": "engine_computer",
+     "state": "modified"
+    }
+   ],
+   "no_box": [
+    {
+     "topic": "history",
+     "quote": "smogged tinted windows"
+    },
+    {
+     "topic": "history",
+     "quote": "registered until April 2018!"
+    },
+    {
+     "topic": "condition",
+     "quote": "fresh oil change"
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "sold by owner",
+     "quote": "Selling to get a bigger vehicle for family"
+    },
+    {
+     "tick": "tires: worn",
+     "quote": "tires have lost of tread"
+    },
+    {
+     "tick": "engine computer: modified",
+     "quote": "trifecta advantage (0-6 in high 6 range vs stock 8, on/off switch)"
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "no known issues",
+     "quote": "everything works"
+    },
+    {
+     "tick": "engine: repaired",
+     "quote": "fresh oil change"
+    }
+   ]
+  },
+  "cost_usd": 0.000903
+ },
+ {
+  "id": "fresh-14",
+  "round": "3",
+  "facts": {
+   "year": 2012,
+   "make": "Chevy",
+   "model": "Volt",
+   "price_usd": 10900,
+   "miles": 69464,
+   "owners": null,
+   "vin": null,
+   "fuel": "hybrid",
+   "engine_litres": null,
+   "gearbox": "automatic",
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [
+    "salvage"
+   ],
+   "title_cause": null,
+   "seller": null,
+   "claims": [
+    "no_known_issues",
+    "regular_maintenance"
+   ],
+   "pressure": [],
+   "symptoms": [],
+   "parts": [],
+   "no_box": [
+    {
+     "topic": "history",
+     "quote": "title status: salvage"
+    },
+    {
+     "topic": "history",
+     "quote": "I also have a Motor Vehicle Report."
+    },
+    {
+     "topic": "other",
+     "quote": "Text or call [name]:"
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "no known issues",
+     "quote": "Runs Perfect."
+    },
+    {
+     "tick": "regular maintenance",
+     "quote": "Well maintained and smoke free."
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "clean history report",
+     "quote": "Super clean interior and exterior."
+    },
+    {
+     "tick": "sold by owner",
+     "quote": "I purchased a new car and need space in my garage."
+    },
+    {
+     "tick": "off platform contact",
+     "quote": "Text or call [name]:"
+    }
+   ]
+  },
+  "cost_usd": 0.000972
+ },
+ {
+  "id": "fresh-15",
+  "round": "3",
+  "facts": {
+   "year": 2009,
+   "make": "Chevrolet",
+   "model": "Malibu",
+   "price_usd": 8000,
+   "miles": 90000,
+   "owners": null,
+   "vin": null,
+   "fuel": "gas",
+   "engine_litres": 3.6,
+   "gearbox": "automatic",
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [
+    "rebuilt"
+   ],
+   "title_cause": null,
+   "seller": null,
+   "claims": [
+    "no_known_issues",
+    "regular_maintenance"
+   ],
+   "pressure": [],
+   "symptoms": [],
+   "parts": [],
+   "no_box": [
+    {
+     "topic": "history",
+     "quote": "The vehicle is rebuilt from a prior owner"
+    },
+    {
+     "topic": "other",
+     "quote": "Serious buyers only."
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "no known issues",
+     "quote": "It runs great and has no mechanical issues."
+    },
+    {
+     "tick": "regular maintenance",
+     "quote": "but very well maintained."
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "title rebuilt",
+     "quote": "The vehicle is rebuilt from a prior owner but very well maintained."
+    }
+   ]
+  },
+  "cost_usd": 0.0010138
+ },
+ {
+  "id": "fresh-16",
+  "round": "3",
+  "facts": {
+   "year": 2009,
+   "make": "MINI",
+   "model": "Cooper",
+   "price_usd": 6900,
+   "miles": 89000,
+   "owners": null,
+   "vin": null,
+   "fuel": "gas",
+   "engine_litres": null,
+   "gearbox": "manual",
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [
+    "clean"
+   ],
+   "title_cause": null,
+   "seller": null,
+   "claims": [],
+   "pressure": [],
+   "symptoms": [],
+   "parts": [],
+   "no_box": [],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "title clean",
+     "quote": "Clean title, let's get you financed!"
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "sold by dealer",
+     "quote": "Check out our new 2009 mini Cooper."
+    }
+   ]
+  },
+  "cost_usd": 0.0006696000000000001
  }
 ]
