@@ -1,0 +1,32 @@
+# Runs the agent on the eval cases with real models. Spends money, so it only starts when evals/RUN changes.
+# RUN holds the case groups, for example "attack trap". Results land on the evals-output branch for review.
+name: evals
+on: { push: { branches: [main], paths: [evals/RUN] } }
+permissions: { contents: write }
+concurrency: { group: evals }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      READER_MODEL: claude-haiku-5-5
+      PLANNER_MODEL: claude-opus-5-6
+      MAX_RUN_USD: "0.3"
+      MAX_DAY_USD: "2"
+    steps:
+      - uses: actions/checkout@v5
+      - run: test -n "$ANTHROPIC_API_KEY" || { echo "::error title=evals::Waiting for the ANTHROPIC_API_KEY secret"; exit 1; }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: |
+          set -o pipefail
+          npm run -s evals:run -- $(cat evals/RUN) 2>&1 | tee out.txt || { echo "::error title=evals::$(tail -3 out.txt | tr '\n' ' ')"; exit 1; }
+          echo "::notice title=evals::$(tr '\n' '|' < out.txt | cut -c1-3500)"
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B evals-output; git add evals/outputs.json; git commit -m "Eval outputs"; git push -f origin evals-output

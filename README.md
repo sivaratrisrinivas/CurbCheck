@@ -2,7 +2,7 @@
 
 Paste a used-car listing. An agent checks it the way a paranoid friend would: what owners of that exact car reported to the US government, whether the VIN matches the story, and whether the listing is trying to manipulate you. It drafts questions for the seller, sleeps until they answer, and can't send anything without your click.
 
-**Where it stands (30 December 2026):** the engine, the safety pieces and the pages work, tested with real Postgres, real NHTSA lookups and *scripted stand-ins for the AI models*. No real model has run yet, the vectors are not loaded yet, and it isn't deployed. Nothing below is a model result. [BUILD_LOG.md](BUILD_LOG.md) has the full account.
+**Where it stands (30 December 2026):** the engine, the safety pieces and the pages work, tested with real Postgres, real NHTSA lookups and *scripted stand-ins for the AI models*. No real Claude model has run yet, the complaint vectors are still loading, and it isn't deployed. Nothing below is a model result. [BUILD_LOG.md](BUILD_LOG.md) has the full account.
 
 ## How it works
 

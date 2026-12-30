@@ -33,8 +33,13 @@ The biggest single car has 2,608 complaints (2018 Ram 2500) and the median car h
 ### Tests
 12 engine tests against real Postgres, 5 ingestion tests. AI models are scripted in all of them.
 
+### First real vectors
+- 1,000 newest complaints embedded with `embeddinggemma-2` and loaded into Neon: 194,310 tokens, about 30 neurons. All 1,000 vectors have length 1 and match their stored signs. "Sunroof shattered while driving", "battery drains overnight" and "brakes failed" each return complaints about exactly that.
+- 194 tokens a complaint, so 500,000 need about 97M tokens or 15,000 neurons: two free days.
+- A Cloudflare token limited to Workers AI can't look up its own account, so the account ID has to be a setting.
+
 ### Not done
-- Real vectors, the real search benchmark, and the five problem cars.
+- The rest of the vectors, the real search benchmark, and the five problem cars.
 - Any call to a real model: the ten attacks, cost per run, the judge.
 - 20 real listings and the 40 hand labels.
 - Deployment.
