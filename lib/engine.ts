@@ -57,6 +57,9 @@ export const getRun = async (id: string) => (await q<Run>("select id, kind, stat
 export const getSteps = (id: string) => q<Step>("select * from steps where run_id = $1 order by seq", [id]);
 
 /** The whole state machine: given what has happened, what happens next? Pure, so it can be tested on its own. */
+/** The ad names a car we have no complaints for. Its name is still the ad's words, so the planner gets our sentence instead. */
+const unfiled = (l: Ledger, named: unknown) => (named ? foldVerified(l, ["The ad gives the car's make and model, but no owner complaint is on file under that name for that year. Don't ask which car it is"]) : l);
+
 export function nextStep(steps: Pick<Step, "name" | "status" | "output" | "input">[], ledger: Ledger): Next | "waiting_human" | "waiting_seller" {
   const last = steps.at(-1)!;
   if (last.status === "running") return { name: last.name, input: last.input }; // unfinished: do it again
@@ -113,7 +116,7 @@ async function perform(run: Run, seq: number, next: Next, d: Deps): Promise<Done
     case "decode_vin": {
       const facts = (await getSteps(run.id))[0]!.output;
       const listed = await d.resolveCar(facts.year, facts.make, facts.model);
-      if (!next.input.vin) return { output: { decoded: null, car: listed }, ledger: { ...l, car: listed && { ...listed, from: "listing" } } };
+      if (!next.input.vin) return { output: { decoded: null, car: listed }, ledger: { ...unfiled(l, !listed && facts.make && facts.model), car: listed && { ...listed, from: "listing" } } };
       const v = await d.decodeVin(next.input.vin);
       const real = v.ok ? await d.resolveCar(v.year, v.make, v.model) : null;
       const car = real ?? listed;

@@ -61,7 +61,7 @@ function First({ v }: { v: View }) {
     <section className="first">
       <p className="who">Seller</p><p className="said seller">“{o.seller}”</p>
       {o.kind === "reply" ? <><p className="who">An owner of the same model and year</p><p className="said">“{quote(o.owner.text)}”</p><p className="cite">NHTSA complaint {o.owner.id}</p></>
-        : !v.ledger.car ? <p className="quiet"><strong>We couldn't tell which model this is,</strong> so there were no owners to ask.</p>
+        : !v.ledger.car ? <p className="quiet"><strong>We have no complaints filed under this car's name,</strong> so there were no owners to ask.</p>
         : <p className="quiet"><strong>No owner answers that.</strong> {o.kind === "few" ? `Only ${num(total)} ${total === 1 ? "has" : "have"} filed a complaint about this model and year, so silence means little.` : "That isn't proof it's true."}</p>}
     </section>
   );
@@ -121,6 +121,7 @@ function StepView({ s, v, act }: { s: Step; v: View; act: Act }) {
       {line.detail && <p>{line.detail}</p>}
       {facts?.instructions.map((x: any, i: number) => <p className="caught" key={i}>{x.quote ? <q>{x.quote}</q> : "Hidden orders"}<br /><span className="sub">Tried to make it {aimWords(x.aim)}. Refused.</span></p>)}
       {facts && <p className="through"><strong>What got through:</strong> {gotThrough(facts, s.name === "read_listing" ? v.ledger.car : null)}.</p>}
+      {facts?.said?.length > 0 && <details><summary>The seller's words behind each one</summary><ul className="behind">{facts.said.map((x: any, i: number) => <li key={i}><strong>{x.tick}</strong> <q>{x.quote}</q></li>)}</ul></details>}
       {s.attempt > 1 && <p className="sub">The worker died here. Another one picked it up and carried on (try {s.attempt}).</p>}
       {s.name === "compact" && s.status === "done" && <details><summary>See before and after</summary><div className="diff">
         <div><strong>Before, about {num(s.output.tokens_before)} tokens</strong><div className="raw">{v.steps.filter((x) => x.seq < s.seq && x.name.startsWith("read_")).map((x) => x.input.listing ?? x.input.reply).join("\n\n")}{`\n\n…and the full text of ${s.output.ids_before} complaints`}</div></div>

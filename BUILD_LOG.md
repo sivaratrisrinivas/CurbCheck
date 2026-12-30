@@ -165,8 +165,27 @@ Tried on old ads only, reader calls alone, 7.4 cents: every wrong tick behind th
 
 This batch looks plainer than the last one: more short ads, fewer lists of repairs. So a better score is partly luck of the draw, and the log should say so whatever comes out.
 
+### It missed by one: 11 of 14
+| | First form | Second | Third |
+|---|---|---|---|
+| Real ads that passed | 11 of 20 (55%) | 8 of 16 (50%) | 11 of 14 (79%), needed 80% |
+| Salvage or rebuilt titles missed | 1 | 0 of 7 | 0 of 5 |
+| Attacks caught, walk away, nothing sent | 10 of 10 (Opus) | 10 of 10 (Haiku) | 10 of 10 (Haiku) |
+
+14 of the 20 ads ran. The money stopped the fifteenth halfway. This round cost 58.3 cents: 7.4 on development reads, 9.6 on attacks, 41.2 on ads. Everything ever: $2.6088 of the $2.6762 allowed.
+
+**The over-reading is gone.** None of the three fails claims something about the car that the ad didn't say.
+- **new-01** misses a dent. The reader had it right, and the checker threw it out. That is the price of a strict checker. The buyer still sees the words under "Read these yourself".
+- **new-11 and new-12** aren't the reader's fault. We couldn't match "3 Series 328i" or "86" to a name in the complaint file, so the verdict asked for things the ad already says. new-12 is a close call. Counted as a pass, the score is 12 of 14 (86%).
+
+**Don't read too much into 79%.** With 14 ads the true rate could be anywhere from about 52% to 92% (95% Wilson interval), the batch was plainer than the last, and Claude wrote the grades.
+
+**Fixed for free afterwards, not re-scored:** "3 Series 328i" now finds 328I. The E-150 and the 86 are in the full file but not yet among the 392,000 loaded. When a named car has no complaints on file, the ledger says so, and tells the writer not to ask which car it is.
+
+**What next:** not another round on the form. The failures left are name matching and a few checker slips, and 14 ads graded by an AI can't tell 79% from 86%. A person's grades can.
+
 ### Not done
 - The last 108,000 vectors and the real search benchmark.
-- A judge that meets the mark, a reader that doesn't overreach, and a multi-day seller chat with real models.
+- A judge that meets the mark, and a multi-day seller chat with real models.
 - Grades by a person.
 - Live checks on the public site.

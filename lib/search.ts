@@ -10,6 +10,7 @@ const FILTER = "make = $1 and model = any($2) and year = $3";
 /** Turn loose words ("f150", "328i xDrive") into the exact names NHTSA files under. Unknown names become null. */
 export async function resolveCar(year: number | null, make: string | null, model: string | null): Promise<Car | null> {
   if (!year || !make || !model) return null;
+  model = model.replace(/^\s*[1-8z][\s-]*series\s+(?=[a-z]?\d)/i, ""); // "3 Series 328i" is filed as 328I
   const rows = await q<{ make: string; model: string; exact: boolean }>(
     `with want as (select upper(regexp_replace($2, '[^A-Za-z0-9]', '', 'g')) k, upper(regexp_replace($1, '[^A-Za-z0-9]', '', 'g')) mk),
      have as (select distinct c.make, c.model, regexp_replace(c.model, '[^A-Z0-9]', '', 'g') k from complaints c, want

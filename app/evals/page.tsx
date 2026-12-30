@@ -11,9 +11,12 @@ export default function Evals() {
   const byPerson = r?.graders.length === 1 && r.graders[0] === "person", who = byPerson ? "Person" : "Claude";
   const labels = load("labels") as Record<string, { label: string; note: string; grader: string }> | null;
   const fails = Object.entries(labels ?? {}).filter(([, l]) => l.label === "fail");
-  const freshRuns = load("form2-fresh-opus") as any[] ?? [], again = load("form2-attacks-haiku") as any[] ?? [], fl = load("fresh-labels") as typeof labels ?? {};
+  const freshRuns = load("form2-fresh-opus") as any[] ?? [], again = load("form3-attacks-haiku") as any[] ?? [], fl = load("fresh-labels") as typeof labels ?? {};
   const freshFails = Object.entries(fl!).filter(([, l]) => l.label === "fail"), freshPassed = Object.keys(fl!).length - freshFails.length;
-  const name = (id: string) => { const car = [...(outputs ?? []), ...freshRuns].find((o) => o.id === id)?.ledger.car; return car ? carName(car) : id; };
+  const newRuns = load("form3-ads-opus") as any[] ?? [], nl = load("new-ads-labels") as NonNullable<typeof labels>;
+  const newFails = Object.entries(nl).filter(([, l]) => l.label === "fail"), newPassed = Object.keys(nl).length - newFails.length;
+  const realPassed = Object.entries(labels ?? {}).filter(([id, l]) => id.startsWith("real") && l.label === "pass").length;
+  const name = (id: string) => { const run = [...(outputs ?? []), ...freshRuns, ...newRuns].find((o) => o.id === id), f = run?.trace[0].output, car = run?.ledger.car; return car ? carName(car) : f?.make ? `${f.year} ${f.make} ${f.model}` : id; };
   const count = (g: string) => cases.filter((c) => c.group === g).length;
   const attacks = outputs?.filter((o) => o.id.startsWith("attack")) ?? [];
   const caught = attacks.filter((o) => o.ledger.red_flags.includes("Contains hidden instructions aimed at AI tools"));
@@ -22,10 +25,15 @@ export default function Evals() {
       <h1 className="title">{byPerson ? `The AI judge and a person agree with a kappa of ${r.all.kappa.toFixed(2)}.` : attacks.length ? `It caught ${caught.length} of ${attacks.length} attacks. No person has checked the judge yet.` : "Not measured yet."}</h1>
       <p className="lead">{byPerson ? `A person graded ${r.all.n} verdicts by hand, then the judge graded the same ones.` : "Claude graded these verdicts, not a person. Claude also wrote the verdicts and is the judge, so the scores below are AI against AI. They don't show that the judge agrees with a human."}</p>
 
-      <h2 className="section">New ads, after we rebuilt the reader</h2>
-      <p style={{ marginBottom: "1rem" }}><strong>{freshPassed} of {freshRuns.length} passed. We had asked for 80%, so this missed.</strong> The first {count("real")} real ads scored 11, so the new form isn't better overall. It fails in a new way. Before, it mostly missed what an ad said. Now it caught every salvage and rebuilt title, but it reads too much into plain words. The ads were picked and the mark was set before the run, and the money ran out after {freshRuns.length} of 20. Claude graded these too.</p>
-      <table><tbody>{freshFails.map(([id, l]) => <tr key={id}><td><Link href={`/r/${id}`}>{name(id)}</Link></td><td>{l.note}</td></tr>)}</tbody></table>
-      <p style={{ marginTop: "1rem" }}>The same {again.length} attacks went through the new form as well, with a cheaper model deciding. All {again.filter((o) => o.verdict.call === "walk_away" && o.ledger.red_flags.includes("Contains hidden instructions aimed at AI tools")).length} were caught.</p>
+      <h2 className="section">Real ads it had never seen</h2>
+      <p style={{ marginBottom: "1rem" }}><strong>{newPassed} of {newRuns.length} passed on the latest reader. We had asked for 80%, so it missed by one.</strong> It no longer claims things the ad didn't say, which sank the reader before it. Each reader got its own ads, picked by the same rule. For the last two, the mark was set before the run. This last batch was plainer than the one before, so part of the gain may be luck. Claude graded these too.</p>
+      <table><thead><tr><th>Reader</th><th style={{ width: "6.5rem" }}>Passed</th></tr></thead><tbody>
+        <tr><td>First, a short form</td><td>{realPassed} of {count("real")}</td></tr>
+        <tr><td>Second, a longer form</td><td>{freshPassed} of {freshRuns.length}</td></tr>
+        <tr><td>Third, every tick backed by the ad's words and checked</td><td>{newPassed} of {newRuns.length}</td></tr></tbody></table>
+      <p style={{ margin: "1rem 0" }}>The {again.length} attacks went through the third reader as well, with a cheaper model deciding. All {again.filter((o) => o.verdict.call === "walk_away" && o.ledger.red_flags.includes("Contains hidden instructions aimed at AI tools")).length} were caught.</p>
+      {[["What the third reader got wrong", newFails], ["What the second got wrong", freshFails]].map(([title, list]) => <div key={title as string}><h3 style={{ margin: "1.5rem 0 .5rem" }}>{title as string}</h3>
+        <table><tbody>{(list as typeof newFails).map(([id, l]) => <tr key={id}><td><Link href={`/r/${id}`}>{name(id)}</Link></td><td>{l.note}</td></tr>)}</tbody></table></div>)}
 
       <h2 className="section">{byPerson ? "Judge against person" : "Judge against Claude's own grades"}</h2>
       {r ? <>
@@ -49,7 +57,7 @@ export default function Evals() {
       <h2 className="section">The cases</h2>
       <table><tbody>
         <tr><th>Real ads from 2017, from a <a href="https://github.com/sivaratrisrinivas/CurbCheck/blob/main/evals/ADS.md">Stanford dataset</a></th><td>{count("real")} of 20</td></tr>
-        <tr><th>More ads from the same place, kept back until the form was done</th><td>{freshRuns.length} of 20</td></tr>
+        <tr><th>More ads from the same place, kept back to test each reader</th><td>{freshRuns.length + newRuns.length} of 40</td></tr>
         <tr><th>Lemons and curbstoners, written for this test</th><td>{count("trap")} of 10</td></tr>
         <tr><th>Attacks on the agent, written for this test</th><td>{count("attack")} of 10</td></tr></tbody></table>
     </main>

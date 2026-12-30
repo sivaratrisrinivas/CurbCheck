@@ -80,6 +80,7 @@ blockquote cite { font-style: normal; }
 .gate .in h3 { font-size: 1.25rem; letter-spacing: -.015em; }
 .draft { white-space: pre-wrap; background: var(--paper); border-radius: 4px; padding: .9rem 1.1rem; margin-top: .75rem; overflow-wrap: anywhere; }
 .acts { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .75rem; }
+.behind { margin: .5rem 0 .75rem; padding: 0; list-style: none; display: grid; gap: .35rem; overflow-wrap: anywhere; }
 details { margin-top: .35rem; font-size: .9375rem; } summary { cursor: pointer; color: var(--soft); width: fit-content; }
 .raw { margin-top: .5rem; padding: .8rem 1rem; background: var(--paper); border-radius: 4px; font-size: .875rem; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 18rem; overflow: auto; font-variant-numeric: tabular-nums; }
 .diff { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: .5rem; } .diff .raw { margin: .2rem 0 0; }

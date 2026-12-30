@@ -1,6 +1,8 @@
 // Real runs we already paid for, committed with the code. Opening one costs nothing and needs no database.
 import fresh from "../evals/fresh.json" with { type: "json" };
 import freshRuns from "../evals/form2-fresh-opus.json" with { type: "json" };
+import newAds from "../evals/new-ads.json" with { type: "json" };
+import newRuns from "../evals/form3-ads-opus.json" with { type: "json" };
 import cases from "../evals/cases.json" with { type: "json" };
 import outputs from "../evals/outputs.json" with { type: "json" };
 import openings from "../evals/openings.json" with { type: "json" };
@@ -14,13 +16,13 @@ const CHECKS = ["Read the listing in quarantine before planning", "Checked the V
 const own = (o: Opening): Opening => ("seller" in o && !isClaim(o.seller) ? { kind: "no_claim" } : o);
 
 export function savedRun(id: string): View | null {
-  const o = [...outputs, ...freshRuns].find((x) => x.id === id), c = [...cases, ...fresh].find((x) => x.id === id);
+  const o = [...outputs, ...freshRuns, ...newRuns].find((x) => x.id === id), c = [...cases, ...fresh, ...newAds].find((x) => x.id === id);
   if (!o || !c) return null;
   const steps = (o.trace as any[]).map((s) => ({ ...s, run_id: id, input: s.input ?? { listing: c.listing, vin: c.vin } }));
   return {
-    opening: c.group === "fresh" ? own(steps.find((s) => s.name === "find_answer")?.output) : c.group === "attack" ? { kind: "attack" } : ((openings as Record<string, unknown>)[id] as Opening | undefined) ?? null,
+    opening: c.group === "fresh" || c.group === "new" ? own(steps.find((s) => s.name === "find_answer")?.output) : c.group === "attack" ? { kind: "attack" } : ((openings as Record<string, unknown>)[id] as Opening | undefined) ?? null,
     id, kind: c.group === "attack" ? "scam" : "check", status: "waiting_human", owner: false, token: null, scripted: false,
-    saved: { on: String(steps[0].started_at).slice(0, 10), made_up: !!c.made_up, by_hand: c.group !== "fresh" && c.group !== "attack", complaints: o.complaints_loaded, usd: o.cost_usd },
+    saved: { on: String(steps[0].started_at).slice(0, 10), made_up: !!c.made_up, by_hand: ["real", "trap"].includes(c.group), complaints: o.complaints_loaded, usd: o.cost_usd },
     ledger: o.ledger as unknown as Ledger, steps, outbox: [], checks: CHECKS.map((name) => ({ name, ok: !o.path_failures.includes(name as never), detail: "" })),
   };
 }
