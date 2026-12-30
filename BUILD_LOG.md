@@ -31,7 +31,7 @@ The biggest single car has 2,608 complaints (2018 Ram 2500) and the median car h
 - A test that removes the outbox's unique key and repeats the crash sends **two** messages. That is how we know the kill test can fail.
 
 ### Tests
-15 engine tests against real Postgres, 3 tests of the small pure parts, 5 ingestion tests. AI models are scripted in all of them.
+15 engine tests against real Postgres, 4 tests of the small pure parts, 5 ingestion tests. AI models are scripted in all of them.
 
 ### First real vectors
 - 1,000 newest complaints embedded with `embeddinggemma-2` and loaded into Neon: 194,310 tokens, about 30 neurons. All 1,000 vectors have length 1 and match their stored signs. "Sunroof shattered while driving", "battery drains overnight" and "brakes failed" each return complaints about exactly that.
@@ -63,9 +63,11 @@ One plain-words query each, top 10, against how common the words are among all o
 - The replay is a road: a lane down the side, red where an attack was caught, and a striped barrier where the agent needs a click.
 - Saved real runs are committed as JSON and served without a database, so the site can be public before there is any budget for live checks.
 - Grades stay in the grader's browser and are copied out as text. No login, no table.
+- The rule list only ticks what happened. A check given no VIN, or one that never packed its memory, says so instead.
+- Live since 30 December 2026 at https://curbcheck-five.vercel.app, on Vercel's free plan with no keys set. Pushes to main redeploy it.
 
 ### Not done
 - The last 108,000 vectors and the real search benchmark.
 - The judge, and a real multi-day seller chat with real models.
 - 20 real listings and the 40 hand labels.
-- Deployment.
+- Live checks on the public site.

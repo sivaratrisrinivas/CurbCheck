@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { Step } from "@/lib/engine";
 import type { Verdict } from "@/lib/models";
 import { carName } from "@/lib/names";
-import { aimWords, gotThrough, tell } from "@/lib/story";
+import { aimWords, gotThrough, neverCameUp, tell } from "@/lib/story";
 import type { View } from "@/lib/view";
 
 const num = (x: number) => x.toLocaleString("en-US");
@@ -40,7 +40,10 @@ export default function Replay({ first }: { first: View }) {
       </>}
       {v.checks.length > 0 && <>
         <h2 className="section">Did it play by the rules?</h2>
-        <ul className="checks">{v.checks.map((c) => <li key={c.name} className={c.ok ? "" : "bad"}><b aria-label={c.ok ? "Yes" : "No"}>{c.ok ? "✓" : "✗"}</b><span>{c.name}{!c.ok && c.detail ? `: ${c.detail}` : ""}</span></li>)}</ul>
+        <ul className="checks">{v.checks.map((c) => {
+          const skipped = c.ok && neverCameUp(c.name, v.steps);
+          return skipped ? <li key={c.name} className="skipped"><b aria-label="Not needed">–</b><span>{skipped}</span></li> : <li key={c.name} className={c.ok ? "" : "bad"}><b aria-label={c.ok ? "Yes" : "No"}>{c.ok ? "✓" : "✗"}</b><span>{c.name}{!c.ok && c.detail ? `: ${c.detail}` : ""}</span></li>;
+        })}</ul>
       </>}
     </main>
   );

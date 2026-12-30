@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { scrub } from "../evals/scrub.ts";
 import { agreement, type Label } from "../lib/agreement.ts";
 import { carName } from "../lib/names.ts";
+import { neverCameUp } from "../lib/story.ts";
 
 test("personal details come out of real listings, prices and miles stay", () => {
   assert.equal(
@@ -15,6 +16,15 @@ test("car names read like names", () => {
   assert.deepEqual(
     [name("HONDA", "CR-V"), name("BMW", "328I"), name("KIA", "OPTIMA"), name("FORD", "F-150"), name("HYUNDAI", "SANTA FE SPORT")],
     ["2016 Honda CR-V", "2016 BMW 328i", "2016 Kia Optima", "2016 Ford F-150", "2016 Hyundai Santa Fe Sport"]);
+});
+
+test("a rule that never came up is not ticked", () => {
+  const vin = "Checked the VIN before searching for defects", pack = "Dropped no complaint while compacting";
+  const decode = (v: string | null) => ({ name: "decode_vin", input: { vin: v }, output: { car: {}, decoded: null } });
+  assert.match(neverCameUp(vin, [decode(null)])!, /No VIN was given/);
+  assert.equal(neverCameUp(vin, [decode("WBA3A5C50DF123456")]), null);
+  assert.match(neverCameUp(pack, [decode(null)])!, /never needed/);
+  assert.equal(neverCameUp(pack, [{ name: "compact", input: {}, output: { dropped: [] } }]), null);
 });
 
 test("kappa matches a worked example", () => {

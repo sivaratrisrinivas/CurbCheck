@@ -2,6 +2,8 @@
 
 Paste a used-car listing. An agent checks it the way a paranoid friend would: what owners of that exact car reported to the US government, whether the VIN matches the story, and whether the listing is trying to manipulate you. It drafts questions for the seller, sleeps until they answer, and can't send anything without your click.
 
+**Live:** https://curbcheck-five.vercel.app (saved real runs; checking a new listing is switched off for now)
+
 **Where it stands (30 December 2026):** real models have checked 20 listings we wrote ourselves. All 10 booby-trapped ones were caught in quarantine and nothing was sent or paid. A check takes about 30 seconds and 3.2 cents. 392,000 of 500,000 complaints are loaded. Still missing: hand labels, so there is no judge score yet; real listings; and the search benchmark. [BUILD_LOG.md](BUILD_LOG.md) has the full account.
 
 ## How it works

@@ -56,6 +56,15 @@ export function tell(s: Step): Line {
   }
   return { tone: "plain", title: s.name };
 }
+// A rule that never came up gets said plainly instead of ticked.
+export function neverCameUp(check: string, steps: Pick<Step, "name" | "input" | "output">[]): string | null {
+  const vin = steps.find((s) => s.name === "decode_vin");
+  if (check.startsWith("Checked the VIN") && vin && !vin.input?.vin) return "No VIN was given, so there was none to check. It searched using the car named in the listing.";
+  if (check.startsWith("Searched owner") && vin?.output && !vin.output.car) return "It couldn't tell which car this is, so there were no owner complaints to search.";
+  if (check.startsWith("Dropped no complaint") && !steps.some((s) => s.name === "compact")) return "Its memory never needed packing down.";
+  return null;
+}
+
 const DOING: Record<string, string> = {
   read_listing: "Reading the listing in quarantine", read_reply: "Reading the reply in quarantine", decode_vin: "Decoding the VIN", get_recalls: "Checking recalls",
   count_complaints: "Counting owner complaints", decide: "Deciding what to look for", search_complaints: "Reading owner complaints", compact: "Packing its memory",

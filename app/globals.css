@@ -76,7 +76,7 @@ details { margin-top: .35rem; font-size: .9375rem; } summary { cursor: pointer; 
 .raw { margin-top: .5rem; padding: .8rem 1rem; background: var(--paper); border-radius: 4px; font-size: .875rem; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 18rem; overflow: auto; font-variant-numeric: tabular-nums; }
 .diff { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: .5rem; } .diff .raw { margin: .2rem 0 0; }
 .reply textarea { display: block; width: 100%; min-height: 6rem; padding: .8rem 1rem; background: var(--paper); border: 2px solid var(--ink); border-radius: 4px; margin: .5rem 0 .6rem; }
-.checks { display: grid; gap: .35rem; } .checks li { display: grid; grid-template-columns: 1.6rem 1fr; } .checks b { color: var(--go); } .checks .bad, .checks .bad b { color: var(--stop); font-weight: 700; }
+.checks { display: grid; gap: .35rem; } .checks li { display: grid; grid-template-columns: 1.6rem 1fr; } .checks b { color: var(--go); } .checks .skipped, .checks .skipped b { color: var(--soft); } .checks .bad, .checks .bad b { color: var(--stop); font-weight: 700; }
 .working h3::after { content: "…"; } 
 @media (prefers-reduced-motion: no-preference) { .working h3 { animation: wait 1.4s ease-in-out infinite alternate; } @keyframes wait { to { opacity: .45; } } }
 
