@@ -11,7 +11,7 @@ The file is tab-delimited UTF-8 with no header and one row per *component*, so o
 several times. We fold those into one row per ODI number. Fields: https://static.nhtsa.gov/odi/ffdd/cmpl/CMPL.txt
 
 EMBED_PROVIDER picks who makes the vectors; lib/embed.ts must use the same one.
-  cloudflare  @cf/google/embeddinggemma-2     CLOUDFLARE_AI_TOKEN
+  cloudflare  @cf/google/embeddinggemma-2     CLOUDFLARE_AI_TOKEN, CLOUDFLARE_ACCOUNT_ID
   standin     word hashing, no model at all, for testing the plumbing on a local database only
 """
 import argparse, hashlib, json, os, re, sys, threading, time, urllib.error, urllib.request, zipfile
@@ -72,11 +72,11 @@ class OutOfQuota(Exception):
     pass
 
 
-def call(url, body=None, tries=6):
+def call(url, body, tries=6):
     headers = {"authorization": f"Bearer {os.environ['CLOUDFLARE_AI_TOKEN']}", "content-type": "application/json", "user-agent": "curbcheck-ingest"}
     for attempt in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, body and json.dumps(body).encode(), headers), timeout=90) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, json.dumps(body).encode(), headers), timeout=90) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8", "replace")[:300]
@@ -91,13 +91,11 @@ def call(url, body=None, tries=6):
 
 
 def cloudflare():
-    api = "https://api.cloudflare.com/client/v4/accounts"
-    account = os.environ.get("CLOUDFLARE_ACCOUNT_ID") or (call(api).get("result") or [{}])[0].get("id")
-    if not account:
-        sys.exit("Cloudflare did not say which account this token belongs to; set CLOUDFLARE_ACCOUNT_ID")
+    # A token limited to Workers AI can't look its own account up, so the ID is a setting.
+    api = f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CLOUDFLARE_ACCOUNT_ID']}"
 
     def embed(texts):
-        r = call(f"{api}/{account}/ai/run/@cf/google/embeddinggemma-2", {"input": texts, "dimensions": DIMS})
+        r = call(f"{api}/ai/run/@cf/google/embeddinggemma-2", {"input": texts, "dimensions": DIMS})
         r = r.get("result", r)
         return [d["embedding"] for d in sorted(r["data"], key=lambda d: d["index"])], r["usage"]["prompt_tokens"]
     return embed

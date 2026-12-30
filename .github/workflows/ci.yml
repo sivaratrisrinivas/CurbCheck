@@ -13,8 +13,8 @@ jobs:
         options: --health-cmd pg_isready --health-interval 2s --health-timeout 3s --health-retries 15
     env: { DATABASE_URL: "postgres://postgres:dev@localhost:5432/curbcheck_test" }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run typecheck

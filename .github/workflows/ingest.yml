@@ -14,15 +14,17 @@ jobs:
     env:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Are the secrets there?
         id: ready
         run: |
-          if [ -n "$DATABASE_URL" ] && [ -n "$CLOUDFLARE_AI_TOKEN" ]; then echo "yes=1" >> "$GITHUB_OUTPUT"
-          else echo "::notice title=ingest::Waiting for the DATABASE_URL and CLOUDFLARE_AI_TOKEN secrets"; fi
+          missing=""
+          for name in DATABASE_URL CLOUDFLARE_AI_TOKEN CLOUDFLARE_ACCOUNT_ID; do [ -n "${!name}" ] || missing="$missing $name"; done
+          if [ -z "$missing" ]; then echo "yes=1" >> "$GITHUB_OUTPUT"; else echo "::notice title=ingest::Waiting for these secrets:$missing"; fi
       - if: steps.ready.outputs.yes
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with: { python-version: "3.13" }
       - if: steps.ready.outputs.yes
         run: |

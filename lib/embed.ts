@@ -17,18 +17,8 @@ async function post(url: string, token: string | undefined, body: unknown) {
   return r.json() as Promise<any>;
 }
 
-/** The token belongs to one account, so ask Cloudflare which instead of needing another setting. */
-let account: Promise<string> | undefined;
-const accountId = () => (account ??= (async () => {
-  if (process.env.CLOUDFLARE_ACCOUNT_ID) return process.env.CLOUDFLARE_ACCOUNT_ID;
-  const r = await fetch("https://api.cloudflare.com/client/v4/accounts", { headers: { authorization: `Bearer ${process.env.CLOUDFLARE_AI_TOKEN}` }, signal: AbortSignal.timeout(20_000) });
-  const id = (await r.json())?.result?.[0]?.id;
-  if (!id) { account = undefined; throw new Error("Cloudflare did not say which account this token belongs to; set CLOUDFLARE_ACCOUNT_ID"); }
-  return id as string;
-})());
-
 async function cloudflare(text: string): Promise<number[]> {
-  const r = await post(`https://api.cloudflare.com/client/v4/accounts/${await accountId()}/ai/run/@cf/google/embeddinggemma-2`,
+  const r = await post(`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/ai/run/@cf/google/embeddinggemma-2`,
     process.env.CLOUDFLARE_AI_TOKEN, { input: [`task: search result | query: ${text}`], dimensions: DIMS });
   return (r.result ?? r).data[0].embedding;
 }

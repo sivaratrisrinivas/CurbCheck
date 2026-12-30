@@ -24,6 +24,8 @@ def say(title, text):
 
 
 with psycopg.connect(os.environ["DATABASE_URL"]) as db:
+    if not db.execute("select 1 from complaints limit 1").fetchone():
+        raise SystemExit("Nothing is loaded yet.")
     one = lambda sql, *a: db.execute(sql, a).fetchone()
     n, vecs, agree, norm, distinct, lo, hi = one(
         """select count(*), count(vec), count(*) filter (where bits = binary_quantize(vec)::bit(256)),
