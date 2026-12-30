@@ -123,6 +123,12 @@ A salvage title is also found by plain code, because it matters too much to rest
 
 The 40 cases so far are development cases from here on.
 
+### The first word goes to an owner
+Every result now opens with the seller's own sentence and one owner's reply to it. A second reader with no tools pairs them, after the verdict is written. Code then finds both quotes in their sources letter for letter and widens them to whole sentences, so a cut can't flip a meaning. Neither quote goes to the planner or the ledger.
+- An ad that gives orders doesn't get the first word. The page opens with what it tried to do.
+- With no matching owner, or fewer than 15 complaints on file, the page says silence isn't proof.
+- For the 40 runs saved before this, the pairs were picked by hand afterwards, and each page says so. 12 have a reply, 9 have a claim nobody answers, 9 make no claim, and 10 are attacks.
+
 ### Not done
 - The last 108,000 vectors and the real search benchmark.
 - A judge that meets the mark, the better reader form, and a multi-day seller chat with real models.

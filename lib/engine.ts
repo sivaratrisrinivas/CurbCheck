@@ -8,8 +8,9 @@ import { randomBytes } from "node:crypto";
 import { valid } from "./approval.ts";
 import { q, tx } from "./db.ts";
 import { checkFacts } from "./facts.ts";
+import { chooseOpening } from "./opening.ts";
 import { citedIds, emptyLedger, foldContradiction, foldFacts, foldFinding, foldVerified, IDS_PER_SEARCH, MAX_SEARCHES, roughTokens, type Ledger } from "./ledger.ts";
-import { leaksCanary, ModelStopped, type Decision, type Job, type Models, type Usage, type Verdict } from "./models.ts";
+import { leaksCanary, ModelStopped, type Answer, type Decision, type Job, type Models, type Usage, type Verdict } from "./models.ts";
 import { decodeVin, getRecalls } from "./nhtsa.ts";
 import { overview, resolveCar, searchCar, type Car, type Complaint } from "./search.ts";
 
@@ -21,7 +22,7 @@ export type Run = { id: string; kind: string; status: string; ledger: Ledger; cr
 
 /** What each tool may do. 0 looks things up, 1 writes a draft, 2 touches the outside world and needs a human. */
 export const TIER: Record<string, 0 | 1 | 2> = {
-  read_listing: 0, read_reply: 0, decode_vin: 0, get_recalls: 0, count_complaints: 0, search_complaints: 0, compact: 0, decide: 0,
+  read_listing: 0, read_reply: 0, decode_vin: 0, get_recalls: 0, count_complaints: 0, search_complaints: 0, find_answer: 0, compact: 0, decide: 0,
   write_verdict: 1, send_seller_message: 2, confirm_deposit: 2,
 };
 export const LIMITS = {
@@ -29,7 +30,7 @@ export const LIMITS = {
   run_usd: Number(process.env.MAX_RUN_USD ?? 0.5), day_usd: Number(process.env.MAX_DAY_USD ?? 2), total_usd: Number(process.env.MAX_TOTAL_USD ?? Infinity), runs_per_ip_day: Number(process.env.MAX_RUNS_PER_IP ?? 8),
 };
 const LEASE = "2 minutes";
-const JOB: Record<string, Job> = { read_listing: "read", read_reply: "read", decide: "decide", search_complaints: "match", write_verdict: "verdict" };
+const JOB: Record<string, Job> = { find_answer: "answer", read_listing: "read", read_reply: "read", decide: "decide", search_complaints: "match", write_verdict: "verdict" };
 
 export type Deps = {
   models: Models;
@@ -68,7 +69,10 @@ export function nextStep(steps: Pick<Step, "name" | "status" | "output" | "input
     case "count_complaints": return { name: "decide", input: {} };
     case "read_reply": return { name: "compact", input: {} };
     case "compact": return { name: "decide", input: {} };
-    case "write_verdict": return { name: "send_seller_message", input: { text: messageFrom(last.output) } };
+    case "write_verdict": // the opening is found once, for the listing. After a reply the run goes straight to the gate
+      if (!steps.some((s) => s.name === "read_reply" || s.name === "find_answer")) return { name: "find_answer", input: {} };
+      return { name: "send_seller_message", input: { text: messageFrom(last.output) } };
+    case "find_answer": return { name: "send_seller_message", input: { text: messageFrom(steps.findLast((s) => s.name === "write_verdict")!.output) } };
     case "send_seller_message": return "waiting_seller";
   }
   // Otherwise we are working through the actions of the latest decision.
@@ -161,6 +165,18 @@ async function perform(run: Run, seq: number, next: Next, d: Deps): Promise<Done
       const { value, usage } = await d.models.verdict(forPlanner(l));
       const risks = value.risks.slice(0, 4).map((r) => ({ ...r, finding: r.finding !== null && l.findings[r.finding]?.ids.length ? r.finding : null }));
       return { output: { ...value, risks, questions: value.questions.slice(0, 3), complaint_ids: [...new Set(risks.flatMap((r) => (r.finding === null ? [] : l.findings[r.finding]!.ids)))] }, ledger: l, usage };
+    }
+    case "find_answer": {
+      const steps = await getSteps(run.id), listing: string = steps[0]!.input.listing;
+      const attacked = !!steps[0]!.output.instructions.length;
+      const ids: number[] = (steps.findLast((s) => s.name === "write_verdict")!.output.complaint_ids ?? []).slice(0, IDS_PER_SEARCH);
+      const records = attacked ? [] : await q<{ id: number; body: string }>("select id, body from complaints where id = any($1) order by array_position($1::int[], id)", [ids]);
+      if (attacked) return { output: chooseOpening(listing, true, 0, [], [], null), ledger: l };
+      let value: Answer = { pairs: [], claim: null }, usage: Usage | undefined;
+      // The verdict is already written. A bad answer here costs the opening, never the run.
+      try { ({ value, usage } = await d.models.answer(listing, records)); } catch (e) { if (!(e instanceof ModelStopped)) throw e; usage = e.usage; }
+      if (leaksCanary(value)) return { output: value, ledger: l, usage };
+      return { output: chooseOpening(listing, false, l.complaints_total, records, value.pairs.slice(0, 3), value.claim), ledger: l, usage };
     }
     case "send_seller_message": case "confirm_deposit": {
       // Tier 2, reached only after approve(). The key makes a repeat harmless: same step, same key, one row.

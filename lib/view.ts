@@ -18,10 +18,12 @@ export async function viewRun(id: string, owner: boolean): Promise<View | null> 
     id, kind: run.kind, status: run.status, ledger: run.ledger, owner, steps, outbox,
     checks: run.status === "ready" ? [] : await checkPath(id),
     token: owner && last.status === "locked" ? mint(id, last.seq, last.input) : null,
+    opening: steps.find((s) => s.name === "find_answer" && s.status === "done")?.output ?? null,
     scripted: steps.some((s) => s.model === "fixture"),
   })) as View;
 }
 export type View = {
+  opening: import("./opening.ts").Opening | null;
   id: string; kind: string; status: string; owner: boolean; token: string | null; scripted: boolean;
   saved?: { on: string; made_up: boolean; complaints: number; usd: number };
   ledger: import("./ledger.ts").Ledger; steps: import("./engine.ts").Step[];

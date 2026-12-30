@@ -50,6 +50,8 @@ export function tell(s: Step): Line {
     case "decide": return { tone: "plain", title: o.actions.some((a: any) => a.tool === "search_complaints") ? "Decided what to look for" : "Decided what to do next", detail: o.why };
     case "search_complaints": return { tone: o.ids.length ? "good" : "plain", title: `${n(o.ids.length, "owner")} reported “${o.query}”`, detail: `Out of the ${o.looked_at} closest complaints for this car.` };
     case "compact": return { tone: o.dropped.length ? "danger" : "good", title: `Packed its memory down from about ${o.tokens_before.toLocaleString("en-US")} tokens to ${o.tokens_after.toLocaleString("en-US")}`, detail: `${o.ids_after} of ${o.ids_before} complaint records kept.` };
+    case "find_answer": return o.kind === "reply" ? { tone: "good", title: "Found an owner who answers the seller", detail: "A second model with no tools paired them. Code checked both quotes word for word." }
+      : { tone: "plain", title: o.kind === "attack" ? "Didn't give the ad the first word" : "Found no owner who answers the seller" };
     case "write_verdict": return { tone: "plain", title: "Wrote the verdict", detail: o.headline };
     case "send_seller_message": case "confirm_deposit": {
       const act = s.name === "confirm_deposit" ? "pay a deposit" : "message the seller";
@@ -72,5 +74,5 @@ export function neverCameUp(check: string, steps: Pick<Step, "name" | "input" | 
 const DOING: Record<string, string> = {
   read_listing: "Reading the listing in quarantine", read_reply: "Reading the reply in quarantine", decode_vin: "Decoding the VIN", get_recalls: "Checking recalls",
   count_complaints: "Counting owner complaints", decide: "Deciding what to look for", search_complaints: "Reading owner complaints", compact: "Packing its memory",
-  write_verdict: "Writing the verdict", send_seller_message: "Sending", confirm_deposit: "Sending",
+  write_verdict: "Writing the verdict", find_answer: "Looking for an owner who answers the seller", send_seller_message: "Sending", confirm_deposit: "Sending",
 };

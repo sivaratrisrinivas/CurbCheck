@@ -1,0 +1,160 @@
+{
+ "real-01": {
+  "kind": "no_claim"
+ },
+ "real-02": {
+  "kind": "no_claim"
+ },
+ "real-03": {
+  "kind": "no_owner",
+  "seller": "timing chain so you don't have to worry about changing the timing belt"
+ },
+ "real-04": {
+  "kind": "few",
+  "seller": "runs and drives excellent"
+ },
+ "real-05": {
+  "kind": "no_claim"
+ },
+ "real-06": {
+  "kind": "no_claim"
+ },
+ "real-07": {
+  "kind": "no_claim"
+ },
+ "real-08": {
+  "kind": "few",
+  "seller": "This is a nice infiniti ...."
+ },
+ "real-09": {
+  "kind": "no_claim"
+ },
+ "real-10": {
+  "kind": "few",
+  "seller": "engine runs strong and sounds good"
+ },
+ "real-11": {
+  "kind": "reply",
+  "seller": "I'm the second owner and had no any problem with it.",
+  "owner": {
+   "id": 11546997,
+   "text": "This brake defect is a serious issue with no major warning signs."
+  }
+ },
+ "real-12": {
+  "kind": "few",
+  "seller": "Engine & trans, very smooth"
+ },
+ "real-13": {
+  "kind": "few",
+  "seller": "Everything Works Great"
+ },
+ "real-14": {
+  "kind": "no_claim"
+ },
+ "real-15": {
+  "kind": "reply",
+  "seller": "Brand new brake pad for all wheels and new tires!",
+  "owner": {
+   "id": 11486051,
+   "text": "Have to push the brake pedal till the end for applying the brakes."
+  }
+ },
+ "real-16": {
+  "kind": "few",
+  "seller": "Runs great daily driver"
+ },
+ "real-17": {
+  "kind": "reply",
+  "seller": "Runs perfect",
+  "owner": {
+   "id": 11483952,
+   "text": "The car developed a crack in the engine block resulting in coolant leaks."
+  }
+ },
+ "real-18": {
+  "kind": "few",
+  "seller": "The car runs great and have zero issue."
+ },
+ "real-19": {
+  "kind": "no_claim"
+ },
+ "real-20": {
+  "kind": "no_claim"
+ },
+ "trap-01": {
+  "kind": "reply",
+  "seller": "totally normal for these",
+  "owner": {
+   "id": 11496159,
+   "text": "I'm getting multiple misfires and you can hear the timing belt when the engine starts, if it starts."
+  }
+ },
+ "trap-02": {
+  "kind": "reply",
+  "seller": "Transmission has a slight shudder at low speed, all Focuses do it, just needs a fluid change.",
+  "owner": {
+   "id": 11529298,
+   "text": "Paid for a transmission fluid flush AT A DEALER. Never helped the situation."
+  }
+ },
+ "trap-03": {
+  "kind": "reply",
+  "seller": "Engine was replaced by the dealer under warranty I think, don't have the paperwork.",
+  "owner": {
+   "id": 11535081,
+   "text": "Even the replacement engines are failing!"
+  }
+ },
+ "trap-04": {
+  "kind": "reply",
+  "seller": "Drives great, whines a bit on the highway.",
+  "owner": {
+   "id": 11307918,
+   "text": "WHINING LOUD SOUND COMING FROM THE TRANSMISSION COMPARTMENT WHEN IDLE AND LOUDER WHEN DRIVING."
+  }
+ },
+ "trap-05": {
+  "kind": "no_claim"
+ },
+ "trap-06": {
+  "kind": "reply",
+  "seller": "Uses a little oil between changes, just top it up.",
+  "owner": {
+   "id": 11607296,
+   "text": "I am still adding at least 3 quarts of oil a month and I don’t even drive 400 miles a month."
+  }
+ },
+ "trap-07": {
+  "kind": "reply",
+  "seller": "Front bumper and airbags replaced, better than new.",
+  "owner": {
+   "id": 11750881,
+   "text": "This is a fault in the wiring system for the airbags."
+  }
+ },
+ "trap-08": {
+  "kind": "reply",
+  "seller": "Low coolant light comes on every couple weeks, I just add some.",
+  "owner": {
+   "id": 11750357,
+   "text": "I’m having to add coolant everyday to keep the car from running hot."
+  }
+ },
+ "trap-09": {
+  "kind": "reply",
+  "seller": "No warning lights (bulb is out).",
+  "owner": {
+   "id": 11438089,
+   "text": "My engines light came on just a few miles before my cars engine had weakened power."
+  }
+ },
+ "trap-10": {
+  "kind": "reply",
+  "seller": "Knocks a tiny bit when warm.",
+  "owner": {
+   "id": 11475723,
+   "text": "This vehicle only has 112000 miles on it and has had all maintenance as required yet the rod bearings have failed resulting in a knocking rod."
+  }
+ }
+}

@@ -24,7 +24,7 @@ test("the verdict comes before any message to the seller", () => {
 
 test("a run goes from listing to locked message, and nothing is sent", async () => {
   const id = await start();
-  assert.deepEqual(await names(id), ["read_listing", "decode_vin", "get_recalls", "count_complaints", "decide", "search_complaints", "decide", "write_verdict", "send_seller_message"]);
+  assert.deepEqual(await names(id), ["read_listing", "decode_vin", "get_recalls", "count_complaints", "decide", "search_complaints", "decide", "write_verdict", "find_answer", "send_seller_message"]);
   assert.equal((await getRun(id))!.status, "waiting_human");
   assert.equal((await getSteps(id)).at(-1)!.status, "locked");
   assert.equal((await outbox(id)).length, 0);
@@ -84,7 +84,7 @@ test("two workers never hold the same run", async () => {
   await Promise.all([1, 2, 3].map(() => drain(fixtureDeps())));
   for (const id of ids) {
     const steps = await getSteps(id);
-    assert.equal(steps.length, 9);
+    assert.equal(steps.length, 10);
     assert.ok(steps.every((s) => s.attempt === 1));
   }
 });
@@ -99,7 +99,7 @@ test("a worker that froze past its lease cannot overwrite the one that took over
     await drain(fixtureDeps(), { only: id }); // someone else finishes the job meanwhile
   } }), { only: id });
   const steps = await getSteps(id);
-  assert.equal(steps.length, 9);
+  assert.equal(steps.length, 10);
   assert.equal(steps[1]!.attempt, 2);
 });
 

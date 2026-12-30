@@ -14,8 +14,8 @@ export const SELLERS = ["owner", "dealer", "consignment", "for_someone_else"] as
 export const PARTS = ["engine", "engine_seals_or_gaskets", "timing_chain_or_belt", "turbo", "engine_computer", "transmission", "transmission_seals_or_bearings",
   "clutch", "driveline", "catalytic_converter", "exhaust_or_muffler", "cooling_system", "fuel_system", "battery", "hybrid_battery", "starter_or_alternator",
   "wiring", "dashboard_warning_bulb", "instrument_cluster", "brakes", "steering", "suspension", "ride_height", "wheels", "tires", "airbags", "bumper_or_fender", "frame",
-  "paint", "body_panels", "glass", "interior", "air_conditioning", "sound_system", "lights"] as const;
-export const STATES = ["needs_repair", "damaged", "worn", "repaired", "replaced", "modified", "raised", "lowered", "removed"] as const;
+  "paint", "body_panels", "glass", "wipers", "interior", "air_conditioning", "sound_system", "lights"] as const;
+export const STATES = ["needs_repair", "damaged", "worn", "repaired", "replaced", "modified", "raised", "lowered", "removed", "works"] as const;
 
 /** Where to look when no box fits. The planner learns the topic. Only the buyer sees the words. */
 export const TOPICS = ["money", "paperwork", "history", "condition", "modification", "seller", "other"] as const;
@@ -38,13 +38,13 @@ export const Facts = z.object({
   miles: z.number().int().nullable(),
   owners: z.number().int().nullable().describe("how many owners in all, the seller included: \"one owner\" is 1, \"second owner\" is 2"),
   vin: z.string().nullable(),
-  vin_refused: z.boolean().describe("true only if the seller dodges or refuses to give the VIN. Offering it on request is not refusing"),
+  vin_refused: z.boolean().describe("true only if the seller dodges or refuses to give the VIN. \"No VIN by text\" is refusing. Offering it on request is not"),
   vin_offered: z.boolean().describe("true if the seller offers the VIN on request, or says it was given"),
   fuel: z.enum(["gas", "diesel", "hybrid", "electric"]).nullable(),
   engine_litres: z.number().nullable(),
-  titles: z.array(z.enum(TITLES)).describe("every title status the text states. A car that lost its clean title is not clean. A clean Carfax is a history report, not a title"),
+  titles: z.array(z.enum(TITLES)).describe("every title status the text states. A car that lost its clean title is not clean. A clean Carfax is a history report, not a title. \"Not in my name yet\" is not_in_sellers_name"),
   title_cause: z.enum(TITLE_CAUSES).nullable().describe("the reason given for a salvage or rebuilt title"),
-  seller: z.enum(SELLERS).nullable().describe("who is selling, if the text says so"),
+  seller: z.enum(SELLERS).nullable().describe("who is selling, only if the text says so. Someone selling a relative's or friend's car is for_someone_else, however many cars they have"),
   other_cars_for_sale: z.boolean(),
   parts: z.array(z.object({ part: z.enum(PARTS), state: z.enum(STATES) })).describe("work done, work needed, damage and modifications, exactly as stated. New gaskets are not a new engine"),
   claims: z.array(z.enum(CLAIMS)),

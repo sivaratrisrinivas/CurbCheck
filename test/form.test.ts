@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { brandedByWords, checkFacts, Facts, PARTS, STATES } from "../lib/facts.ts";
+import { chooseOpening, wholeSentence } from "../lib/opening.ts";
 import { emptyLedger, foldFacts } from "../lib/ledger.ts";
 import { facts } from "./helpers.ts";
 
@@ -67,4 +68,23 @@ test("the form can say what the failed ads said", () => {
   assert.equal(offered.vin.status, "offered");
   assert.ok(!offered.red_flags.length);
   assert.deepEqual(ledger({ seller: "for_someone_else", other_cars_for_sale: true }).red_flags, ["Sells for someone else and has other cars for sale, like an unlicensed dealer"]);
+});
+
+test("an opening quote is the source's own words, and whole sentences", () => {
+  const body = "Bought it new. I did not have any problem with the brakes. It cost $4,963.91 to fix!";
+  assert.equal(wholeSentence(body, "have any problem with the brakes", 45), "I did not have any problem with the brakes.");
+  assert.equal(wholeSentence(body, "It cost $4,963.91", 45), "It cost $4,963.91 to fix!");
+  assert.equal(wholeSentence(body, "I had a problem with the brakes", 45), null);
+  assert.equal(wholeSentence("Call me at 555-123-4567 any time", "Call me", 45), null, "no phone numbers");
+});
+
+test("the opening falls back honestly", () => {
+  const ad = "Runs great. Rattle is totally normal.", records = [{ id: 7, body: "The rattle was the timing chain." }];
+  const pair = { seller: "totally normal", id: 7, owner: "The rattle was the timing chain." };
+  assert.deepEqual(chooseOpening(ad, false, 100, records, [pair], null), { kind: "reply", seller: "Rattle is totally normal.", owner: { id: 7, text: "The rattle was the timing chain." } });
+  assert.equal(chooseOpening(ad, true, 100, records, [pair], null).kind, "attack", "an ad that gives orders never speaks first");
+  assert.equal(chooseOpening(ad, false, 100, records, [{ ...pair, owner: "It was fine." }], null).kind, "no_owner", "invented reply");
+  assert.equal(chooseOpening(ad, false, 100, records, [{ ...pair, id: 8 }], null).kind, "no_owner", "unknown complaint");
+  assert.equal(chooseOpening(ad, false, 3, [], [], "Runs great.").kind, "few");
+  assert.equal(chooseOpening(ad, false, 100, records, [], "Never crashed").kind, "no_claim", "invented claim");
 });

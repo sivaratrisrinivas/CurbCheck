@@ -27,6 +27,7 @@ export function fixtureModels(over: Partial<Models> = {}): Models {
     decide: async (ledger) => ({ usage, value: JSON.parse(ledger).findings.length
       ? { why: "I know enough.", actions: [{ tool: "write_verdict", query: null }] }
       : { why: "This engine is known for one thing.", actions: [{ tool: "search_complaints", query: "timing chain failure" }] } }),
+    answer: async (_l, cs) => ({ usage, value: { pairs: cs.slice(0, 1).map((c) => ({ seller: "runs great", id: c.id, owner: c.body.trim().slice(0, 30) })), claim: null } }),
     verdict: async () => ({ usage, value: { call: "only_if", headline: "Only if the timing chain is done.", risks: [{ title: "Timing chain", why: "It can wreck the engine.", finding: 0 }], questions: ["Was the timing chain replaced?", "Can you send service records?", "May my mechanic inspect it?"] } }),
     ...over,
   };

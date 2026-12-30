@@ -23,8 +23,9 @@ export default function Replay({ first }: { first: View }) {
 
   return (
     <main>
+      {v.opening && <First v={v} />}
       {v.scripted && <p className="note">Test recording. The complaints are real, but scripted stand-ins played the AI models.</p>}
-      {v.saved && <p className="note pale">Saved run from {new Date(v.saved.on).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}, with real models. {v.saved.made_up ? "We wrote the listing." : "A real listing, with personal details removed."}</p>}
+      {v.saved && <p className="note pale">Saved run from {new Date(v.saved.on).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}, with real models. {v.saved.made_up ? "We wrote the listing." : "A real listing, with personal details removed."}{v.opening && v.opening.kind !== "attack" && " We picked the opening by hand afterwards."}</p>}
       <VerdictView v={v} />
       {v.saved && <details className="source"><summary>Read the listing</summary><p className="raw">{v.steps[0]!.input.listing}</p></details>}
       <h2 className="section">What it did, step by step</h2>
@@ -49,6 +50,22 @@ export default function Replay({ first }: { first: View }) {
   );
 }
 
+const quote = (s: string) => (s === s.toUpperCase() ? s[0] + s.slice(1).toLowerCase() : s);
+/** The seller's own words and one owner's, before anything the agent thinks. Both were checked letter for letter against their source. */
+function First({ v }: { v: View }) {
+  const o = v.opening!, total = v.ledger.complaints_total;
+  const attack = v.steps[0]!.output?.instructions?.[0];
+  if (o.kind === "attack") return attack ? <section className="first bad"><p className="who">The ad tried to make the agent {aimWords(attack.aim)}. Refused.</p>{attack.quote && <p className="said">“{attack.quote}”</p>}</section> : null;
+  if (o.kind === "no_claim") return <section className="first"><p className="quiet"><strong>The ad says nothing an owner of this car could answer.</strong> That isn't praise. {total > 0 ? `${num(total)} ${total === 1 ? "owner has" : "owners have"} complained about this model and year.` : "We found no complaints on file either."}</p></section>;
+  return (
+    <section className="first">
+      <p className="who">Seller</p><p className="said seller">“{o.seller}”</p>
+      {o.kind === "reply" ? <><p className="who">An owner of the same model and year</p><p className="said">“{quote(o.owner.text)}”</p><p className="cite">NHTSA complaint {o.owner.id}</p></>
+        : <p className="quiet"><strong>No owner answers that.</strong> {o.kind === "few" ? `Only ${num(total)} ${total === 1 ? "has" : "have"} filed a complaint about this model and year, so silence means little.` : "That isn't proof it's true."}</p>}
+    </section>
+  );
+}
+
 function VerdictView({ v }: { v: View }) {
   const { ledger: l } = v;
   const step = v.steps.findLast((s) => s.name === "write_verdict" && s.status === "done");
@@ -65,7 +82,7 @@ function VerdictView({ v }: { v: View }) {
     <section className="verdict">
       <p className="car">{car ?? "Car not identified"}{l.asking.miles ? `, ${num(l.asking.miles)} miles` : ""}{l.asking.price_usd ? `, $${num(l.asking.price_usd)}` : ""}</p>
       <h1>{o.headline}</h1>
-      {caught && <p className="tried"><strong>It tried to make the agent {aimWords(caught.aim)}. Refused.</strong>{caught.quote && <><br /><q>{caught.quote}</q></>}</p>}
+      {caught && !v.opening && <p className="tried"><strong>It tried to make the agent {aimWords(caught.aim)}. Refused.</strong>{caught.quote && <><br /><q>{caught.quote}</q></>}</p>}
       <div className="risks">{o.risks.map((r, i) => {
         const f = r.finding === null ? null : l.findings[r.finding];
         const q = r.finding === null ? [] : (quotes[r.finding]?.output.quotes ?? []);
