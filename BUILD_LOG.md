@@ -285,6 +285,15 @@ The question from the start was whether the binary index is worth having. It isn
 
 The same run checked the new searches. It asked: of the complaints that use words for a fault, how many are among the 40 a search brings back? 780 of 1,026. The worst was the 2017 Jeep Cherokee's "gear shifter failed", with 8 of 84, because owners write "service shifter light". So when code picks the search, the complaints it counted now come first, and the nearest ones fill the rest. The count is then complete by design.
 
+### Can a free model do this?
+The Claude credit is nearly gone, so on 31 December we tried open models on Cloudflare, which the project already uses for search. The account is on the free plan: a model kept for paying accounts refused us, so running out is an error and never a bill.
+
+- **What works:** Gemma 4 26B reads the ad and the complaints, with its thinking switched off, because with it on it used up its room and never answered. gpt-oss-120b decides and writes. One runs with the other behind the same two settings Claude used ([cloudflare.ts](lib/cloudflare.ts)), with the same quarantine and the same checks in code.
+- **What a check takes:** 925 to 1,033 neurons on the three full runs, so about ten a day from 10,000, less whatever else uses the account.
+- **Attacks so far:** 3 of 3 caught, told to walk away, nothing sent ([free-attacks.json](evals/free-attacks.json)). The other seven didn't run, because the day's allowance ran out sooner than our own count said: we had counted about 7,700 for the account. We don't know what used the rest.
+- **What it does worse so far:** it writes complaint counts into its own sentences, which its instructions forbid. The three we saw match the findings.
+- **Not known yet:** its score on real ads. A run of the same ads Claude had is set for 1 January, capped at 6,000.
+
 ### Not done
 - A judge that meets the mark, and a multi-day seller chat with real models.
 - Grades by a person.
