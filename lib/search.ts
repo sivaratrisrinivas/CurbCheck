@@ -1,6 +1,6 @@
 import { q } from "./db.ts";
 import { embedQuery } from "./embed.ts";
-import { reportedMost } from "./faults.ts";
+import { FAULTS, reportedMost, saysIt } from "./faults.ts";
 import { FIRST_SEARCHES, IDS_PER_SEARCH } from "./ledger.ts";
 
 export type Car = { year: number; make: string; models: string[] };
@@ -54,10 +54,13 @@ export async function overview(car: Car) {
 /**
  * One car never has more than a few thousand complaints, so the B-tree finds them and we compare every one
  * exactly. That is both faster and more accurate than the vector index here; see "Search" in the README.
+ * For a fault that code counted itself, the complaints it counted come first: their owners put it in words nearness can miss.
  */
 export async function searchCar(car: Car, text: string, limit = IDS_PER_SEARCH): Promise<Complaint[]> {
-  return q<Complaint>(`select ${COLS} from complaints where ${FILTER} and vec is not null order by vec <=> $4::halfvec limit $5`,
-    [car.make, car.models, car.year, await embedQuery(text), limit]);
+  const args = [car.make, car.models, car.year];
+  const said = text in FAULTS ? (await q<Complaint>(`select id, body from complaints where ${FILTER}`, args)).filter((c) => saysIt(text, c.body)).map((c) => c.id) : [];
+  return q<Complaint>(`select ${COLS} from complaints where ${FILTER} and vec is not null order by id = any($6::int[]) desc, vec <=> $4::halfvec limit $5`,
+    [...args, await embedQuery(text), limit, said]);
 }
 
 /** Across every car: binary HNSW picks 100 candidates by Hamming distance, then exact cosine picks the best. */

@@ -1,10 +1,9 @@
 # Loads the complaints, a free day at a time. Each run picks up where the last one stopped, and once everything
-# is in, the runs finish in a couple of minutes without calling anyone. Delete the schedule after that.
+# is in, a run loads nothing and only measures again. It ran on a schedule until 31 December 2026, when the last row went in.
 name: ingest
 on:
   workflow_dispatch:
   push: { branches: [main], paths: [ingest/RUN, ingest/check.py] }   # RUN holds how many rows to try, or "all"
-  schedule: [{ cron: "20 0 * * *" }]   # Cloudflare's free day starts at 00:00 UTC
 permissions: { contents: read }
 concurrency: { group: ingest }
 jobs:

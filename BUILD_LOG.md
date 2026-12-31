@@ -278,8 +278,14 @@ The first audit only checked what verdicts say about owners. The Volt page had a
 
 So we read all 88 verdicts against their ads once more. 31 get something about the car or its ad wrong, in 48 places. Each now carries a correction ([misquotes.json](evals/misquotes.json)). With the 26 that misstate owners, 50 of the 88 saved pages have one. Six of the 31 had passed, on the grounds that the slip was only in passing. No grade changed, and none of the 13 passes in the latest test needed a correction. The README now opens with one of those.
 
+### 500,000 real vectors, and an index we don't need
+The last 108,100 complaints went in on 31 December 2026, for about 2,658 of Cloudflare's 10,000 free neurons. All 500,000 vectors have length 1 and match their stored signs. The five cars we knew to be trouble all find it: for each, 10 of the top 10 results mention the fault, against 15% to 60% of that car's complaints.
+
+The question from the start was whether the binary index is worth having. It isn't, for this app. One car's complaints compare exactly in 47 ms, network included. The index searches every car in 29 ms but finds only 66% of the true top 10, or 83% at 183 ms, when an exact scan of all 500,000 takes 386 ms. We didn't find out why it misses so many. 256 bits per complaint is a likely cause. It took 7.5 minutes to build and holds 158 MB.
+
+The same run checked the new searches. It asked: of the complaints that use words for a fault, how many are among the 40 a search brings back? 780 of 1,026. The worst was the 2017 Jeep Cherokee's "gear shifter failed", with 8 of 84, because owners write "service shifter light". So when code picks the search, the complaints it counted now come first, and the nearest ones fill the rest. The count is then complete by design.
+
 ### Not done
-- The last 108,000 vectors and the real search benchmark.
 - A judge that meets the mark, and a multi-day seller chat with real models.
 - Grades by a person.
 - Live checks on the public site.

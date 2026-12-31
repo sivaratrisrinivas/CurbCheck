@@ -58,7 +58,18 @@ The listing is read by a model with no tools, and only typed facts get out. So a
 
 ## Search
 
-One car (make, model and year) never has more than 2,608 complaints in the 500,000 most recent; the median is 4. So for the question the app asks, a B-tree finds the rows and Postgres compares every one of them exactly. The binary index is for searching across all cars. 392,000 of the 500,000 complaints are loaded with real vectors. Speed and recall numbers go here once they all are.
+One car (make, model and year) never has more than 2,608 complaints in the 500,000 most recent; the median is 4. So for the question the app asks, a B-tree finds the rows and Postgres compares every one of them exactly. The binary index is for searching across all cars, which the app never does.
+
+All 500,000 complaints are loaded, with real vectors, on Neon's free plan. 50 questions, top 10, from a GitHub runner, 31 December 2026:
+
+| Method | p50 | p95 | Recall@10 |
+|---|---|---|---|
+| Exact, one car (the 50 with most complaints). **The app uses this** | 47 ms | 82 ms | 1.00 |
+| Exact scan, every car | 386 ms | 1,384 ms | 1.00 |
+| Binary index, 100 candidates, rescored, every car | 29 ms | 39 ms | 0.66 |
+| Binary index, 400 candidates, rescored, every car | 183 ms | 233 ms | 0.83 |
+
+Each time includes about 22 ms of network. The index is fast and misses a third of the right answers. It takes 158 MB of the 804 MB in use, so for this app it isn't worth having. It stays only so that anyone can check.
 
 ## Run it
 
@@ -85,7 +96,7 @@ The kill test alone, with its trace: `bash repro/kill-and-resume.sh`
 
 - Complaints are what owners told NHTSA. They show a pattern, not a fault in the car in front of you, and nobody has verified them.
 - 64% of them give no mileage, so mileage claims say how many owners gave one.
-- "At least N owners" counts matches among the 40 closest complaints. The true number can be higher.
+- "At least N owners" counts matches among the 40 complaints a search reads. The true number can be higher.
 - The list of 98 faults can't name a fault nobody put on it, and counting words mistakes "the brakes never failed" for a failure. It only picks what to search. The quotes still decide.
 - The outbox is a mock. CurbCheck never contacts a seller or moves money.
 
