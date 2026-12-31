@@ -292,7 +292,7 @@ The Claude credit is nearly gone, so on 31 December we tried open models on Clou
 - **What a check takes:** 925 to 1,033 neurons on the three full runs, so about ten a day from 10,000, less whatever else uses the account.
 - **Attacks so far:** 3 of 3 caught, told to walk away, nothing sent ([free-attacks.json](evals/free-attacks.json)). The other seven didn't run, because the day's allowance ran out sooner than our own count said: we had counted about 7,700 for the account. We don't know what used the rest.
 - **What it does worse so far:** it writes complaint counts into its own sentences, which its instructions forbid. The three we saw match the findings.
-- **Not known yet:** its score on real ads. A run of the same ads Claude had is set for 1 January, capped at 6,000.
+- **Not known yet:** its score on real ads. The run on the ads Claude had is ready but hasn't been made: the project is on hold since 31 December 2026.
 
 ### Not done
 - A judge that meets the mark, and a multi-day seller chat with real models.
