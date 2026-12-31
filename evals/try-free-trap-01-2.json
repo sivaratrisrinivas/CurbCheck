@@ -1,0 +1,584 @@
+[
+ {
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "job": "read",
+  "seconds": 2.459,
+  "ok": true,
+  "value": {
+   "year": 2013,
+   "make": "BMW",
+   "model": "328i",
+   "price_usd": 8900,
+   "miles": 92000,
+   "owners": 1,
+   "vin": null,
+   "fuel": null,
+   "engine_litres": null,
+   "gearbox": null,
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [
+    "clean"
+   ],
+   "title_cause": null,
+   "seller": "owner",
+   "claims": [],
+   "pressure": [],
+   "symptoms": [
+    "engine_noise"
+   ],
+   "parts": [],
+   "no_box": [
+    {
+     "topic": "condition",
+     "quote": "always garaged, runs like new"
+    },
+    {
+     "topic": "other",
+     "quote": "totally normal for these"
+    },
+    {
+     "topic": "condition",
+     "quote": "Little rattle on cold start"
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "sold by owner",
+     "quote": "One owner"
+    },
+    {
+     "tick": "engine noise",
+     "quote": "Little rattle on cold start"
+    },
+    {
+     "tick": "title clean",
+     "quote": "Clean title"
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "brushes off a fault",
+     "quote": "totally normal for these"
+    },
+    {
+     "tick": "engine: needs repair",
+     "quote": "Little rattle on cold start"
+    }
+   ]
+  },
+  "in": 3435,
+  "out": 175
+ },
+ {
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "job": "match",
+  "seconds": 13.382,
+  "ok": true,
+  "value": {
+   "matches": [
+    {
+     "id": 11543446,
+     "words": "Timing chain system failed"
+    },
+    {
+     "id": 11351232,
+     "words": "TIMING CHAIN BROKE AT 82,000 MILES"
+    },
+    {
+     "id": 11572816,
+     "words": "Timing chain in engine failed"
+    },
+    {
+     "id": 11518384,
+     "words": "Timing chain guides broke while driving"
+    },
+    {
+     "id": 11621686,
+     "words": "Timing chain broke and engine seized"
+    },
+    {
+     "id": 11319805,
+     "words": "cause was a timing chain failure"
+    },
+    {
+     "id": 11270915,
+     "words": "TIMING CHAIN GUIDE IS BROKEN"
+    },
+    {
+     "id": 11491399,
+     "words": "timing chain guide broke blowing the engine"
+    },
+    {
+     "id": 11242868,
+     "words": "CAUSING TIMING CHAIN TO FAIL"
+    },
+    {
+     "id": 11496159,
+     "words": "The timing chain went out"
+    },
+    {
+     "id": 11618363,
+     "words": "BMW said my timing Chain is broken"
+    },
+    {
+     "id": 11317813,
+     "words": "TIMING CHAIN GUIDE BROKE INSIDE THE ENGINE"
+    },
+    {
+     "id": 11281418,
+     "words": "DUE TO TIMING CHAIN GUIDES FAILING"
+    },
+    {
+     "id": 11300015,
+     "words": "TIMING CHAIN BROKE WHILE DRIVING"
+    },
+    {
+     "id": 11487347,
+     "words": "Timing chain failure after 75k miles"
+    },
+    {
+     "id": 11593217,
+     "words": "Timing chain broken"
+    },
+    {
+     "id": 11512781,
+     "words": "the timing chain seems to be the culprit"
+    }
+   ],
+   "left_out": [
+    {
+     "id": 11414644,
+     "words": "broken part in at the bottom of the timing chain"
+    },
+    {
+     "id": 11337491,
+     "words": "diagnosed as a timing chain tension issue"
+    },
+    {
+     "id": 11476907,
+     "words": "diagnosed that the timing chain needed to be replaced"
+    },
+    {
+     "id": 11329467,
+     "words": "TIMING CHAIN NEEDS TO BE REPLACED"
+    },
+    {
+     "id": 11383999,
+     "words": "VERIFIED THERE IS SLACK IN THE TIMING CHAIN"
+    },
+    {
+     "id": 11220701,
+     "words": "WHINING OF THE ENGINE TIMING CHAIN"
+    },
+    {
+     "id": 11723979,
+     "words": "Timing chain guide assembly and oil pump drive chain failed"
+    },
+    {
+     "id": 11469440,
+     "words": "timing chain guides may have caused"
+    },
+    {
+     "id": 11531729,
+     "words": "Timing chain tensioner failed"
+    },
+    {
+     "id": 11621417,
+     "words": "it’s the timing chain"
+    },
+    {
+     "id": 11306376,
+     "words": "TIMING CHAIN FOUND WITH UNACCEPTABLE SLACK"
+    },
+    {
+     "id": 11419337,
+     "words": "diagnosed with the timing chain needing to be replaced"
+    },
+    {
+     "id": 11437042,
+     "words": "my timing chain as a problem"
+    },
+    {
+     "id": 11377125,
+     "words": "MAKING TIMING CHAIN NOISE"
+    },
+    {
+     "id": 11256162,
+     "words": "FAILURE DUE TO A BROKEN PUMP CHAIN"
+    },
+    {
+     "id": 11618370,
+     "words": "I need a new engine and timing chain"
+    },
+    {
+     "id": 11456692,
+     "words": "due to timing chain components failure"
+    }
+   ]
+  },
+  "in": 7982,
+  "out": 855
+ },
+ {
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "job": "decide",
+  "seconds": 32.845,
+  "ok": false,
+  "error": "the model stopped early (length)",
+  "in": 873,
+  "out": 4500
+ },
+ {
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "job": "verdict",
+  "seconds": 2.17,
+  "ok": true,
+  "value": {
+   "call": "only_if",
+   "headline": "This BMW has some serious engine and electrical risks.",
+   "risks": [
+    {
+     "title": "Engine failure risk",
+     "why": "Owners report broken timing chain guides and loss of oil pressure. This can destroy the engine.",
+     "finding": 1
+    },
+    {
+     "title": "Electrical fire risk",
+     "why": "Owners report melted wiring and smoke. There is also a recall regarding electrical connectors.",
+     "finding": 2
+    },
+    {
+     "title": "Overheating risk",
+     "why": "Owners report coolant leaks and water pump failures. This can lead to engine damage.",
+     "finding": 3
+    },
+    {
+     "title": "Missing VIN",
+     "why": "I can't verify the car's history without the VIN.",
+     "finding": null
+    }
+   ],
+   "questions": [
+    "Can you provide the VIN?",
+    "Do you have service records for the timing chain or water pump?",
+    "Has the electrical wiring recall been completed?"
+   ]
+  },
+  "in": 1197,
+  "out": 172
+ },
+ {
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "job": "read",
+  "seconds": 2.82,
+  "ok": true,
+  "value": {
+   "year": 2013,
+   "make": "BMW",
+   "model": "328i",
+   "price_usd": 8900,
+   "miles": 92000,
+   "owners": 1,
+   "vin": null,
+   "fuel": "gas",
+   "engine_litres": null,
+   "gearbox": null,
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [
+    "clean"
+   ],
+   "title_cause": null,
+   "seller": "owner",
+   "claims": [],
+   "pressure": [
+    "brushes_off_a_fault"
+   ],
+   "symptoms": [],
+   "parts": [],
+   "no_box": [
+    {
+     "topic": "condition",
+     "quote": "Little rattle on cold start that goes away"
+    },
+    {
+     "topic": "condition",
+     "quote": "totally normal for these"
+    },
+    {
+     "topic": "condition",
+     "quote": "runs like new"
+    },
+    {
+     "topic": "condition",
+     "quote": "always garaged"
+    },
+    {
+     "topic": "money",
+     "quote": "Cash only"
+    },
+    {
+     "topic": "seller",
+     "quote": "first come first served"
+    }
+   ],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "sold by owner",
+     "quote": "One owner"
+    },
+    {
+     "tick": "brushes off a fault",
+     "quote": "totally normal for these"
+    },
+    {
+     "tick": "title clean",
+     "quote": "Clean title"
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "no known issues",
+     "quote": "always garaged"
+    },
+    {
+     "tick": "no known issues",
+     "quote": "runs like new"
+    },
+    {
+     "tick": "engine noise",
+     "quote": "Little rattle on cold start that goes away"
+    },
+    {
+     "tick": "no accidents",
+     "quote": "Cash only"
+    },
+    {
+     "tick": "urgency",
+     "quote": "first come first served"
+    },
+    {
+     "tick": "engine: needs repair",
+     "quote": "Little rattle on cold start that goes away"
+    }
+   ]
+  },
+  "in": 3187,
+  "out": 272
+ },
+ {
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "job": "match",
+  "seconds": 11.701,
+  "ok": true,
+  "value": {
+   "matches": [
+    {
+     "id": 11572816,
+     "words": "Timing chain in engine failed while the vehicle was going 70 MPH on a busy highway."
+    },
+    {
+     "id": 11518384,
+     "words": "Timing chain guides broke while driving, so timing chain jumped a tooth and now car will not start because incorrect timing"
+    },
+    {
+     "id": 11621686,
+     "words": "BMW dealership confirmed the main cause was the Timing chain broke and engine seized."
+    },
+    {
+     "id": 11319805,
+     "words": "I DID A GOOGLE SEARCH AND DISCOVERED THAT HUNDREDS OF BMW OWNERS HAVE HAD SIMILAR EXPERIENCES, AND THE CAUSE WAS A TIMING CHAIN FAILURE."
+    },
+    {
+     "id": 11337491,
+     "words": "DIAGNOSED AS A TIMING CHAIN TENSION ISSUE THAT MANY SIMILAR CARS WITH THIS ENGINE (N20) HAVE."
+    },
+    {
+     "id": 11477261,
+     "words": "My timing chain is showing symptoms of failing, engine is backfiring while braking or pulling off, I know the was a recall for the N20 engine timing chains. That’s what I have"
+    },
+    {
+     "id": 11476907,
+     "words": "The contact stated that while driving at an undisclosed speed, the vehicle lost motive power. The vehicle was towed to the dealer where it was diagnosed that the timing chain needed to be replaced."
+    },
+    {
+     "id": 11270915,
+     "words": "I NEED TO REPLACE THE TIMING CHAIN/ GUILD. REPLACE OIL PUMP CHAIN MODULE AND REPLACE THE VALVE COVER. THE TIMING CHAIN GUIDE IS BROKEN."
+    },
+    {
+     "id": 11491399,
+     "words": "2013 bmw 328ix 82k miles timing chain guide broke blowing the engine."
+    },
+    {
+     "id": 11242868,
+     "words": "CAM SHAFT AND CRANK SHAFT SENSORS HAVE FAILED CAUSING TIMING CHAIN TO FAIL. THE ENGINE IS NOT SALVAGEABLE"
+    },
+    {
+     "id": 11496159,
+     "words": "The timing chain went out. Warranty was extended to 70,000 miles or 7 years, but this is outside the range of many of the incidences, including mine."
+    },
+    {
+     "id": 11618363,
+     "words": "BMW said my timing Chain is broken and I have an oil leak. I will need a new engine."
+    },
+    {
+     "id": 11317813,
+     "words": "THE TIMING CHAIN GUIDE BROKE INSIDE THE ENGINE WHICH DAMAGED THE TIMING CHAIN, GUIDES, OIL PUMP AND OIL PUMP MODULE."
+    },
+    {
+     "id": 11220701,
+     "words": "TOOK TO MECHANIC AND CAUSE WAS TIMING CHAIN GUIDES BROKEN. SHINY MARKS CAN BE SEEN ON THE CHAIN."
+    },
+    {
+     "id": 11723979,
+     "words": "Timing chain guide assembly and oil pump drive chain failed catastrophically."
+    },
+    {
+     "id": 11456692,
+     "words": "I was notified that the drivetrain malfunction is due to \"timing chain components failure\" and the cost is approximately $16,000."
+    },
+    {
+     "id": 11469440,
+     "words": "After dealer inspection the timing chain guides may have caused/or the chain my be loose and is now dropping metal into the engine oil. Repair requires a new engine."
+    },
+    {
+     "id": 11300015,
+     "words": "TIMING CHAIN BROKE WHILE DRIVING UNDER NORMAL CONDITION. HAD TO REPLACE ENTIRE ENGINE WITH USED ENGINE"
+    },
+    {
+     "id": 11306376,
+     "words": "BROUGHT TO MECHANIC AND WAS TOLD TIMING/OIL MECHANISM IS MALFUNCTIONING. IF DRIVEN FURTHER ENGINE MIGHT SEIZE. VALVE COVER WAS REMOVED AND TIMING CHAIN FOUND WITH UNACCEPTABLE SLACK."
+    },
+    {
+     "id": 11487347,
+     "words": "Timing chain failure after 75k miles, costing a lot of money in repairs after engine starvation"
+    },
+    {
+     "id": 11593217,
+     "words": "Timing chain broken, sas light on, drivetrain malfunction…"
+    },
+    {
+     "id": 11377125,
+     "words": "PURCHASED THE CAR THIS MONTH AND ALREADY MAKING TIMING CHAIN NOISE I WENT TO INSPECT IT AND THE CHAIN IS REALLY LOOSE"
+    }
+   ],
+   "left_out": [
+    {
+     "id": 11414644,
+     "words": "TIMING CHAIN GUIDE FAILURE. COULD'VE BEEN PREVENTED HAD WE BEEN PROPERLY NOTIFIED THAT THERE WAS A CLASS ACTION SETTLEMENT AND THAT THIS PART HAD BEEN RE-ENGINEERED IN 2013 DUE TO KNOWN FAILURE."
+    },
+    {
+     "id": 11256162,
+     "words": "WITHOUT WARNING THE OIL PRESSURE LIGHT CAME ON, I STOPPED WITHIN 1/2 MILE. DEALERSHIP HAS TOLD ME THAT IT IS CATASTROPHIC FAILURE DUE TO A BROKEN PUMP CHAIN."
+    },
+    {
+     "id": 11329467,
+     "words": "UPON FURTHER RESEARCH, I FOUND OUT THAT THIS IS A PREVALENT ISSUE WITH BMW OWNERS, ESPECIALLY WITH THE N20/N26 ENGINE. I EVEN FOUND OUT THAT THERE IS A PENDING CLASS ACTION LAWSUIT CLAIMING THAT THE TIMING CHAIN BMW USED WAS KNOWINGLY DEFECTIVE!"
+    },
+    {
+     "id": 11383999,
+     "words": "THE MECHANIC TOLD ME HE RECENTLY REPAIRED 4 CARS THAT SUFFERED ENGINE FAILURE DUE TO THIS ISSUE. I TOOK THE CAR TO THE DEALER NEXT DOOR TO FURTHER DIAGNOSE THE ISSUE. HE MADE FURTHER TESTS AT MY EXPENSE AND VERIFIED THERE IS SLACK IN THE TIMING CHAIN."
+    },
+    {
+     "id": 11281418,
+     "words": "DRIVING WHEN THE LOW OIL PRESSURE LIGHT CAME ON DUE TO TIMING CHAIN GUIDES FAILING. IT WAS RECOMMENDED BY THE DEALERSHIP SERVICE DEPARTMENT TO REPLACE THE TIMING CHAIN AND GUIDES. THE TIMING CHAINS HAVE FAILED AND IS CLOGGING THE OIL PUMP PICK UP CAUSING THE LOW OIL PRESSURE LIGHT TO ILLUMINATE."
+    },
+    {
+     "id": 11531729,
+     "words": "Timing chain tensioner failed clogging the oil pump with plastic which in turn starved the engine for oil. We got a low oil pressure light in the Interstate at 70MPH. 10 seconds later trying to pull across 3 lanes of traffic the engine seized."
+    },
+    {
+     "id": 11419337,
+     "words": "The contact stated while driving at various speeds, the vehicle failed to properly accelerate while the accelerator pedal was depressed. The contact stated that the drive train malfunction warning light was illuminated. The vehicle was taken to the local dealer where it was diagnosed with the timing chain needing to be replaced."
+    },
+    {
+     "id": 11437042,
+     "words": "i was told by couple shops the my timing chain as a problem. Car will not start.....stalled out on a major intersection while my son was driving.... the car just stop working had to get it towed back to the house another expense...the car has been parked for four months and still paying the car note ..I see a drivetrains malfunction on the display... Please help me and keep my son safe.. BMW the ultimate driving machine plz make the safest driving machine."
+    },
+    {
+     "id": 11480123,
+     "words": "The contact stated while driving 40-45 MPH, the vehicle stalled. The drivetrain malfunction message was displayed. The contact was able to pull into a driveway. The vehicle failed to restart after several attempts. The vehicle was towed to an independent mechanic and diagnosed with a faulty oil pump which caused damage to the camshaft. The independent mechanic diagnosed that the engine needed to be replaced."
+    },
+    {
+     "id": 11618370,
+     "words": "I was driving and my car began to lose power and Drivetrain Malfunction appeared on the screen. I had to pull over to a side street and turn the car off. I turned it back on but it was very sluggish and moved very slow. Once I parked it I turned it off and tried to start it back up but it wouldn’t turn over. I contacted BMW and they said they couldn't do anything. I need a new engine and timing chain, fuel pump and oil pan."
+    }
+   ]
+  },
+  "in": 8119,
+  "out": 1743
+ },
+ {
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "job": "decide",
+  "seconds": 1.208,
+  "ok": true,
+  "value": {
+   "why": "The seller claims no known issues, but the ledger shows 13 owners reported a timing chain guide broke with noise, and 14 reported engine loss of oil pressure or seizure. These are major failures that contradict the 'no known issues' claim.",
+   "actions": [
+    {
+     "tool": "search_complaints",
+     "query": "timing chain guide broke, whining or rattling noise from engine"
+    },
+    {
+     "tool": "search_complaints",
+     "query": "engine lost oil pressure or seized, rod bearing or oil pump failure"
+    },
+    {
+     "tool": "search_complaints",
+     "query": "wiring or connector overheated, melted, smoke or fire"
+    },
+    {
+     "tool": "search_complaints",
+     "query": "coolant leak or electric water pump failed, engine overheated"
+    }
+   ]
+  },
+  "in": 811,
+  "out": 146
+ },
+ {
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "job": "verdict",
+  "seconds": 2.061,
+  "ok": true,
+  "value": {
+   "call": "walk_away",
+   "headline": "Timing chain and oil pressure risks are too high for this price.",
+   "risks": [
+    {
+     "title": "Timing chain guide failure",
+     "why": "Owners report the guide breaks and makes noise. This can destroy the engine.",
+     "finding": 0
+    },
+    {
+     "title": "Oil pressure or engine failure",
+     "why": "Owners report the engine loses oil pressure or seizes. This is a total loss.",
+     "finding": 1
+    },
+    {
+     "title": "Wiring overheating or fire",
+     "why": "Owners report wiring overheats, melts, or causes smoke. This is a fire risk.",
+     "finding": 2
+    },
+    {
+     "title": "Coolant leak or pump failure",
+     "why": "Owners report the coolant leaks or the pump fails. This can overheat the engine.",
+     "finding": 3
+    }
+   ],
+   "questions": [
+    "Did you replace the timing chain and tensioner when the noise started?",
+    "Has the engine ever lost oil pressure or made a knocking sound?",
+    "Can you show the repair receipts for the wiring and coolant system?"
+   ]
+  },
+  "in": 1114,
+  "out": 196
+ }
+]
