@@ -4,7 +4,7 @@ import { z } from "zod";
 /** Neurons per million tokens, in and out. Only models that Cloudflare serves on its free plan. */
 export const NEURONS: Record<string, [number, number]> = {
   "@cf/google/gemma-4-26b-a4b-it": [9091, 27273], "@cf/openai/gpt-oss-120b": [31818, 68182], "@cf/openai/gpt-oss-20b": [18182, 27273],
-  "@cf/qwen/qwen3-30b-a3b-fp8": [4625, 30475], "@cf/zai-org/glm-4.7-flash": [5500, 36400], "@cf/mistralai/mistral-small-3.1-24b-instruct": [31876, 50488],
+ "@cf/zai-org/glm-4.7-flash": [5500, 36400], "@cf/mistralai/mistral-small-3.1-24b-instruct": [31876, 50488],
 };
 export const isFree = (model: string) => model.startsWith("@cf/");
 export const neurons = (model: string, i: number, o: number) => {
@@ -30,7 +30,8 @@ export async function askFree(model: string, system: string, user: string, schem
     method: "POST", signal: AbortSignal.timeout(110_000), headers: { authorization: `Bearer ${process.env.CLOUDFLARE_AI_TOKEN}`, "content-type": "application/json" },
     body: JSON.stringify({
       model, max_tokens: maxOut, temperature: 0, messages: [{ role: "system", content: sys }, { role: "user", content: user }],
-      response_format: { type: "json_schema", json_schema: { name: "answer", schema: z.toJSONSchema(schema), strict: true } }, reasoning_effort: effort,
+      response_format: { type: "json_schema", json_schema: { name: "answer", schema: z.toJSONSchema(schema), strict: true } }, // Gemma and GLM think until the room runs out if you let them, and never answer.
+      ...(model.includes("gpt-oss") ? { reasoning_effort: effort } : { chat_template_kwargs: { enable_thinking: false } }),
     }),
   });
   const body = await r.json().catch(() => ({})) as any;

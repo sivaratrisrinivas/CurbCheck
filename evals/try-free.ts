@@ -17,7 +17,7 @@ const ledger = JSON.stringify({ ...old.ledger, findings: old.ledger.findings.map
 // Is this account on the free plan? A model kept for paying accounts says no if so, and one word costs next to nothing either way.
 const paid = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions`, {
   method: "POST", headers: { authorization: `Bearer ${process.env.CLOUDFLARE_AI_TOKEN}`, "content-type": "application/json" },
-  body: JSON.stringify({ model: "@cf/zai-org/glm-5.3-flash", max_tokens: 1, messages: [{ role: "user", content: "hi" }] }) });
+  body: JSON.stringify({ model: "@cf/deepseek-ai/deepseek-v4.1-flash-1214", max_tokens: 1, messages: [{ role: "user", content: "hi" }] }) });
 console.log(`paid-only model: HTTP ${paid.status} ${paid.ok ? "" : (await paid.text()).slice(0, 200)}`);
 const out: any[] = [];
 for (const model of models) {
@@ -31,6 +31,6 @@ for (const model of models) {
     console.log(`${model.split("/").at(-1)} ${job}: ${r.ok ? "ok" : r.error}, ${((Date.now() - t) / 1000).toFixed(0)}s, ${r.in} in, ${r.out} out, ${neurons(model, r.in, r.out).toFixed(0)} neurons`);
   }
 }
-writeFileSync(`evals/try-free-${id}.json`, JSON.stringify(out, null, 1) + "\n");
+writeFileSync(`evals/try-free-${id}-${process.env.GITHUB_RUN_NUMBER ?? 0}.json`, JSON.stringify(out, null, 1) + "\n");
 console.log(`${allowance.used.toFixed(0)} neurons used`);
 await db().end();
