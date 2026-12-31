@@ -4,6 +4,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { createHmac } from "node:crypto";
 import { z } from "zod";
 import { secret as serverSecret } from "./approval.ts";
+import { askFree, findJson, isFree } from "./cloudflare.ts";
 import type { Facts } from "./facts.ts";
 import { inTheirWords, type Match } from "./evidence.ts";
 import { BOXES, Form, inTheAd, isPlain, settle, STATE_MEANS, tickMeans, tickName, toFacts, type Tick } from "./form.ts";
@@ -111,6 +112,7 @@ const PRICE: Record<string, [number, number]> = {
   "claude-opus-5-6": [4, 20], "claude-sonnet-5-6": [2, 10], "claude-haiku-5-5": [0.1, 0.5],
 };
 export const cost = (model: string, i: number, o: number) => {
+  if (isFree(model)) return 0; // counted in neurons instead, in cloudflare.ts
   const p = PRICE[model];
   if (!p) throw new Error(`no price known for ${model}; add it to PRICE so the spending cap works`);
   return (i * p[0] + o * p[1]) / 1e6;
@@ -126,14 +128,23 @@ const MAX_OUT: Record<Job, number> = { answer: 1500, read: 5000, check: 2000, ma
 const MAX_IN: Record<Job, number> = { answer: 14_000, read: 16_000, check: 16_000, match: 24_000, decide: 6000, verdict: 6000 };
 
 export function claude(): Models {
-  const client = new Anthropic({ timeout: 120_000, maxRetries: 1 });
   const reader = process.env.READER_MODEL ?? "claude-opus-5-6";
   const planner = process.env.PLANNER_MODEL ?? "claude-opus-5-6";
+  // Only made when a job needs it, so the free models run with no Claude key at all.
+  let made: Anthropic | undefined;
+  const client = () => (made ??= new Anthropic({ timeout: 120_000, maxRetries: 1 }));
   const modelFor = (job: Job) => (job === "read" || job === "check" || job === "match" || job === "answer" ? reader : planner);
   async function ask<S extends z.ZodType>(job: Job, system: string, user: string, schema: S, effort: "low" | "medium"): Promise<Reply<z.infer<S>>> {
     const model = modelFor(job);
+    if (isFree(model)) {
+      // Open models think in the same budget they answer in, so they get more room.
+      const r = await askFree(model, system + secret(), user, schema, effort, MAX_OUT[job] + 2000);
+      const usage = { model, tokens_in: r.tokens_in, tokens_out: r.tokens_out, cost_usd: 0 }, parsed = schema.safeParse(findJson(r.text));
+      if (!parsed.success) throw new ModelStopped(r.finish === "length" ? "the model stopped early (length)" : "the model's answer didn't fit the form", usage);
+      return { value: parsed.data, usage };
+    }
     // No `tools` here, ever. Models only fill in forms; code in engine.ts decides what runs.
-    const r = await client.messages.create({
+    const r = await client().messages.create({
       model, max_tokens: MAX_OUT[job], system: system + secret(), messages: [{ role: "user", content: user }],
       output_config: { format: zodOutputFormat(schema), effort },
     });

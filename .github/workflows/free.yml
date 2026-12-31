@@ -1,0 +1,28 @@
+# Runs the agent on Cloudflare's free models. It has no Claude key, so it can't spend Claude credit, and only a person or a script asking for it by hand starts it.
+name: free models
+on: { workflow_dispatch: { inputs: { command: { description: "like: try-free 1500 trap-01 @cf/google/gemma-4-26b-a4b-it", required: true } } } }
+permissions: { contents: write }
+concurrency: { group: free }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      COMMAND: ${{ inputs.command }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: |
+          set -o pipefail
+          read -r what rest <<< "$COMMAND"; case "$what" in try-free|run) ;; *) exit 1;; esac
+          npm run -s "evals:$what" -- $rest 2>&1 | tee out.txt || { echo "::error title=free::$(tail -5 out.txt | tr '\n' ' ')"; exit 1; }
+          echo "::notice title=free::$(tr '\n' '|' < out.txt | cut -c1-3500)"
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b free-output-${{ github.run_number }}; git add evals; git commit -m "Free model outputs" || exit 0; git push origin free-output-${{ github.run_number }}
