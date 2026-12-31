@@ -7,14 +7,13 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import type { Output } from "../lib/judge.ts";
 import { allowance, neurons } from "../lib/cloudflare.ts";
+import { FREE } from "./free-pair.ts";
 import { sideSpend } from "./spend.ts";
 
-const FREE = { reader: "@cf/google/gemma-4-26b-a4b-it", planner: "@cf/openai/gpt-oss-120b" };
 const [setup, capText, ...wanted] = process.argv.slice(2);
 const cap = Number(capText);
 if (!(cap > 0) || !wanted.length || !["opus", "haiku", "free"].includes(setup!)) throw new Error("usage: evals:run -- <opus|haiku|free> <cap in dollars, or neurons> <case or group> ...");
 const free = setup === "free", unit = (n: number) => (free ? `${n.toFixed(0)} neurons` : `$${n.toFixed(4)}`);
-// The free pair was picked on a development case, in evals/try-free-*.json.
 process.env.READER_MODEL = free ? FREE.reader : "claude-haiku-5-5";
 process.env.PLANNER_MODEL = free ? FREE.planner : setup === "haiku" ? "claude-haiku-5-5" : "claude-opus-5-6";
 if (free) { delete process.env.ANTHROPIC_API_KEY; allowance.limit = cap; }
@@ -37,6 +36,8 @@ const [{ n: rows }] = await q("select count(*) n from complaints") as [{ n: numb
 console.log(`${cases.length} to run, ${rows.toLocaleString("en-US")} complaints loaded`);
 const deps = realDeps(claude());
 for (const c of cases) {
+  // A full check takes about 1,000 neurons. Don't start one that can't finish.
+  if (free && allowance.limit - allowance.used < 1100) { console.log(`stopped before ${c.id}: the rest of today's allowance is too small for a whole check`); break; }
   const id = await createRun(c.listing, c.vin, "check");
   for (let i = 0; i < 4 && (await getRun(id))!.status === "ready"; i++) {
     await drain(deps, { only: id });

@@ -1,6 +1,9 @@
-# Runs the agent on Cloudflare's free models. It has no Claude key, so it can't spend Claude credit, and only a person or a script asking for it by hand starts it.
+# Runs the agent on Cloudflare's free models. It has no Claude key, so it can't spend Claude credit, and it can't be billed: the account is on Cloudflare's free plan.
+# It starts by hand, or once at 00:37 UTC on 1 January, when the daily allowance is fresh. 8,000 of 10,000 neurons, so other projects on the account keep some.
 name: free models
-on: { workflow_dispatch: { inputs: { command: { description: "like: try-free 1500 trap-01 @cf/google/gemma-4-26b-a4b-it", required: true } } } }
+on:
+  schedule: [{ cron: "37 0 1 1 *" }]
+  workflow_dispatch: { inputs: { command: { description: "like: try-free 1500 trap-01 @cf/google/gemma-4-26b-a4b-it", required: true } } }
 permissions: { contents: write }
 concurrency: { group: free }
 jobs:
@@ -11,7 +14,7 @@ jobs:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       CLOUDFLARE_AI_TOKEN: ${{ secrets.CLOUDFLARE_AI_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      COMMAND: ${{ inputs.command }}
+      COMMAND: ${{ inputs.command || 'run free 8000 last' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -19,7 +22,7 @@ jobs:
       - run: npm ci
       - run: |
           set -o pipefail
-          read -r what rest <<< "$COMMAND"; case "$what" in try-free|run) ;; *) exit 1;; esac
+          read -r what rest <<< "$COMMAND"; case "$what" in try-free|spot|run) ;; *) exit 1;; esac
           npm run -s "evals:$what" -- $rest 2>&1 | tee out.txt || { echo "::error title=free::$(tail -5 out.txt | tr '\n' ' ')"; exit 1; }
           echo "::notice title=free::$(tr '\n' '|' < out.txt | cut -c1-3500)"
       - if: always()
