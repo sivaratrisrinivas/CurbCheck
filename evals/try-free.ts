@@ -14,7 +14,7 @@ const car = old.ledger.car, query = "timing chain failed";
 const near = car ? await searchCar((await resolveCar(car.year, car.make, car.models[0]))!, query, 40) : [];
 // The verdict job gets the ledger that a real run made, the way the engine shows it.
 const ledger = JSON.stringify({ ...old.ledger, findings: old.ledger.findings.map((f: any, index: number) => ({ index, failure: f.query, owners_reporting: f.ids.length, looked_at: f.looked_at })) });
-// Is this account on the free plan? A model kept for paying accounts says no if so, and one word costs next to nothing either way.
+// Is this account on the free plan? A model kept for paying accounts says no if so. On 31 December 2026 it said no, so going over the allowance is an error here, never a bill.
 const paid = await fetch(`https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions`, {
   method: "POST", headers: { authorization: `Bearer ${process.env.CLOUDFLARE_AI_TOKEN}`, "content-type": "application/json" },
   body: JSON.stringify({ model: "@cf/deepseek-ai/deepseek-v4.1-flash-1214", max_tokens: 1, messages: [{ role: "user", content: "hi" }] }) });
