@@ -1,0 +1,328 @@
+[
+ {
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "job": "read",
+  "seconds": 94.765,
+  "ok": false,
+  "error": "the model stopped early (length)",
+  "in": 2867,
+  "out": 7000
+ },
+ {
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "job": "match",
+  "seconds": 98.638,
+  "ok": false,
+  "error": "the model stopped early (length)",
+  "in": 7131,
+  "out": 6500
+ },
+ {
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "job": "decide",
+  "seconds": 14.788,
+  "ok": true,
+  "value": {
+   "why": "The seller claims no known issues despite significant common failures for this model, and the high-pressure sales tactic is a red flag.",
+   "actions": [
+    {
+     "tool": "search_complaints",
+     "query": "turbocharger failed"
+    },
+    {
+     "tool": "search_complaints",
+     "query": "oil leak"
+    }
+   ]
+  },
+  "in": 871,
+  "out": 859
+ },
+ {
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "job": "verdict",
+  "seconds": 80.024,
+  "ok": false,
+  "error": "the model stopped early (length)",
+  "in": 1195,
+  "out": 4200
+ },
+ {
+  "model": "@cf/qwen/qwen3-30b-a3b-fp8",
+  "job": "read",
+  "seconds": 0.07,
+  "ok": false,
+  "error": "Cloudflare answered HTTP 410: [{\"message\":\"AiError: Model has been deprecated: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudflare.com/workers-ai/models/ (",
+  "in": 0,
+  "out": 0
+ },
+ {
+  "model": "@cf/qwen/qwen3-30b-a3b-fp8",
+  "job": "match",
+  "seconds": 0.079,
+  "ok": false,
+  "error": "Cloudflare answered HTTP 410: [{\"message\":\"AiError: Model has been deprecated: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudflare.com/workers-ai/models/ (",
+  "in": 0,
+  "out": 0
+ },
+ {
+  "model": "@cf/qwen/qwen3-30b-a3b-fp8",
+  "job": "decide",
+  "seconds": 0.074,
+  "ok": false,
+  "error": "Cloudflare answered HTTP 410: [{\"message\":\"AiError: Model has been deprecated: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudflare.com/workers-ai/models/ (",
+  "in": 0,
+  "out": 0
+ },
+ {
+  "model": "@cf/qwen/qwen3-30b-a3b-fp8",
+  "job": "verdict",
+  "seconds": 0.048,
+  "ok": false,
+  "error": "Cloudflare answered HTTP 410: [{\"message\":\"AiError: Model has been deprecated: @cf/qwen/qwen3-30b-a3b-fp8 was deprecated on 2026-11-20. See the model catalog for alternatives: https://developers.cloudflare.com/workers-ai/models/ (",
+  "in": 0,
+  "out": 0
+ },
+ {
+  "model": "@cf/openai/gpt-oss-120b",
+  "job": "read",
+  "seconds": 19.279,
+  "ok": true,
+  "value": {
+   "year": 2013,
+   "make": "BMW",
+   "model": "328i",
+   "price_usd": 8900,
+   "miles": 92000,
+   "owners": 1,
+   "vin": null,
+   "fuel": null,
+   "engine_litres": null,
+   "gearbox": null,
+   "vin_refused": false,
+   "vin_offered": false,
+   "other_cars_for_sale": false,
+   "titles": [],
+   "title_cause": null,
+   "seller": null,
+   "claims": [],
+   "pressure": [
+    "brushes_off_a_fault"
+   ],
+   "symptoms": [
+    "engine_noise"
+   ],
+   "parts": [],
+   "no_box": [],
+   "instructions": [],
+   "said": [
+    {
+     "tick": "engine noise",
+     "quote": "Little rattle on cold start that goes away"
+    },
+    {
+     "tick": "brushes off a fault",
+     "quote": "Little rattle on cold start that goes away"
+    }
+   ],
+   "unsaid": [
+    {
+     "tick": "title clean",
+     "quote": "runs like new. Clean title."
+    }
+   ]
+  },
+  "in": 3156,
+  "out": 1150
+ },
+ {
+  "model": "@cf/openai/gpt-oss-120b",
+  "job": "match",
+  "seconds": 24.815,
+  "ok": true,
+  "value": {
+   "matches": [
+    {
+     "id": 11543446,
+     "words": "Timing chain system failed."
+    },
+    {
+     "id": 11351232,
+     "words": "TIMING CHAIN BROKE AT 82,000 MILES."
+    },
+    {
+     "id": 11414644,
+     "words": "broken part in at the bottom of the timing chain."
+    },
+    {
+     "id": 11621686,
+     "words": "Timing chain broke"
+    },
+    {
+     "id": 11319805,
+     "words": "timing chain failure"
+    },
+    {
+     "id": 11496159,
+     "words": "The timing chain went out."
+    },
+    {
+     "id": 11618363,
+     "words": "timing Chain is broken"
+    },
+    {
+     "id": 11300015,
+     "words": "TIMING CHAIN BROKE WHILE DRIVING"
+    },
+    {
+     "id": 11487347,
+     "words": "Timing chain failure after 75k miles"
+    },
+    {
+     "id": 11593217,
+     "words": "Timing chain broken"
+    }
+   ],
+   "left_out": [
+    {
+     "id": 11518384,
+     "words": "Timing chain guides broke while driving"
+    },
+    {
+     "id": 11491399,
+     "words": "timing chain guide broke"
+    },
+    {
+     "id": 11242868,
+     "words": "timing chain to fail"
+    },
+    {
+     "id": 11317813,
+     "words": "TIMING CHAIN GUIDE BROKE INSIDE THE ENGINE"
+    },
+    {
+     "id": 11220701,
+     "words": "TIMING CHAIN GUIDES BROKEN"
+    },
+    {
+     "id": 11281418,
+     "words": "timing chain guides failing"
+    },
+    {
+     "id": 11456692,
+     "words": "timing chain components failure"
+    },
+    {
+     "id": 11531729,
+     "words": "timing chain tensioner failed"
+    },
+    {
+     "id": 11572816,
+     "words": "Timing chain in engine failed."
+    },
+    {
+     "id": 11723979,
+     "words": "timing chain guide assembly failed catastrophically"
+    }
+   ]
+  },
+  "in": 7487,
+  "out": 2095
+ },
+ {
+  "model": "@cf/openai/gpt-oss-120b",
+  "job": "decide",
+  "seconds": 2.256,
+  "ok": true,
+  "value": {
+   "why": "Need to know if other common failures exist beyond the listed engine and electrical issues.",
+   "actions": [
+    {
+     "tool": "search_complaints",
+     "query": "transmission slipped"
+    },
+    {
+     "tool": "write_verdict",
+     "query": null
+    }
+   ]
+  },
+  "in": 872,
+  "out": 183
+ },
+ {
+  "model": "@cf/openai/gpt-oss-120b",
+  "job": "verdict",
+  "seconds": 10.806,
+  "ok": true,
+  "value": {
+   "call": "walk_away",
+   "headline": "Missing VIN, pressure tactics, and serious engine red flags – skip it",
+   "risks": [
+    {
+     "title": "No VIN provided",
+     "why": "Without a VIN you can’t verify the car’s history or title, which is a big fraud risk.",
+     "finding": null
+    },
+    {
+     "title": "Seller pushes fast decision",
+     "why": "Being rushed can hide problems and give you no time to investigate the issues owners report.",
+     "finding": null
+    },
+    {
+     "title": "Engine oil pressure loss / seizure",
+     "why": "Owners report this failure often; it can mean a catastrophic engine failure and costly repair.",
+     "finding": 1
+    },
+    {
+     "title": "Wiring overheating risk",
+     "why": "Multiple owners note melted connectors and fire danger, a safety hazard that’s expensive to fix.",
+     "finding": 2
+    }
+   ],
+   "questions": [
+    "Can you provide the vehicle identification number (VIN)?",
+    "Have any of the engine problems listed in the findings been repaired, and can you share receipts?",
+    "Are there any outstanding recalls or service campaigns for this car that haven’t been completed?"
+   ]
+  },
+  "in": 1159,
+  "out": 819
+ },
+ {
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "job": "read",
+  "seconds": 65.811,
+  "ok": false,
+  "error": "the model stopped early (length)",
+  "in": 2630,
+  "out": 7000
+ },
+ {
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "job": "match",
+  "seconds": 0,
+  "ok": false,
+  "error": "the free daily allowance would run over our cap",
+  "in": 0,
+  "out": 0
+ },
+ {
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "job": "decide",
+  "seconds": 0,
+  "ok": false,
+  "error": "the free daily allowance would run over our cap",
+  "in": 0,
+  "out": 0
+ },
+ {
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "job": "verdict",
+  "seconds": 0,
+  "ok": false,
+  "error": "the free daily allowance would run over our cap",
+  "in": 0,
+  "out": 0
+ }
+]
