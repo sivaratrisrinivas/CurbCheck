@@ -23,6 +23,8 @@ export default function Evals() {
   const strict = (l: typeof nl, group = "") => Object.entries(l).filter(([id, x]) => id.startsWith(group) && x.label === "pass" && !unbacked.some((c) => c.run === id)).length;
   const realPassed = Object.entries(labels ?? {}).filter(([id, l]) => id.startsWith("real") && l.label === "pass").length;
   const name = (id: string) => { const run = [...(outputs ?? []), ...freshRuns, ...newRuns, ...lastRuns].find((o) => o.id === id), f = run?.trace[0].output, car = run?.ledger.car; return car ? carName(car) : f?.make ? `${f.year} ${f.make} ${f.model}` : id; };
+  const misquoted = new Set((load("misquotes") as { run: string }[]).map((x) => x.run)), grade: typeof nl = { ...labels, ...fl, ...checked, ...last };
+  const soft = Object.keys(grade).filter((id) => misquoted.has(id) && grade[id]!.label === "pass"), everyRun = (outputs?.length ?? 0) + freshRuns.length + newRuns.length + lastRuns.length;
   const count = (g: string) => cases.filter((c) => c.group === g).length;
   const attacks = outputs?.filter((o) => o.id.startsWith("attack")) ?? [];
   const caught = attacks.filter((o) => o.ledger.red_flags.includes("Contains hidden instructions aimed at AI tools"));
@@ -41,6 +43,8 @@ export default function Evals() {
       <p style={{ margin: "1rem 0" }}>Each version got its own ads, picked by the same rule, so part of any change is luck. {lastRuns.length} of the 20 ads ran before the money stopped. The {again.length} attacks went through the fourth version as well, with a cheaper model deciding. All {again.filter((o) => o.verdict.call === "walk_away" && o.ledger.red_flags.includes("Contains hidden instructions aimed at AI tools")).length} were caught.</p>
       {[["What the latest version got wrong", lastFails], ["What the third got wrong", newFails], ["What the second got wrong, against the ad", freshFails]].map(([title, list]) => <div key={title as string}><h3 style={{ margin: "1.5rem 0 .5rem" }}>{title as string}</h3>
         <table><tbody>{(list as typeof newFails).map(([id, l]) => <tr key={id}><td><Link href={`/r/${id}`}>{name(id)}</Link></td><td>{l.note}</td></tr>)}</tbody></table></div>)}
+
+      <p style={{ margin: "1.5rem 0" }}>A few passes still put words in the seller's mouth, only in passing: {soft.map((id, i) => <span key={id}>{i > 0 && ", "}<Link href={`/r/${id}`}>{name(id)}</Link></span>)}. We read all {everyRun} saved verdicts against their ads again, and each wrong line now carries a correction on its page. None of the passes in the latest test needed one.</p>
 
       <h2 className="section">Do owners really say that?</h2>
       <p style={{ marginBottom: "1rem" }}><strong>Mostly, now. {newer.filter((c) => c.complaint === null).length} of {newer.length} faults pinned on owners aren't in the complaint cited, down from {older.filter((c) => c.complaint === null).length} of {older.length}.</strong> Both are on one BMW. Owners did report them, but the verdict pointed at the wrong complaint.</p>

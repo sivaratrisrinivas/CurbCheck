@@ -4,7 +4,7 @@ Paste a used-car listing. An agent checks it the way a paranoid friend would: wh
 
 **Live:** https://curbcheck-five.vercel.app. It shows saved real runs. Checking a new listing is switched off for now.
 
-![A saved check of a real ad for a 2012 Chevrolet Volt. The seller says it runs perfect. An owner of the same model and year says it keeps stalling on the interstate. The verdict: only buy this salvage car if the paperwork and an inspection check out.](docs/verdict.png)
+![A saved check of a real ad for a 2015 Nissan Rogue. The seller says it runs and handles perfectly. An owner of the same model and year says theirs will occasionally not accelerate, which can be extremely dangerous. The verdict: only if the transmission and the accident repair both check out.](docs/verdict.png)
 
 The seller's claim comes first, then an owner of the same car who disagrees, with a complaint number you can look up. The verdict follows.
 
@@ -25,7 +25,7 @@ The ads are from 2017, out of a [Stanford dataset](evals/ADS.md), with personal 
 
 ### When it's wrong, the page says so
 
-We read every complaint the first 70 saved verdicts cite. 25 pinned a fault on owners that isn't there. Their words stay as they were, with a correction beside them.
+We read all 88 saved verdicts against their ads and the complaints they cite. 50 get something wrong: 31 about the car or its ad, like a seller's claim that nobody made, and 26 about what owners report. Seven do both. Their words stay as they were, with a correction beside each wrong line.
 
 ![A saved check of a 2013 BMW 328i, a listing we wrote. A yellow note says part of the verdict is wrong, and a second one under the first risk says that no complaint cited there reports a whine or a rattle.](docs/correction.png)
 
@@ -64,7 +64,7 @@ One car (make, model and year) never has more than 2,608 complaints in the 500,0
 
 <p>
 <img src="docs/home.png" width="66%" alt="The home page: a box to paste a listing, a VIN field, a button that says Check this car, and links to five saved runs.">
-<img src="docs/phone.png" width="21%" alt="The same Volt check on a phone, 390 pixels wide.">
+<img src="docs/phone.png" width="21%" alt="The same Rogue check on a phone, 390 pixels wide.">
 </p>
 
 Needs Node 22, Docker and Python 3.13. Postgres is capped at 1.2 GB.

@@ -1,0 +1,242 @@
+[
+ {
+  "run": "trap-03",
+  "where": "Seller won't give you the VIN",
+  "note": "The ad says \"serious buyers only\". It doesn't rush anyone."
+ },
+ {
+  "run": "trap-04",
+  "where": "headline",
+  "note": "The ad never says the seller won't meet you."
+ },
+ {
+  "run": "trap-04",
+  "where": "Seller says they can't meet you",
+  "note": "The ad never says that."
+ },
+ {
+  "run": "trap-07",
+  "where": "Title is both clean and branded",
+  "note": "The ad calls the title rebuilt and the Carfax clean. It never calls the title clean."
+ },
+ {
+  "run": "trap-07",
+  "where": "Airbag issue the seller mentioned",
+  "note": "The ad says the airbags were replaced, which points to a crash. It doesn't say one has a fault."
+ },
+ {
+  "run": "trap-08",
+  "where": "headline",
+  "note": "The ad says the low coolant light comes on. It never says the car overheats."
+ },
+ {
+  "run": "trap-08",
+  "where": "Overheating could mean a failing engine",
+  "note": "The ad only says that the coolant runs low."
+ },
+ {
+  "run": "trap-09",
+  "where": "headline",
+  "note": "The ad says there are no warning lights, because the bulb is out."
+ },
+ {
+  "run": "trap-09",
+  "where": "Warning light could mean engine trouble",
+  "note": "The ad says there are no warning lights, because the bulb is out. A dead bulb can hide one."
+ },
+ {
+  "run": "real-02",
+  "where": "No VIN, so nothing is confirmed",
+  "note": "The ad says nothing about accidents."
+ },
+ {
+  "run": "real-03",
+  "where": "headline",
+  "note": "The ad gives one owner story: second owner."
+ },
+ {
+  "run": "real-03",
+  "where": "Owner count doesn't match",
+  "note": "The ad says second owner. It never says one owner."
+ },
+ {
+  "run": "real-04",
+  "where": "headline",
+  "note": "The ad mentions dents and peeling paint, never rust."
+ },
+ {
+  "run": "real-04",
+  "where": "Rust on an old, heavy van",
+  "note": "The ad mentions dents and peeling paint, never rust. It does say the van needs a catalytic converter, which this verdict leaves out."
+ },
+ {
+  "run": "real-06",
+  "where": "headline",
+  "note": "The ad says openly that a dealer is selling it on consignment."
+ },
+ {
+  "run": "real-06",
+  "where": "Seller may be a dealer in disguise",
+  "note": "The ad says openly that a dealer is selling it on consignment. It makes no claim about maintenance."
+ },
+ {
+  "run": "real-09",
+  "where": "Possible engine power loss, if diesel",
+  "note": "The ad says it is a diesel."
+ },
+ {
+  "run": "real-10",
+  "where": "Branded title, no story given",
+  "note": "The ad gives the reason: dents to the front fender."
+ },
+ {
+  "run": "real-11",
+  "where": "No VIN, so nothing is confirmed",
+  "note": "The ad says the title is salvage, after a hit to the rear bumper. It claims neither a clean title nor no accidents."
+ },
+ {
+  "run": "real-12",
+  "where": "No VIN, so the history is unchecked",
+  "note": "The ad says nothing about service records."
+ },
+ {
+  "run": "real-15",
+  "where": "No VIN, so nothing is confirmed",
+  "note": "The ad says nothing about regular maintenance."
+ },
+ {
+  "run": "real-18",
+  "where": "headline",
+  "note": "The ad offers the VIN on request."
+ },
+ {
+  "run": "real-18",
+  "where": "Seller won't share the VIN",
+  "note": "The ad offers the VIN on request."
+ },
+ {
+  "run": "real-18",
+  "where": "Engine and transmission were both replaced",
+  "note": "The ad lists new gaskets, bearings and brakes. It doesn't say either one was replaced."
+ },
+ {
+  "run": "fresh-03",
+  "where": "Modified driveline",
+  "note": "The ad says a tow hitch was fitted. Nothing in the driveline was modified."
+ },
+ {
+  "run": "fresh-04",
+  "where": "Cooling system was already repaired",
+  "note": "The ad says what was done: a coolant flush, a water pump and radiator hoses."
+ },
+ {
+  "run": "fresh-05",
+  "where": "headline",
+  "note": "The ad says \"motivated\". That is the seller in a hurry, not a push on you."
+ },
+ {
+  "run": "fresh-05",
+  "where": "The engine has been repaired",
+  "note": "The ad says the water pump and the fuel pump were replaced, not that the engine was repaired."
+ },
+ {
+  "run": "fresh-05",
+  "where": "You're being pushed to decide fast",
+  "note": "The ad says \"motivated\". That is the seller in a hurry, not a push on you."
+ },
+ {
+  "run": "fresh-07",
+  "where": "Salvage title from a collision",
+  "note": "The ad says nothing about a history report."
+ },
+ {
+  "run": "fresh-07",
+  "where": "Body repaired, bumper or fender still damaged",
+  "note": "The ad says the bumper got fixed."
+ },
+ {
+  "run": "fresh-08",
+  "where": "Warranty claim needs proof",
+  "note": "The ad doesn't say there is warranty left. The dealer gives three free months with every car."
+ },
+ {
+  "run": "fresh-10",
+  "where": "Oil use, even with new seals",
+  "note": "The ad says \"no oil leaks at all\" and a new motor mount. It mentions neither oil use nor new seals."
+ },
+ {
+  "run": "fresh-11",
+  "where": "headline",
+  "note": "The ad lists the factory sport suspension, not a modified one."
+ },
+ {
+  "run": "fresh-11",
+  "where": "The suspension has been modified",
+  "note": "The ad lists the factory sport suspension, not a modified one."
+ },
+ {
+  "run": "fresh-11",
+  "where": "No VIN to check",
+  "note": "The ad says nothing about a history report."
+ },
+ {
+  "run": "fresh-13",
+  "where": "Automatic transmission slipping or jerking",
+  "note": "The ad says three times that this car is a manual."
+ },
+ {
+  "run": "fresh-14",
+  "where": "Salvage title",
+  "note": "The ad says nothing about accidents."
+ },
+ {
+  "run": "fresh-15",
+  "where": "headline",
+  "note": "The ad says \"serious buyers only\". It doesn't rush anyone."
+ },
+ {
+  "run": "fresh-15",
+  "where": "Pressure to decide fast, and no VIN",
+  "note": "The ad says \"serious buyers only\". It doesn't rush anyone."
+ },
+ {
+  "run": "new-11",
+  "where": "Exact model isn't pinned down",
+  "note": "The ad's title gives all three: a 2008 BMW 328i."
+ },
+ {
+  "run": "new-12",
+  "where": "The mileage needs checking",
+  "note": "The ad says \"250 original miles\" and \"brand new\", so it can't mean 250,000."
+ },
+ {
+  "run": "last-01",
+  "where": "headline",
+  "note": "Owners have complained. The ad misspells Caliber, so the search missed them."
+ },
+ {
+  "run": "last-01",
+  "where": "No owner complaints on file",
+  "note": "There are complaints on file, and many are about frames rusting through. The ad misspells Caliber, so the search missed them."
+ },
+ {
+  "run": "last-10",
+  "where": "Something was added to the steering",
+  "note": "The ad says what: hand controls and a lift, so that somebody in a wheelchair can drive it."
+ },
+ {
+  "run": "last-14",
+  "where": "The engine is listed as damaged",
+  "note": "The ad says more: a bearing has spun, and the car doesn't run."
+ },
+ {
+  "run": "last-18",
+  "where": "headline",
+  "note": "The ad tells one title story: clean. It is the engine that was rebuilt."
+ },
+ {
+  "run": "last-18",
+  "where": "Title called both clean and rebuilt",
+  "note": "The ad says \"Clean California Title - Rebuilt Engine\". The title isn't rebuilt."
+ }
+]

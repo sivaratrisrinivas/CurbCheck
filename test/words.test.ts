@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { scrub } from "../evals/scrub.ts";
 import { agreement, type Label } from "../lib/agreement.ts";
@@ -33,4 +34,11 @@ test("kappa matches a worked example", () => {
   assert.equal(a.kappa!.toFixed(2), "0.40");
   assert.equal(a.recall, 0.8);
   assert.equal(a.precision!.toFixed(3), "0.667");
+});
+
+test("every correction sits on a line that the saved verdict really has", () => {
+  const read = (f: string) => JSON.parse(readFileSync(new URL(`../evals/${f}.json`, import.meta.url), "utf8")) as any[];
+  const runs = ["outputs", "form2-fresh-opus", "form3-ads-opus", "form4-ads-opus"].flatMap(read);
+  for (const c of [...read("misquotes"), ...read("citations").map((x) => ({ run: x.run, where: x.risk }))])
+    assert.ok(c.where === "headline" || runs.find((r) => r.id === c.run).verdict.risks.some((r: any) => r.title === c.where), `${c.run}: ${c.where}`);
 });

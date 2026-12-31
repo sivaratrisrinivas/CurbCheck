@@ -273,6 +273,11 @@ The first row is what the list was built around, so it proves little. For the se
 
 **What it still can't do.** It can't name a fault that isn't on the list: a 2006 Mercedes whose sunroof flies off, a 2011 Accord that grinds on a cold start. It counts words, so "the brakes never failed" counts. It spends searches on neighbours ("brakes failed" and "ABS failed"). With two to five complaints on file there is little to count. None of this has run with real models, so we don't know what it does to a verdict.
 
+### Words nobody said
+The first audit only checked what verdicts say about owners. The Volt page had another kind of mistake: it told the buyer that the ad "claims no accidents", and the ad never does. We had noted that in its grade, passed it anyway, and then put that page at the top of the README.
+
+So we read all 88 verdicts against their ads once more. 31 get something about the car or its ad wrong, in 48 places. Each now carries a correction ([misquotes.json](evals/misquotes.json)). With the 26 that misstate owners, 50 of the 88 saved pages have one. Six of the 31 had passed, on the grounds that the slip was only in passing. No grade changed, and none of the 13 passes in the latest test needed a correction. The README now opens with one of those.
+
 ### Not done
 - The last 108,000 vectors and the real search benchmark.
 - A judge that meets the mark, and a multi-day seller chat with real models.

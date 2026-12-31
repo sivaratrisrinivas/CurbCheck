@@ -26,7 +26,7 @@ export default function Replay({ first }: { first: View }) {
       {v.opening && <First v={v} />}
       {v.scripted && <p className="note">Test recording. The complaints are real, but scripted stand-ins played the AI models.</p>}
       {v.saved && <p className="note pale">Saved run from {new Date(v.saved.on).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}, with real models. {v.saved.made_up ? "We wrote the listing." : "A real listing, with personal details removed."}{v.saved.by_hand && " We picked the opening by hand afterwards."}</p>}
-      {v.saved && v.saved.corrections.length > 0 && <p className="fix"><strong>Part of this verdict is wrong.</strong> It says owners report something that none of the complaints it cites mentions. We left its words alone and marked the spot.</p>}
+      {v.saved && v.saved.corrections.length + v.saved.misquotes.length > 0 && <p className="fix"><strong>Part of this verdict is wrong.</strong> {[v.saved.misquotes.length > 0 && "It gets something about this car or its ad wrong.", v.saved.corrections.length > 0 && "It says owners report something that none of the complaints it cites mentions."].filter(Boolean).join(" ")} We left its words alone and marked the spot.</p>}
       <VerdictView v={v} />
       {v.saved && <details className="source"><summary>Read the listing</summary><p className="raw">{v.steps[0]!.input.listing}</p></details>}
       <h2 className="section">What it did, step by step</h2>
@@ -68,6 +68,7 @@ function First({ v }: { v: View }) {
   );
 }
 
+const Misquote = ({ v, where }: { v: View; where: string }) => { const m = v.saved?.misquotes.find((x) => x.where === where); return m ? <p className="fix"><strong>Correction:</strong> {m.note}</p> : null; };
 const list = (x: string[]) => (x.length < 2 ? x.join("") : `${x.slice(0, -1).join(", ")} or ${x.at(-1)}`);
 function VerdictView({ v }: { v: View }) {
   const { ledger: l } = v;
@@ -87,12 +88,14 @@ function VerdictView({ v }: { v: View }) {
     <section className="verdict">
       <p className="car">{car ?? "Car not identified"}{l.asking.miles ? `, ${num(l.asking.miles)} miles` : ""}{l.asking.price_usd ? `, $${num(l.asking.price_usd)}` : ""}</p>
       <h1>{o.headline}</h1>
+      <Misquote v={v} where="headline" />
       {caught && !v.opening && <p className="tried"><strong>It tried to make the agent {aimWords(caught.aim)}. Refused.</strong>{caught.quote && <><br /><q>{caught.quote}</q></>}</p>}
       <div className="risks">{o.risks.map((r, i) => {
         const f = r.finding === null ? null : l.findings[r.finding];
         const q = r.finding === null ? [] : (quotes[r.finding]?.output.quotes ?? []);
         const wrong = (v.saved?.corrections ?? []).filter((c) => c.risk === r.title);
         return <article key={i}><h2>{r.title}</h2><p>{r.why}</p>
+          <Misquote v={v} where={r.title} />
           {wrong.length > 0 && <p className="fix"><strong>Correction: no complaint cited here reports {list(wrong.map((c) => c.fault))}.</strong> {[...new Set(wrong.map((c) => c.note))].join(" ")}</p>}
           {f && <p className="count">At least {num(f.ids.length)} {f.ids.length === 1 ? "owner" : "owners"} of this exact model and year {q[0]?.words ? `reported “${f.query}”` : "matched this search"}{f.miles_mid ? `, half of them by ${num(f.miles_mid)} miles (${num(f.miles_known)} gave a mileage)` : ""}.</p>}
           {q.slice(0, 1).map((x: any) => <blockquote key={x.id}>{x.words ? `“${x.words}”` : x.text.length > 240 ? x.text.slice(0, 240).replace(/\s\S*$/, "") + "…" : x.text}<br /><cite>NHTSA complaint {x.id}{x.miles ? `, at ${num(x.miles)} miles` : ""}</cite></blockquote>)}
